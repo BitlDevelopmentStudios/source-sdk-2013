@@ -1,4 +1,4 @@
-Early Access Build v1:
+Early Access Build v1 (WIP):
 - Improved crate item behavior.
 	- Crates will now ignore grenades if the player does not have any grenades. Freeman is the only exception.
 - Added working blood effects for ragdolls.
