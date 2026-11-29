@@ -685,6 +685,9 @@ $Project
 		$File	"$SRCDIR\public\haptics\haptic_utils.cpp"	[$WINDOWS]
 		$File	"netpropmanager.cpp"
 		$File	"netpropmanager.h"
+		
+		$File	"$SRCDIR\public\bds\physdll_alt.cpp"
+		$File	"$SRCDIR\public\bds\physdll_alt.h"
 
 		// Not using precompiled header cbase.h
 

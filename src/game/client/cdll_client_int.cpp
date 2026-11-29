@@ -154,6 +154,8 @@
 #include "discordrpc.h"
 #endif
 
+#include "bds/physdll_alt.h"
+
 #include "mem.h"
 #include "pattern.h"
 #include "module.h"
@@ -1199,9 +1201,11 @@ int CHLClient::Init( CreateInterfaceFn appSystemFactory, CreateInterfaceFn physi
 	if ( CommandLine()->CheckParm( "-vr" ) )
 		g_pSourceVR = (ISourceVirtualReality *)appSystemFactory(SOURCE_VIRTUAL_REALITY_INTERFACE_VERSION, NULL);
 
+	CreateInterfaceFn physLibFactory = GetAltPhysicsFactory(physicsFactory);
+
 	factorylist_t factories;
 	factories.appSystemFactory = appSystemFactory;
-	factories.physicsFactory = physicsFactory;
+	factories.physicsFactory = physLibFactory;
 	FactoryList_Store( factories );
 
 	// Yes, both the client and game .dlls will try to Connect, the soundemittersystem.dll will handle this gracefully
@@ -1377,7 +1381,7 @@ int CHLClient::Init( CreateInterfaceFn appSystemFactory, CreateInterfaceFn physi
 		GetClientVoiceMgr()->Init( &g_VoiceStatusHelper, parent );
 	}
 
-	if ( !PhysicsDLLInit( physicsFactory ) )
+	if ( !PhysicsDLLInit(physLibFactory) )
 		return false;
 
 	g_pGameSaveRestoreBlockSet->AddBlockHandler( GetEntitySaveRestoreBlockHandler() );
@@ -1413,7 +1417,10 @@ int CHLClient::Init( CreateInterfaceFn appSystemFactory, CreateInterfaceFn physi
 	m_flLastDiscordRPCUpdate = 0;
 #endif
 
-	PatchVphysicsSaveRestore();
+	if (!CommandLine()->CheckParm("-altvphysics"))
+	{
+		PatchVphysicsSaveRestore();
+	}
 	PatchLocalBackdoor();
 	Patch2DSkybox();
 

@@ -420,6 +420,9 @@ $Project
 		$File	"worldlight.cpp"
 		$File	"worldlight.h"
 		
+		$File	"$SRCDIR\public\bds\physdll_alt.cpp"
+		$File	"$SRCDIR\public\bds\physdll_alt.h"
+		
 		$Folder	"ServerFinder"
 		{
 			$File	"bdsbase\ServerFinderDialog.cpp"

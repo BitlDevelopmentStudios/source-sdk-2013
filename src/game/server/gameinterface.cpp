@@ -132,6 +132,8 @@ extern ConVar tf_mm_servermode;
 #include "replay/ireplaysystem.h"
 #endif
 
+#include "bds/physdll_alt.h"
+
 extern IToolFrameworkServer *g_pToolFrameworkServer;
 extern IParticleSystemQuery *g_pParticleSystemQuery;
 
@@ -653,11 +655,13 @@ bool CServerGameDLL::DLLInit( CreateInterfaceFn appSystemFactory,
 	
 	MathLib_Init( 2.2f, 2.2f, 0.0f, 2.0f );
 
+	CreateInterfaceFn physLibFactory = GetAltPhysicsFactory(physicsFactory);
+
 	// save these in case other system inits need them
 	factorylist_t factories;
 	factories.engineFactory = appSystemFactory;
 	factories.fileSystemFactory = fileSystemFactory;
-	factories.physicsFactory = physicsFactory;
+	factories.physicsFactory = physLibFactory;
 	FactoryList_Store( factories );
 
 	// load used game events  
