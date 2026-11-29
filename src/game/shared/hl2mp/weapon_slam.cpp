@@ -494,7 +494,7 @@ void CWeapon_SLAM::SatchelThrow( void )
 	m_bThrowSatchel = false;
 
 	// Only the player fires this way so we can cast
-	CBasePlayer *pPlayer = ToBasePlayer( GetOwner() );
+	CHL2MP_Player *pPlayer = ToHL2MPPlayer( GetOwner() );
 
 #ifndef CLIENT_DLL
 	Vector vecSrc	 = pPlayer->WorldSpaceCenter();
