@@ -76,7 +76,7 @@ int Bot_GetTeamByName( const char *string )
 //-----------------------------------------------------------------------------------------------------
 bool IsClassName(const char* string)
 {
-	if (!stricmp(string, "police"))
+	if (!stricmp(string, "police") || !stricmp(string, "metrocop") || !stricmp(string, "cop") || !stricmp(string, "acab"))
 	{
 		return true;
 	}
@@ -104,7 +104,7 @@ bool IsClassName(const char* string)
 int Bot_GetClassByName(const char* string)
 {
 	int iTeam = CLS_RAND;
-	if (!stricmp(string, "police"))
+	if (!stricmp(string, "police") || !stricmp(string, "metrocop") || !stricmp(string, "cop") || !stricmp(string, "acab"))
 	{
 		iTeam = CLS_METROPOLICE;
 	}
