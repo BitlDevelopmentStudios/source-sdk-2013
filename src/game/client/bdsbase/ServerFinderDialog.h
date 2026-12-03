@@ -84,13 +84,8 @@ class ServerFinderOptions_t
 public:
 	ServerFinderOptions_t()
 	{
-#if defined(QUIVER_DLL)
-		m_eRandomCrits = eGenericNo;
-#elif defined(TF_CLIENT_DLL)
-		m_eRandomCrits = eGenericYes;
-#endif
-
 #if defined(TF_CLIENT_DLL)
+		m_eRandomCrits = eGenericYes;
 		m_eDamageSpread = eInvertedNo;
 #endif
 
