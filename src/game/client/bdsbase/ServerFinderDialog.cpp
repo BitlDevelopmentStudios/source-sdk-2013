@@ -116,13 +116,8 @@ CServerFinderDialog::CServerFinderDialog(vgui::Panel *parent) : BaseClass(NULL, 
 	m_pStatus = new Label(this, "StatusLabel", "#Serverfinder_Status_Idle");
 #if defined(TF_CLIENT_DLL)
 	m_pRandCrits = new ComboBox(this, "RandCrits", 12, false);
-#if defined(QUIVER_DLL)
-	m_pRandCrits->AddItem("#TF_Quickplay_DamageSpread_Enabled", NULL);
-	m_pRandCrits->AddItem("#TF_Quickplay_DamageSpread_Default", NULL);
-#else
 	m_pRandCrits->AddItem("#TF_Quickplay_RandomCrits_Default", NULL);
 	m_pRandCrits->AddItem("#TF_Quickplay_RandomCrits_Disabled", NULL);
-#endif
 	m_pRandCrits->AddItem("#TF_Quickplay_RandomCrits_DontCare", NULL);
 
 	m_pDmgSpread = new ComboBox(this, "DmgSpread", 12, false);
