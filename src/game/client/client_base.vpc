@@ -230,6 +230,7 @@ $Project
 		$File	"$SRCDIR\game\shared\ehandle.cpp"
 		$File	"$SRCDIR\game\shared\entitylist_base.cpp"
 		$File	"entityoriginmaterialproxy.cpp"
+		$File	"entityvectorsmaterialproxy.cpp"
 		$File	"$SRCDIR\game\shared\EntityParticleTrail_Shared.cpp"
 		$File	"$SRCDIR\game\shared\env_detail_controller.cpp"
 		$File	"$SRCDIR\game\shared\env_wind_shared.cpp"
