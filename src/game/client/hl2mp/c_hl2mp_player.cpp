@@ -1180,11 +1180,6 @@ void C_HL2MPRagdoll::CreateHL2MPRagdoll( void )
 			SetNetworkOrigin( closestDist );
 			SetAbsOrigin( closestDist );
 
-			Vector closestDist = (((pPlayer->GetRenderOrigin() - m_vecRagdollOrigin).Length() <= 0) ? pPlayer->GetRenderOrigin() : m_vecRagdollOrigin);
-
-			SetNetworkOrigin(closestDist);
-			SetAbsOrigin(closestDist);
-
 			SetAbsAngles( pPlayer->GetRenderAngles() );
 			GetRotationInterpolator().Reset();
 
