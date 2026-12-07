@@ -1167,6 +1167,11 @@ void C_HL2MPRagdoll::CreateHL2MPRagdoll( void )
 		if ( bRemotePlayer )
 		{
 			Interp_Copy( pPlayer );
+			
+			Vector closestDist = ( ( ( pPlayer->GetRenderOrigin() - m_vecRagdollOrigin ).Length() <= 0 ) ? pPlayer->GetRenderOrigin() : m_vecRagdollOrigin );
+
+			SetNetworkOrigin( closestDist );
+			SetAbsOrigin( closestDist );
 
 			Vector closestDist = (((pPlayer->GetRenderOrigin() - m_vecRagdollOrigin).Length() <= 0) ? pPlayer->GetRenderOrigin() : m_vecRagdollOrigin);
 
@@ -1184,7 +1189,7 @@ void C_HL2MPRagdoll::CreateHL2MPRagdoll( void )
 		{
 			// This is the local player, so set them in a default
 			// pose and slam their velocity, angles and origin
-			SetAbsOrigin( /* m_vecRagdollOrigin : */ pPlayer->GetRenderOrigin());
+			SetAbsOrigin( /* m_vecRagdollOrigin : */ pPlayer->GetRenderOrigin() );
 			
 			SetAbsAngles( pPlayer->GetRenderAngles() );
 
