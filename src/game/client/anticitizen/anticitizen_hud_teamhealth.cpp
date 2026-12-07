@@ -105,6 +105,12 @@ void CAnticitizenHudTeamHealth::OnTick()
 	// loop through the players
 	for (int i = 1; i <= gpGlobals->maxClients; i++)
 	{
+		if (!IsPlayerIndex(i))
+		{
+			RemoveEntity(i);
+			continue;
+		}
+
 		if (!g_PR->IsConnected(i))
 		{
 			RemoveEntity(i);
@@ -166,11 +172,18 @@ void CAnticitizenHudTeamHealth::OnTick()
 
 		flHealth = (float)(pPlayer->GetHealth()) / (float)(maxHealth);
 
+		if (flHealth == 0)
+		{
+			RemoveEntity(i);
+			continue;
+		}
+
 		// don't show buffed health for this simple bar
 		if (flHealth > 1.0f)
 		{
 			flHealth = 1.0f;
 		}
+
 		m_vecEntitiesToDraw[nVecIndex].m_flHealth = flHealth;
 
 		m_vecEntitiesToDraw[nVecIndex].m_clrBarFGColor = GetTeamColor(pPlayer);
@@ -217,7 +230,7 @@ void CAnticitizenHudTeamHealth::Paint()
 		if ( !pEnt )
 			continue;
 
-		Vector vecPos = pEnt->GetAbsOrigin();
+		Vector vecPos = pEnt->GetRenderOrigin();
 		vecPos.z += m_vecEntitiesToDraw[i].m_nOffset;
 
 		int iX, iY;
