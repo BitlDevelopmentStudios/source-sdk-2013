@@ -122,6 +122,8 @@ ConVar cl_backspeed( "cl_backspeed", "450", FCVAR_REPLICATED | FCVAR_CHEAT );
 // This is declared in the engine, too
 ConVar	sv_noclipduringpause( "sv_noclipduringpause", "0", FCVAR_REPLICATED | FCVAR_CHEAT, "If cheats are enabled, then you can noclip with the game paused (for doing screenshots, etc.)." );
 
+ConVar	sv_freeman_usenewsuitlines("sv_freeman_usenewsuitlines", "1", FCVAR_NOTIFY, "");
+
 extern ConVar sv_maxunlag;
 extern ConVar sv_turbophysics;
 extern ConVar *sv_maxreplay;
@@ -1236,6 +1238,20 @@ int CBasePlayer::OnTakeDamage( const CTakeDamageInfo &inputInfo )
 		info.SetDamage( flNew );
 	}
 
+	if (sv_freeman_usenewsuitlines.GetBool())
+	{
+		if (!m_ArmorValue)
+		{
+			if (random->RandomInt(0, 1) == 0)
+			{
+				SetSuitUpdate("!HEV_E0", false, SUIT_NEXT_IN_10MIN);
+			}
+			else
+			{
+				SetSuitUpdate("!HEV_E1", false, SUIT_NEXT_IN_10MIN);
+			}
+		}
+	}
 
 #if defined( WIN32 ) && !defined( _X360 )
 	// NVNT if player's client has a haptic device send them a user message with the damage.
@@ -1326,8 +1342,16 @@ int CBasePlayer::OnTakeDamage( const CTakeDamageInfo &inputInfo )
 		{
 			if (m_lastDamageAmount > 5)
 				SetSuitUpdate("!HEV_DMG6", false, SUIT_NEXT_IN_30SEC);	// blood loss detected
-			//else
-			//	SetSuitUpdate("!HEV_DMG0", false, SUIT_NEXT_IN_30SEC);	// minor laceration
+			else
+			{
+				if (sv_freeman_usenewsuitlines.GetBool())
+				{
+					if (fmajor)
+						SetSuitUpdate("!HEV_DMG1", false, SUIT_NEXT_IN_30SEC);	// major laceration
+					else
+						SetSuitUpdate("!HEV_DMG0", false, SUIT_NEXT_IN_30SEC);	// minor laceration
+				}
+			}
 			
 			bitsDamage &= ~DMG_BULLET;
 			ffound = true;
@@ -1417,12 +1441,43 @@ int CBasePlayer::OnTakeDamage( const CTakeDamageInfo &inputInfo )
 	
 	if (fTookDamage && !ftrivial && fcritical && flHealthPrev < 75)
 	{
-
 		// already took major damage, now it's critical...
 		if (m_iHealth < 6)
-			SetSuitUpdate("!HEV_HLTH3", false, SUIT_NEXT_IN_10MIN);	// near death
+		{
+			if (sv_freeman_usenewsuitlines.GetBool())
+			{
+				if (random->RandomInt(0, 1) == 0)
+				{
+					SetSuitUpdate("!HEV_HLTH3", false, SUIT_NEXT_IN_10MIN);	// near death
+				}
+				else
+				{
+					SetSuitUpdate("!HEV_HLTH6", false, SUIT_NEXT_IN_10MIN);	// near death ext
+				}
+			}
+			else
+			{
+				SetSuitUpdate("!HEV_HLTH3", false, SUIT_NEXT_IN_10MIN);	// near death
+			}
+		}
 		else if (m_iHealth < 20)
-			SetSuitUpdate("!HEV_HLTH2", false, SUIT_NEXT_IN_10MIN);	// health critical
+		{
+			if (sv_freeman_usenewsuitlines.GetBool())
+			{
+				if (random->RandomInt(0, 1) == 0)
+				{
+					SetSuitUpdate("!HEV_HLTH2", false, SUIT_NEXT_IN_10MIN);	// health critical
+				}
+				else
+				{
+					SetSuitUpdate("!HEV_HLTH5", false, SUIT_NEXT_IN_10MIN);	// health critical ext
+				}
+			}
+			else
+			{
+				SetSuitUpdate("!HEV_HLTH2", false, SUIT_NEXT_IN_10MIN);	// health critical
+			}
+		}
 	
 		// give critical health warnings
 		if (!random->RandomInt(0,3) && flHealthPrev < 50)
@@ -1431,15 +1486,36 @@ int CBasePlayer::OnTakeDamage( const CTakeDamageInfo &inputInfo )
 
 	// if we're taking time based damage, warn about its continuing effects
 	if (fTookDamage && g_pGameRules->Damage_IsTimeBased( info.GetDamageType() ) && flHealthPrev < 75)
+	{
+		if (flHealthPrev < 50)
 		{
-			if (flHealthPrev < 50)
+			if (!random->RandomInt(0,3))
+				SetSuitUpdate("!HEV_DMG7", false, SUIT_NEXT_IN_5MIN); //seek medical attention
+		}
+		else
+		{
+			if (sv_freeman_usenewsuitlines.GetBool())
 			{
-				if (!random->RandomInt(0,3))
-					SetSuitUpdate("!HEV_DMG7", false, SUIT_NEXT_IN_5MIN); //seek medical attention
+				int healthdropping = (random->RandomInt(0, 2));
+				if (healthdropping == 0)
+				{
+					SetSuitUpdate("!HEV_HLTH1", false, SUIT_NEXT_IN_10MIN);	// health dropping, second
+				}
+				else if (healthdropping == 1)
+				{
+					SetSuitUpdate("!HEV_HLTH0", false, SUIT_NEXT_IN_10MIN);	// health dropping, first
+				}
+				else if (healthdropping == 2)
+				{
+					SetSuitUpdate("!HEV_HLTH4", false, SUIT_NEXT_IN_10MIN);	// health dropping ext
+				}
 			}
 			else
+			{
 				SetSuitUpdate("!HEV_HLTH1", false, SUIT_NEXT_IN_10MIN);	// health dropping
+			}
 		}
+	}
 
 	// Do special explosion damage effect
 	if ( bitsDamage & DMG_BLAST )
@@ -4381,11 +4457,11 @@ void CBasePlayer::CheckSuitUpdate()
 	// if in range of radiation source, ping geiger counter
 	UpdateGeigerCounter();
 
-	if ( g_pGameRules->IsMultiplayer() )
+	/*if ( g_pGameRules->IsMultiplayer() )
 	{
 		// don't bother updating HEV voice in multiplayer.
 		return;
-	}
+	}*/
 
 	if ( gpGlobals->curtime >= m_flSuitUpdate && m_flSuitUpdate > 0)
 	{
@@ -4440,11 +4516,11 @@ void CBasePlayer::SetSuitUpdate(const char *name, int fgroup, int iNoRepeatTime)
 	if ( !IsSuitEquipped() )
 		return;
 
-	if ( g_pGameRules->IsMultiplayer() )
+	/*if (g_pGameRules->IsMultiplayer())
 	{
 		// due to static channel design, etc. We don't play HEV sounds in multiplayer right now.
 		return;
-	}
+	}*/
 
 	// if name == NULL, then clear out the queue
 

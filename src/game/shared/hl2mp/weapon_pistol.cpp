@@ -335,11 +335,13 @@ void CWeaponPistol::PrimaryAttack( void )
 	//Factor in the view kick
 	AddViewKick();
 
+#ifndef CLIENT_DLL
 	if (!m_iClip1 && pOwner->GetAmmoCount(m_iPrimaryAmmoType) <= 0)
 	{
 		// HEV suit - indicate out of ammo condition
 		pOwner->SetSuitUpdate("!HEV_AMO0", FALSE, 0);
 	}
+#endif // CLIENT_DLL
 
 	Activity act = GetPrimaryAttackActivity();
 	SendWeaponAnim(act);
@@ -735,11 +737,13 @@ void CWeaponDualPistols::PrimaryAttack(void)
 	//Factor in the view kick
 	AddViewKick();
 
+#ifndef CLIENT_DLL
 	if (!m_iClip1 && pOwner->GetAmmoCount(m_iPrimaryAmmoType) <= 0)
 	{
 		// HEV suit - indicate out of ammo condition
 		pOwner->SetSuitUpdate("!HEV_AMO0", FALSE, 0);
 	}
+#endif // CLIENT_DLL
 
 	Activity act = GetPrimaryAttackActivity();
 	SendWeaponAnim(act);

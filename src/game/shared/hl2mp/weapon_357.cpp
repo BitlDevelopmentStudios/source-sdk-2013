@@ -186,9 +186,11 @@ void CWeapon357::PrimaryAttack( void )
 	CSoundEnt::InsertSound(SOUND_COMBAT, GetAbsOrigin(), 600, 0.2, GetOwner());
 #endif // CLIENT_DLL
 
-	if ( !m_iClip1 && pPlayer->GetAmmoCount( m_iPrimaryAmmoType ) <= 0 )
+#ifndef CLIENT_DLL
+	if (!m_iClip1 && pPlayer->GetAmmoCount(m_iPrimaryAmmoType) <= 0)
 	{
 		// HEV suit - indicate out of ammo condition
-		pPlayer->SetSuitUpdate( "!HEV_AMO0", FALSE, 0 ); 
+		pPlayer->SetSuitUpdate("!HEV_AMO0", FALSE, 0);
 	}
+#endif // CLIENT_DLL
 }

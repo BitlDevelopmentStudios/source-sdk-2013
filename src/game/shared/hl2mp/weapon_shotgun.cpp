@@ -469,11 +469,13 @@ void CWeaponShotgun::PrimaryAttack( void )
 	punch.Init( SharedRandomFloat( "shotgunpax", -2, -1 ), SharedRandomFloat( "shotgunpay", -2, 2 ), 0 );
 	pPlayer->ViewPunch( punch );
 
+#ifndef CLIENT_DLL
 	if (!m_iClip1 && pPlayer->GetAmmoCount(m_iPrimaryAmmoType) <= 0)
 	{
 		// HEV suit - indicate out of ammo condition
-		pPlayer->SetSuitUpdate("!HEV_AMO0", FALSE, 0); 
+		pPlayer->SetSuitUpdate("!HEV_AMO0", FALSE, 0);
 	}
+#endif // CLIENT_DLL
 
 	m_bNeedPump = true;
 }
@@ -533,11 +535,13 @@ void CWeaponShotgun::SecondaryAttack( void )
 
 	m_iSecondaryAttacks++;
 
+#ifndef CLIENT_DLL
 	if (!m_iClip1 && pPlayer->GetAmmoCount(m_iPrimaryAmmoType) <= 0)
 	{
 		// HEV suit - indicate out of ammo condition
-		pPlayer->SetSuitUpdate("!HEV_AMO0", FALSE, 0); 
+		pPlayer->SetSuitUpdate("!HEV_AMO0", FALSE, 0);
 	}
+#endif // CLIENT_DLL
 
 	m_bNeedPump = true;
 }

@@ -30,6 +30,8 @@ Early Access Build v1 (WIP):
 - Added support for cl_righthand 1
 - Added automatic demo recording support.
 - Added sv_pure options for listen servers.
+- Fixed HEV suit sounds not playing.
+- Implemented some unused HEV sounds. Use the sv_freeman_usenewsuitlines ConVar to toggle them on and off.
 
 -----------------------------------------------------------------------------------------------------------------------
 MODDB EARLY ACCESS

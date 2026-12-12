@@ -408,6 +408,8 @@ int CHL2MP_Player::ConsiderFreemanPriority(void)
 	return clamp(priority, PLAYER_PRIORITY_LOW, PLAYER_PRIORITY_HIGH);
 }
 
+extern ConVar sv_freeman_usenewsuitlines;
+
 //-----------------------------------------------------------------------------
 // Purpose: Sets HL2 specific defaults.
 //-----------------------------------------------------------------------------
@@ -469,6 +471,13 @@ void CHL2MP_Player::Spawn(void)
 		ToggleGlow(true);
 		Color teamColor = COLOR_YELLOW;
 		SetGlowColor(teamColor.r(), teamColor.g(), teamColor.b(), teamColor.a());
+	}
+
+	//freeman spawns once so this shouldn't be as annoying as i think it would be....
+	//note that this is put outside of the above block. this was done intentionally for debugging.
+	if (IsFreeman() && sv_freeman_usenewsuitlines.GetBool())
+	{
+		SetSuitUpdate("!HEV_A0", false, SUIT_NEXT_IN_30MIN);
 	}
 	
 	if ( !IsObserver() )
@@ -1435,11 +1444,13 @@ bool CHL2MP_Player::HandleCommand_JoinTeam( int team )
 		return false;
 	}
 
+#ifndef _DEBUG
 	if (IsFreeman())
 	{
 		Warning("Cannot join another team as Freeman.\n");
 		return false;
 	}
+#endif
 
 	if ( team == TEAM_SPECTATOR )
 	{
@@ -1502,6 +1513,7 @@ bool CHL2MP_Player::HandleCommand_JoinClass(int iclass, bool brespawn)
 		return false;
 	}
 	
+#ifndef _DEBUG
 	if (iCurClass == CLS_FREEMAN)
 	{
 		Warning("Cleverly done, Mr. Freeman, but you're not supposed to be here.\n");
@@ -1513,6 +1525,7 @@ bool CHL2MP_Player::HandleCommand_JoinClass(int iclass, bool brespawn)
 		Warning("Dr. Freeman? Can you hear me? Do not go into the light!\n");
 		return false;
 	}
+#endif
 
 	if (iCurClass != GetPlayerClass())
 	{
@@ -1616,11 +1629,13 @@ bool CHL2MP_Player::ClientCommand( const CCommand &args )
 			Warning("Player sent bad joinclass syntax\n");
 		}
 
+#ifndef _DEBUG
 		if (IsFreeman())
 		{
 			Warning("Cannot join another class as Freeman.\n");
 			return true;
 		}
+#endif
 
 		if (ShouldRunRateLimitedCommand(args))
 		{
@@ -1629,6 +1644,22 @@ bool CHL2MP_Player::ClientCommand( const CCommand &args )
 		}
 		return true;
 	}
+#ifdef _DEBUG
+	else if (FStrEq(args[0], "jointeam"))
+	{
+		if (args.ArgC() < 2)
+		{
+			Warning("Player sent bad jointeam syntax\n");
+		}
+
+		if (ShouldRunRateLimitedCommand(args))
+		{
+			int iTeam = atoi(args[1]);
+			HandleCommand_JoinTeam(iTeam);
+		}
+		return true;
+	}
+#endif
 
 	return BaseClass::ClientCommand( args );
 }
