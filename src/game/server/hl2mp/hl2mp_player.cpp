@@ -475,9 +475,9 @@ void CHL2MP_Player::Spawn(void)
 
 	//freeman spawns once so this shouldn't be as annoying as i think it would be....
 	//note that this is put outside of the above block. this was done intentionally for debugging.
-	if (IsFreeman() && sv_freeman_usenewsuitlines.GetBool())
+	if (IsFreeman())
 	{
-		SetSuitUpdate("!HEV_A0", false, SUIT_NEXT_IN_30MIN);
+		SetSuitUpdate("!HEV_A0", false, 0);
 	}
 	
 	if ( !IsObserver() )

@@ -189,6 +189,13 @@ DESCRIPTION SERVER_OPTIONS
 		{ "0" }
 	}
 	
+	"sv_freeman_usenewsuitlines"
+	{
+		"#anticitizen_freeman_newhevlines"
+		{ BOOL }
+		{ "1" }
+	}
+	
 	"sv_lifecount_metropolice_override"
 	{
 		"#anticitizen_metropolice_lifecount"
