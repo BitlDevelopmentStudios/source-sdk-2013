@@ -159,6 +159,8 @@
 #include "module.h"
 #include "protect.h"
 
+#include "vphysics_dll.h"
+
 #undef CreateEvent
 
 extern vgui::IInputInternal *g_InputInternal;
@@ -978,6 +980,13 @@ extern IGameSystem *ViewportClientSystem();
 //-----------------------------------------------------------------------------
 ISourceVirtualReality *g_pSourceVR = NULL;
 
+enum VPhysRubikonUnsupportLevel
+{
+	RUBIKON_SUPPORTED,
+	RUBIKON_WARN,
+	RUBIKON_UNSUPPORTED
+};
+
 // Purpose: Called when the DLL is first loaded.
 // Input  : engineFactory - 
 // Output : int
@@ -1125,12 +1134,14 @@ int CHLClient::Init( CreateInterfaceFn appSystemFactory, CreateInterfaceFn physi
 	const char* szGameName = "Half-Life 2";
 	int iDXLevel = 0;
 	const char* szDXLevel = "7.0";
+	int iRubikonUnsupportedLevel = RUBIKON_SUPPORTED; // 0 = supported, 1 = warning, 2 = crash
 
 	KeyValuesAD pModData("GameInfo");
 	if (pModData->LoadFromFile(g_pFullFileSystem, "gameinfo.txt"))
 	{
 		szGameName = pModData->GetString("game", "Half-Life 2");
 		szDXLevel = pModData->GetString("DXLevel", "7.0");
+		iRubikonUnsupportedLevel = clamp(pModData->GetInt("RubikonUnsupportedLevel", RUBIKON_SUPPORTED), RUBIKON_SUPPORTED, RUBIKON_UNSUPPORTED);
 	}
 
 	// here, check the GPU.
@@ -1180,6 +1191,23 @@ int CHLClient::Init( CreateInterfaceFn appSystemFactory, CreateInterfaceFn physi
 		float curDXLevel = (float)(g_pMaterialSystemHardwareConfig->GetDXSupportLevel() / 10);
 
 		Msg("Game requires %s%s. Running on %s%.1f.\n", szDXName, szDXLevel, szDXName, curDXLevel);
+	}
+
+	// check the loaded vphysics dll now.
+	const char* szPhysType = VPhysicsUseRubikon() ? "Rubikon" : "IVP/Havok";
+	Msg("Physics system set to %s.\n", szPhysType);
+
+	if (VPhysicsUseRubikon())
+	{
+		switch (iRubikonUnsupportedLevel)
+		{
+			case RUBIKON_WARN:
+				Warning("%s may not function well under Rubikon. Some functionality may be impacted.", szGameName);
+				break;
+			case RUBIKON_UNSUPPORTED:
+				Error("%s does not function under Rubikon. Please remove the -rubikon parameter when launching this mod.", szGameName);
+				break;
+		}
 	}
 
 	// Add the client systems.	
