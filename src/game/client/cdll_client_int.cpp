@@ -1202,11 +1202,12 @@ int CHLClient::Init( CreateInterfaceFn appSystemFactory, CreateInterfaceFn physi
 		switch (iRubikonUnsupportedLevel)
 		{
 			case RUBIKON_WARN:
-				Warning("%s may not function well under Rubikon. Some functionality may be impacted.", szGameName);
+				Warning("%s may not function well under Rubikon. Some functionality may be impacted or is currently not supported.\n", szGameName);
 				break;
 			case RUBIKON_UNSUPPORTED:
 				Error("%s does not function under Rubikon. Please remove the -rubikon parameter when launching this mod.", szGameName);
-				break;
+				return false;
+				//no break needed
 		}
 	}
 
