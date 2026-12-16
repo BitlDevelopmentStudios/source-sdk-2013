@@ -1147,8 +1147,8 @@ void CInput::ExtraMouseSample( float frametime, bool active )
 
 void CInput::CreateMove ( int sequence_number, float input_sample_frametime, bool active )
 {	
-	CUserCmd *cmd = &m_pCommands[ sequence_number % MULTIPLAYER_BACKUP ];
-	CVerifiedUserCmd *pVerified = &m_pVerifiedCommands[ sequence_number % MULTIPLAYER_BACKUP ];
+	CUserCmd *cmd = &m_pCommands[ (unsigned int)sequence_number % MULTIPLAYER_BACKUP ];
+	CVerifiedUserCmd *pVerified = &m_pVerifiedCommands[ (unsigned int)sequence_number % MULTIPLAYER_BACKUP ];
 
 	cmd->Reset();
 
@@ -1350,7 +1350,7 @@ void CInput::EncodeUserCmdToBuffer( bf_write& buf, int sequence_number )
 void CInput::DecodeUserCmdFromBuffer( bf_read& buf, int sequence_number )
 {
 	CUserCmd nullcmd;
-	CUserCmd *cmd = &m_pCommands[ sequence_number % MULTIPLAYER_BACKUP];
+	CUserCmd *cmd = &m_pCommands[ (unsigned int)sequence_number % MULTIPLAYER_BACKUP ];
 
 	ReadUsercmd( &buf, cmd, &nullcmd );
 }
@@ -1359,9 +1359,9 @@ void CInput::ValidateUserCmd( CUserCmd *usercmd, int sequence_number )
 {
 	// Validate that the usercmd hasn't been changed
 	CRC32_t crc = usercmd->GetChecksum();
-	if ( crc != m_pVerifiedCommands[ sequence_number % MULTIPLAYER_BACKUP ].m_crc )
+	if ( crc != m_pVerifiedCommands[ (unsigned int)sequence_number % MULTIPLAYER_BACKUP ].m_crc )
 	{
-		*usercmd = m_pVerifiedCommands[ sequence_number % MULTIPLAYER_BACKUP ].m_cmd;
+		*usercmd = m_pVerifiedCommands[ (unsigned int)sequence_number % MULTIPLAYER_BACKUP ].m_cmd;
 	}
 }
 
@@ -1437,7 +1437,7 @@ CUserCmd *CInput::GetUserCmd( int sequence_number )
 {
 	Assert( m_pCommands );
 
-	CUserCmd *usercmd = &m_pCommands[ sequence_number % MULTIPLAYER_BACKUP ];
+	CUserCmd *usercmd = &m_pCommands[ (unsigned int)sequence_number % MULTIPLAYER_BACKUP ];
 
 	if ( usercmd->command_number != sequence_number )
 	{

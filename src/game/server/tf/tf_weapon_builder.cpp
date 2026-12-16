@@ -85,6 +85,9 @@ CTFWeaponBuilder::~CTFWeaponBuilder()
 //-----------------------------------------------------------------------------
 void CTFWeaponBuilder::SetSubType( int iSubType )
 {
+	if ( iSubType < 0 || iSubType >= OBJ_LAST )
+		return;
+
 	m_iObjectType = iSubType;
 
 	const CObjectInfo *pInfo = GetObjectInfo( m_iObjectType );
