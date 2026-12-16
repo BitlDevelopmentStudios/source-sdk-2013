@@ -73,7 +73,7 @@
 // Planes come in pairs, thus an even number.
 #define	MAX_MAP_PLANES					65536
 #define	MAX_MAP_NODES					65536
-#define	MAX_MAP_BRUSHSIDES				65536
+#define	MAX_MAP_BRUSHSIDES				655360
 #define	MAX_MAP_LEAFS					65536
 #define	MAX_MAP_VERTS					65536
 #define MAX_MAP_VERTNORMALS				256000

@@ -140,6 +140,13 @@ CTFPlayerModelPanel::CTFPlayerModelPanel( vgui::Panel *pParent, const char *pNam
 	m_bDrawActionSlotEffects = false;
 	m_bDrawTauntParticles = false;
 	m_strPlayerModelOverride = "";
+
+	m_StatTrackModel.m_bDisabled = true;
+	m_StatTrackModel.m_pStudioHdr = NULL;
+	m_StatTrackModel.m_unMdlCacheSerial = 0;
+	m_StatTrackModel.m_flCycleStartTime = 0.f;
+	SetIdentityMatrix( m_StatTrackModel.m_MDLToWorld );
+	m_flStatTrackScale = 1.0f;
 }
 
 //-----------------------------------------------------------------------------
@@ -147,6 +154,9 @@ CTFPlayerModelPanel::CTFPlayerModelPanel( vgui::Panel *pParent, const char *pNam
 //-----------------------------------------------------------------------------
 CTFPlayerModelPanel::~CTFPlayerModelPanel( void )
 {
+	delete m_StatTrackModel.m_pStudioHdr;
+	m_StatTrackModel.m_pStudioHdr = NULL;
+
 	m_vecItemsLoaded.PurgeAndDeleteElements();
 	m_ItemsToCarry.PurgeAndDeleteElements();
 
@@ -195,7 +205,7 @@ void CTFPlayerModelPanel::ApplySettings( KeyValues *inResourceData )
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-void CTFPlayerModelPanel::SetToPlayerClass( int iClass, bool bForceRefresh /*= false*/, const char *pszPlayerModelOverride /*= NULL*/, bool bOverrideUsesClassAnimations /*= false*/ )
+void CTFPlayerModelPanel::SetToPlayerClass( int iClass, bool bForceRefresh /*= false*/, const char *pszPlayerModelOverride /*= NULL*/ )
 {
 	if ( !m_strPlayerModelOverride.IsEqual_CaseInsensitive( pszPlayerModelOverride ) )
 	{
@@ -219,10 +229,6 @@ void CTFPlayerModelPanel::SetToPlayerClass( int iClass, bool bForceRefresh /*= f
 		if ( !m_strPlayerModelOverride.IsEmpty() )
 		{
 			SetMDL( m_strPlayerModelOverride.Get() );
-			if ( bOverrideUsesClassAnimations )
-			{
-				HoldFirstValidItem( true );
-			}
 		}
 		else
 		{
@@ -259,7 +265,7 @@ void CTFPlayerModelPanel::SetToPlayerClass( int iClass, bool bForceRefresh /*= f
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-void CTFPlayerModelPanel::HoldFirstValidItem( bool bPreserveModelOverride /*= false*/ )
+void CTFPlayerModelPanel::HoldFirstValidItem( void )
 {
 	RemoveAdditionalModels();
 
@@ -287,7 +293,7 @@ void CTFPlayerModelPanel::HoldFirstValidItem( bool bPreserveModelOverride /*= fa
 
 	if ( iDesiredSlot != -1 )
 	{
-		UpdateHeldItem( iDesiredSlot, bPreserveModelOverride );
+		UpdateHeldItem( iDesiredSlot );
 		return;
 	}
 
@@ -301,19 +307,19 @@ void CTFPlayerModelPanel::HoldFirstValidItem( bool bPreserveModelOverride /*= fa
 
 	if ( pItem && pItem->IsValid() )
 	{
-		SwitchHeldItemTo( pItem, bPreserveModelOverride );
+		SwitchHeldItemTo( pItem );
 	}
 }
 
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-bool CTFPlayerModelPanel::HoldItemInSlot( int iSlot, bool bPreserveModelOverride /*= false*/ )
+bool CTFPlayerModelPanel::HoldItemInSlot( int iSlot )
 {
 	if ( m_iCurrentClassIndex == TF_CLASS_UNDEFINED )
 		return false;
 
-	return UpdateHeldItem( iSlot, bPreserveModelOverride );
+	return UpdateHeldItem( iSlot );
 }
 
 //-----------------------------------------------------------------------------
@@ -355,7 +361,7 @@ bool CTFPlayerModelPanel::HoldItem( int iItemNumber )
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-bool CTFPlayerModelPanel::UpdateHeldItem( int iDesiredSlot, bool bPreserveModelOverride /*= false*/ )
+bool CTFPlayerModelPanel::UpdateHeldItem( int iDesiredSlot )
 {
 	m_pHeldItem = NULL;
 
@@ -367,7 +373,7 @@ bool CTFPlayerModelPanel::UpdateHeldItem( int iDesiredSlot, bool bPreserveModelO
 		// Also ignore requests to equip non-wearables that are never actively equipped
 		if ( bIsTauntItem || ( !pItem->GetStaticData()->IsAWearable() && pItem->GetAnimationSlot() != -2 ) )
 		{
-			SwitchHeldItemTo( pItem, bPreserveModelOverride );
+			SwitchHeldItemTo( pItem );
 			return true;
 		}
 	}
@@ -375,12 +381,12 @@ bool CTFPlayerModelPanel::UpdateHeldItem( int iDesiredSlot, bool bPreserveModelO
 	// If we were trying to switch to a new item, and it's not valid, stick to our current
 	if ( iDesiredSlot != m_iCurrentSlotIndex )
 	{
-		UpdateHeldItem( m_iCurrentSlotIndex, bPreserveModelOverride );
+		UpdateHeldItem( m_iCurrentSlotIndex );
 		return false;
 	}
 
 	// We were trying to stay on the current weapon, and it's not valid. Find anything.
-	HoldFirstValidItem( bPreserveModelOverride );
+	HoldFirstValidItem();
 	return false;
 }
 
@@ -518,7 +524,7 @@ void CTFPlayerModelPanel::FireEvent( const char *pszEventName, const char *pszEv
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
-void CTFPlayerModelPanel::SwitchHeldItemTo( CEconItemView *pItem, bool bPreserveModelOverride /*= false*/ )
+void CTFPlayerModelPanel::SwitchHeldItemTo( CEconItemView *pItem )
 {
 	m_nBody = 0;
 
@@ -539,7 +545,7 @@ void CTFPlayerModelPanel::SwitchHeldItemTo( CEconItemView *pItem, bool bPreserve
 		}
 		else
 		{
-			SetToPlayerClass( m_iCurrentClassIndex, false, bPreserveModelOverride ? m_strPlayerModelOverride.Get() : NULL, bPreserveModelOverride );
+			SetToPlayerClass( m_iCurrentClassIndex );
 		}
 	}
 
@@ -556,7 +562,8 @@ void CTFPlayerModelPanel::SwitchHeldItemTo( CEconItemView *pItem, bool bPreserve
 
 	m_StatTrackModel.m_bDisabled = true;
 	m_StatTrackModel.m_MDL.SetMDL( MDLHANDLE_INVALID );
-	m_StatTrackModel.m_pStudioHdr = NULL;  // ADDED: Clear the studio header
+	delete m_StatTrackModel.m_pStudioHdr;
+	m_StatTrackModel.m_pStudioHdr = NULL;
 
 	CAttribute_String attrModule;
 	if ( GetStattrak( m_pHeldItem, &attrModule ) )
@@ -593,8 +600,9 @@ void CTFPlayerModelPanel::SwitchHeldItemTo( CEconItemView *pItem, bool bPreserve
 			}
 
 			MDLHandle_t hStatTrackMDL = mdlcache->FindMDL( attrModule.value().c_str() );
-			if ( mdlcache->IsErrorModel( hStatTrackMDL ) )
+			if ( ( hStatTrackMDL != MDLHANDLE_INVALID ) && mdlcache->IsErrorModel( hStatTrackMDL ) )
 			{
+				mdlcache->Release( hStatTrackMDL );
 				hStatTrackMDL = MDLHANDLE_INVALID;
 			}
 
@@ -610,6 +618,7 @@ void CTFPlayerModelPanel::SwitchHeldItemTo( CEconItemView *pItem, bool bPreserve
 						m_StatTrackModel.m_pStudioHdr = new CStudioHdr();
 					}
 					m_StatTrackModel.m_pStudioHdr->Init( pStudioHdr, mdlcache );
+					m_StatTrackModel.m_unMdlCacheSerial = vgui::ivgui()->GetMdlCacheSerial();
 				}
 
 				mdlcache->Release( hStatTrackMDL );
@@ -696,7 +705,7 @@ void CTFPlayerModelPanel::SwitchHeldItemTo( CEconItemView *pItem, bool bPreserve
 		{
 			ClearScene();
 
-			CStudioHdr &studioHdr = *m_RootMDL.m_pStudioHdr;
+			CStudioHdr &studioHdr = *GetRootStudioHdr();
 			int iSequence = LookupSequence( &studioHdr, pSequence );
 			if ( iSequence >= 0 )
 			{
@@ -838,7 +847,7 @@ void CTFPlayerModelPanel::UpdateWeaponBodygroups( bool bModifyDeployedOnlyBodygr
 void CTFPlayerModelPanel::UpdateHiddenBodyGroups( CEconItemView* pItem )
 {
 	MDLCACHE_CRITICAL_SECTION();
-	CStudioHdr &studioHdr = *m_RootMDL.m_pStudioHdr;
+	CStudioHdr &studioHdr = *GetRootStudioHdr();
 
 	int iNumBodyGroups = pItem->GetStaticData()->GetNumModifiedBodyGroups( 0 );
 	for ( int i=0; i<iNumBodyGroups; ++i )
@@ -867,6 +876,18 @@ void CTFPlayerModelPanel::UpdateHiddenBodyGroups( CEconItemView* pItem )
 				continue;
 
 			::SetBodygroup( &studioHdr, m_nBody, iBodyGroup, 1 );			// force state to '1' here to mean hidden
+			SetBody( m_nBody );
+		}
+
+		FOR_EACH_VEC( pStyle->GetAdditionalForcedBodygroups(), i )
+		{
+			const CEconStyleInfo::ForcedBodygroup_t &forcedBodygroup = pStyle->GetAdditionalForcedBodygroups()[i];
+			int iBodyGroup = FindBodygroupByName( &studioHdr, forcedBodygroup.m_strName );
+
+			if ( iBodyGroup == -1 )
+				continue;
+
+			::SetBodygroup( &studioHdr, m_nBody, iBodyGroup, forcedBodygroup.m_iValue );
 			SetBody( m_nBody );
 		}
 	}
@@ -909,7 +930,7 @@ void CTFPlayerModelPanel::EquipAllWearables( CEconItemView *pHeldItem )
 {
 	// First, reset all our bodygroups
 	MDLCACHE_CRITICAL_SECTION();
-	CStudioHdr &studioHdr = *m_RootMDL.m_pStudioHdr;
+	CStudioHdr &studioHdr = *GetRootStudioHdr();
 
 	const CEconItemSchema::BodygroupStateMap_t& mapBodygroupState = GetItemSchema()->GetDefaultBodygroupStateMap();
 
@@ -1003,13 +1024,13 @@ void CTFPlayerModelPanel::EquipItem( CEconItemView *pItem )
 
 		if ( iAnimSlot == -1 )
 		{
-			if ( strcmp( pItemDef->GetItemClass(), "tf_weapon_katana" ) == 0 && m_iCurrentClassIndex == TF_CLASS_DEMOMAN )
+			if ( ( strcmp( pItemDef->GetItemClass(), "tf_weapon_katana" ) == 0 ) && ( m_iCurrentClassIndex == TF_CLASS_DEMOMAN ) )
 			{
 				iAnimSlot = TF_WPN_TYPE_ITEM1;
 			}
 			else
 			{
-				iAnimSlot = pItemDef->GetLoadoutSlot(m_iCurrentClassIndex);
+				iAnimSlot = pItemDef->GetLoadoutSlot( m_iCurrentClassIndex );
 			}
 		}
 
@@ -1019,10 +1040,10 @@ void CTFPlayerModelPanel::EquipItem( CEconItemView *pItem )
 			MDLCACHE_CRITICAL_SECTION();
 
 			// Get the studio header of the root model.
-			if ( !m_RootMDL.m_pStudioHdr )
+			if ( !GetRootStudioHdr() )
 				return;
 
-			CStudioHdr &studioHdr = *m_RootMDL.m_pStudioHdr;
+			CStudioHdr &studioHdr = *GetRootStudioHdr();
 			int iSequence = FindSequenceFromActivity( &studioHdr, s_pszDefaultAnimForWpnSlot[ iAnimSlot ] );
 			if ( iSequence != ACT_INVALID )
 			{
@@ -1060,14 +1081,11 @@ void CTFPlayerModelPanel::EquipItem( CEconItemView *pItem )
 				}
 
 				int iIndex = m_AttachedModels.AddToTail();
-				MDLHandle_t hMDL = mdlcache->FindMDL( pModel->m_pszModelName );
-				if ( mdlcache->IsErrorModel( hMDL ) )
-				{
-					hMDL = MDLHANDLE_INVALID;
-				}
+				MDLHandle_t hFoundMDL = mdlcache->FindMDL( pModel->m_pszModelName );
+				MDLHandle_t hMDL = mdlcache->IsErrorModel( hFoundMDL ) ? MDLHANDLE_INVALID : hFoundMDL;
 				m_AttachedModels[iIndex].m_MDL.SetMDL( hMDL );
-				m_AttachedModels[iIndex].m_MDL.m_nSkin = ( pItem->GetSkin( m_iTeam ) != -1 ? pItem->GetSkin( m_iTeam ) : ( m_iTeam == TF_TEAM_RED ? 0 : 1 ) );
-				mdlcache->Release( hMDL ); // counterbalance addref from within FindMDL
+				m_AttachedModels[iIndex].m_MDL.m_nSkin = ( ( pItem->GetSkin( m_iTeam ) != -1 ) ? pItem->GetSkin( m_iTeam ) : ( ( m_iTeam == TF_TEAM_RED ) ? 0 : 1 ) );
+				mdlcache->Release( hFoundMDL ); // counterbalance addref from within FindMDL (even for the error model)
 
 				m_AttachedModels[iIndex].m_MDL.m_pProxyData = static_cast<IClientRenderable*>( pItem );
 				m_AttachedModels[iIndex].m_bDisabled = false;
@@ -1096,14 +1114,11 @@ void CTFPlayerModelPanel::EquipItem( CEconItemView *pItem )
 				}
 
 				int iIndex = m_AttachedModels.AddToTail();
-				MDLHandle_t hMDL = mdlcache->FindMDL( pModel->m_pszModelName );
-				if ( mdlcache->IsErrorModel( hMDL ) )
-				{
-					hMDL = MDLHANDLE_INVALID;
-				}
+				MDLHandle_t hFoundMDL = mdlcache->FindMDL( pModel->m_pszModelName );
+				MDLHandle_t hMDL = mdlcache->IsErrorModel( hFoundMDL ) ? MDLHANDLE_INVALID : hFoundMDL;
 				m_AttachedModels[iIndex].m_MDL.SetMDL( hMDL );
-				m_AttachedModels[iIndex].m_MDL.m_nSkin = ( pItem->GetSkin( m_iTeam ) != -1 ? pItem->GetSkin( m_iTeam ) : ( m_iTeam == TF_TEAM_RED ? 0 : 1 ) );
-				mdlcache->Release( hMDL ); // counterbalance addref from within FindMDL
+				m_AttachedModels[iIndex].m_MDL.m_nSkin = ( ( pItem->GetSkin( m_iTeam ) != -1 ) ? pItem->GetSkin( m_iTeam ) : ( ( m_iTeam == TF_TEAM_RED ) ? 0 : 1 ) );
+				mdlcache->Release( hFoundMDL ); // counterbalance addref from within FindMDL (even for the error model)
 
 				m_AttachedModels[iIndex].m_MDL.m_pProxyData = static_cast<IClientRenderable*>( pItem );
 				m_AttachedModels[iIndex].m_bDisabled = false;
@@ -1310,7 +1325,7 @@ void CTFPlayerModelPanel::UpdatePreviewVisuals()
 	if ( !m_StatTrackModel.m_bDisabled )
 	{
 		int iSkin = 0;
-		iSkin = m_iTeam == TF_TEAM_RED ? 0 : 1;
+		iSkin = ( m_iTeam == TF_TEAM_RED ) ? 0 : 1;
 		m_StatTrackModel.m_MDL.m_nSkin = iSkin;
 	}
 
@@ -1474,7 +1489,7 @@ CEconItemView *CTFPlayerModelPanel::GetLoadoutItemFromMDLHandle( loadout_positio
 		CEconItemView *pItem = m_ItemsToCarry[i];
 		int iLoadoutSlot = pItem->GetStaticData()->GetLoadoutSlot( m_iCurrentClassIndex );
 		if ( ( IsMiscSlot( iLoadoutSlot ) && IsMiscSlot( iPosition ) ) ||
-			 ( iLoadoutSlot == iPosition && iLoadoutSlot <= LOADOUT_POSITION_PDA2 && iLoadoutSlot >= LOADOUT_POSITION_PRIMARY ) )
+			 ( ( iLoadoutSlot == iPosition ) && ( iLoadoutSlot <= LOADOUT_POSITION_PDA2 ) && ( iLoadoutSlot >= LOADOUT_POSITION_PRIMARY ) ) )
 		{
 			const char * pDisplayModel = pItem->GetPlayerDisplayModel( m_iCurrentClassIndex, m_iTeam );
 			if ( pDisplayModel )
@@ -1544,8 +1559,8 @@ void CTFPlayerModelPanel::RenderingMergedModel( IMatRenderContext *pRenderContex
 	// so we have to test each slot individually
 	UpdateCosmeticParticles( pRenderContext, pStudioHdr, mdlHandle, pWorldMatrix, iSystem, pEconItem );
 
-	//render the attached models ONLY if the current slot is the position for this item, OR if the current slot is a taunt AND this item is a weapon
-	if ( m_iCurrentSlotIndex == iPosition || ( m_iCurrentSlotIndex >= LOADOUT_POSITION_TAUNT && iSystem == SYSTEM_WEAPON ) )
+	// Render the attached models ONLY if the current slot is the position for this item, OR if the current slot is a taunt AND this item is a weapon
+	if ( ( m_iCurrentSlotIndex == iPosition ) || ( ( m_iCurrentSlotIndex >= LOADOUT_POSITION_TAUNT ) && ( iSystem == SYSTEM_WEAPON ) ) )
 	{
 		RenderStatTrack( pStudioHdr, pWorldMatrix );
 		RenderAttachedModels( pStudioHdr, pWorldMatrix );
@@ -1584,6 +1599,16 @@ bool CTFPlayerModelPanel::RenderStatTrack( CStudioHdr *pStudioHdr, matrix3x4_t *
 	{
 		matrix3x4_t matMergeBoneToWorld[MAXSTUDIOBONES];
 
+		// The StatTrak model isn't one of m_aMergeMDLs, so ValidateMDLs() doesn't cover it. Rebuild its
+		// cached header if the MDL cache was flushed (r_flushlod, model detail change, etc.) since it was created.
+		const uint32 uMdlCacheSerial = vgui::ivgui()->GetMdlCacheSerial();
+		if ( m_StatTrackModel.m_pStudioHdr && ( m_StatTrackModel.m_unMdlCacheSerial != uMdlCacheSerial ) )
+		{
+			delete m_StatTrackModel.m_pStudioHdr;
+			m_StatTrackModel.m_pStudioHdr = new CStudioHdr( m_StatTrackModel.m_MDL.GetStudioHdr(), mdlcache );
+			m_StatTrackModel.m_unMdlCacheSerial = uMdlCacheSerial;
+		}
+
 		// Get the StatTrak model's studio header from the MDL cache
 		CStudioHdr* pStatTrackStudioHdr = m_StatTrackModel.m_pStudioHdr;
 
@@ -1601,7 +1626,7 @@ bool CTFPlayerModelPanel::RenderStatTrack( CStudioHdr *pStudioHdr, matrix3x4_t *
 
 		// If we have a valid mesh, bonemerge it. If we have an invalid mesh we can't bonemerge because
 		// it'll crash trying to pull data from the missing header.
-		if ( pStatTrackStudioHdr != NULL && pStudioHdr != NULL )
+		if ( ( pStatTrackStudioHdr != NULL ) && pStatTrackStudioHdr->IsValid() && ( pStudioHdr != NULL ) )
 		{
 			// The StatTrak model should bone-merge with the WEAPON (pStudioHdr), not the player model
 			// Parameters: (source header, output matrices, parent header, parent matrices, local transform)
@@ -2156,7 +2181,7 @@ void CTFPlayerModelPanel::ProcessSequence( CChoreoScene *scene, CChoreoEvent *ev
 {
 	Assert( event->GetType() == CChoreoEvent::SEQUENCE );
 
-	CStudioHdr &studioHdr = *m_RootMDL.m_pStudioHdr;
+	CStudioHdr &studioHdr = *GetRootStudioHdr();
 
 	if ( !event->GetActor() )
 		return;
@@ -2234,7 +2259,7 @@ void CTFPlayerModelPanel::ProcessLoop( CChoreoScene *scene, CChoreoEvent *event 
 //-----------------------------------------------------------------------------
 LocalFlexController_t CTFPlayerModelPanel::GetNumFlexControllers( void )
 {
-	CStudioHdr &studioHdr = *m_RootMDL.m_pStudioHdr;
+	CStudioHdr &studioHdr = *GetRootStudioHdr();
 	return studioHdr.numflexcontrollers();
 }
 
@@ -2243,7 +2268,7 @@ LocalFlexController_t CTFPlayerModelPanel::GetNumFlexControllers( void )
 //-----------------------------------------------------------------------------
 const char *CTFPlayerModelPanel::GetFlexDescFacs( int iFlexDesc )
 {
-	CStudioHdr &studioHdr = *m_RootMDL.m_pStudioHdr;
+	CStudioHdr &studioHdr = *GetRootStudioHdr();
 
 	mstudioflexdesc_t *pflexdesc = studioHdr.pFlexdesc( iFlexDesc );
 
@@ -2255,7 +2280,7 @@ const char *CTFPlayerModelPanel::GetFlexDescFacs( int iFlexDesc )
 //-----------------------------------------------------------------------------
 const char *CTFPlayerModelPanel::GetFlexControllerName( LocalFlexController_t iFlexController )
 {
-	CStudioHdr &studioHdr = *m_RootMDL.m_pStudioHdr;
+	CStudioHdr &studioHdr = *GetRootStudioHdr();
 
 	mstudioflexcontroller_t *pflexcontroller = studioHdr.pFlexcontroller( iFlexController );
 
@@ -2267,7 +2292,7 @@ const char *CTFPlayerModelPanel::GetFlexControllerName( LocalFlexController_t iF
 //-----------------------------------------------------------------------------
 const char *CTFPlayerModelPanel::GetFlexControllerType( LocalFlexController_t iFlexController )
 {
-	CStudioHdr &studioHdr = *m_RootMDL.m_pStudioHdr;
+	CStudioHdr &studioHdr = *GetRootStudioHdr();
 
 	mstudioflexcontroller_t *pflexcontroller = studioHdr.pFlexcontroller( iFlexController );
 
@@ -2298,7 +2323,7 @@ void CTFPlayerModelPanel::SetFlexWeight( LocalFlexController_t index, float valu
 {
 	if (index >= 0 && index < GetNumFlexControllers())
 	{
-		CStudioHdr &studioHdr = *m_RootMDL.m_pStudioHdr;
+		CStudioHdr &studioHdr = *GetRootStudioHdr();
 
 		mstudioflexcontroller_t *pflexcontroller = studioHdr.pFlexcontroller( index );
 
@@ -2319,7 +2344,7 @@ float CTFPlayerModelPanel::GetFlexWeight( LocalFlexController_t index )
 {
 	if (index >= 0 && index < GetNumFlexControllers())
 	{
-		CStudioHdr &studioHdr = *m_RootMDL.m_pStudioHdr;
+		CStudioHdr &studioHdr = *GetRootStudioHdr();
 
 		mstudioflexcontroller_t *pflexcontroller = studioHdr.pFlexcontroller( index );
 
@@ -2342,7 +2367,7 @@ void CTFPlayerModelPanel::SetupFlexWeights( void )
 		return;
 
 	// initialize the models local to global flex controller mappings
-	CStudioHdr &studioHdr = *m_RootMDL.m_pStudioHdr;
+	CStudioHdr &studioHdr = *GetRootStudioHdr();
 	if (studioHdr.pFlexcontroller( LocalFlexController_t(0) )->localToGlobal == -1)
 	{
 		for ( LocalFlexController_t i = LocalFlexController_t(0); i < studioHdr.numflexcontrollers(); i++)
@@ -2574,7 +2599,7 @@ void CTFPlayerModelPanel::ProcessFlexAnimation( CChoreoScene *scene, CChoreoEven
 {
 	Assert( event->GetType() == CChoreoEvent::FLEXANIMATION );
 
-	CStudioHdr &studioHdr = *m_RootMDL.m_pStudioHdr;
+	CStudioHdr &studioHdr = *GetRootStudioHdr();
 	CStudioHdr *hdr = &studioHdr;
 	if ( !hdr )
 		return;
@@ -2789,7 +2814,7 @@ void CTFPlayerModelPanel::AddVisemesForSentence( Emphasized_Phoneme *classes, fl
 //-----------------------------------------------------------------------------
 void CTFPlayerModelPanel::AddViseme( Emphasized_Phoneme *classes, float emphasis_intensity, int phoneme, float scale, bool newexpression )
 {
-	CStudioHdr &studioHdr = *m_RootMDL.m_pStudioHdr;
+	CStudioHdr &studioHdr = *GetRootStudioHdr();
 	CStudioHdr *hdr = &studioHdr;
 	if ( !hdr )
 		return;
@@ -2962,7 +2987,7 @@ void CTFPlayerModelPanel::ComputeBlendedSetting( Emphasized_Phoneme *classes, fl
 //-----------------------------------------------------------------------------
 void CTFPlayerModelPanel::InitPhonemeMappings( void )
 {
-	CStudioHdr *pStudioHdr = m_RootMDL.m_pStudioHdr;
+	CStudioHdr *pStudioHdr = GetRootStudioHdr();
 	if ( pStudioHdr && pStudioHdr->IsValid() )
 	{
 		char szBasename[MAX_PATH];

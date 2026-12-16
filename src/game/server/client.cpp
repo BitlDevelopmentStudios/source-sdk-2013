@@ -1011,14 +1011,19 @@ CON_COMMAND_F_COMPLETION(give, "Give item to player. Syntax: <item name>", FCVAR
 		return;
 	}
 
-	// Dirty hack to avoid suit playing its pickup sound
-	if (FStrEq(pszClassName, "item_suit"))
+	// Don't allow regular users to create point_servercommand entities for the same reason as blocking ent_fire
+	if (!Q_stricmp(pszClassName, "point_servercommand"))
+	{
+		if (!UTIL_CanPlayerUseEntityIO(pPlayer))
+			return;
+	}
+
+	// Dirty hack to avoid suit playing it's pickup sound
+	if (!Q_stricmp(pszClassName, "item_suit"))
 	{
 		pPlayer->EquipSuit(false);
 		return;
 	}
-
-	pPlayer->GiveNamedItem(pszClassName);
 }
 
 
