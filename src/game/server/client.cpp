@@ -888,26 +888,7 @@ struct ClassNamePrefix_t
 {
 	ClassNamePrefix_t(const char* pszPrefix, bool bKeepPrefix) : m_pszPrefix(pszPrefix), m_bKeepPrefix(bKeepPrefix)
 	{
-		char item_to_give[ 256 ];
-		Q_strncpy( item_to_give, args[1], sizeof( item_to_give ) );
-		Q_strlower( item_to_give );
-
-		// Don't allow regular users to create point_servercommand entities for the same reason as blocking ent_fire
-		if ( !Q_stricmp( item_to_give, "point_servercommand" ) )
-		{
-			if ( !UTIL_CanPlayerUseEntityIO( pPlayer ) )
-				return;
-		}
-
-		// Dirty hack to avoid suit playing it's pickup sound
-		if ( !Q_stricmp( item_to_give, "item_suit" ) )
-		{
-			pPlayer->EquipSuit( false );
-			return;
-		}
-
-		string_t iszItem = AllocPooledString( item_to_give );	// Make a copy of the classname
-		pPlayer->GiveNamedItem( STRING(iszItem) );
+		m_nLength = strlen(pszPrefix);
 	}
 
 	const char* m_pszPrefix;
@@ -1030,14 +1011,19 @@ CON_COMMAND_F_COMPLETION(give, "Give item to player. Syntax: <item name>", FCVAR
 		return;
 	}
 
-	// Dirty hack to avoid suit playing its pickup sound
-	if (FStrEq(pszClassName, "item_suit"))
+	// Don't allow regular users to create point_servercommand entities for the same reason as blocking ent_fire
+	if (!Q_stricmp(pszClassName, "point_servercommand"))
+	{
+		if (!UTIL_CanPlayerUseEntityIO(pPlayer))
+			return;
+	}
+
+	// Dirty hack to avoid suit playing it's pickup sound
+	if (!Q_stricmp(pszClassName, "item_suit"))
 	{
 		pPlayer->EquipSuit(false);
 		return;
 	}
-
-	pPlayer->GiveNamedItem(pszClassName);
 }
 
 

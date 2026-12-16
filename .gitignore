@@ -524,3 +524,5 @@ mapsrc/*/*.bsp
 vpksrc/*.privatekey.vdf
 *.vpk
 game/data/mod.zip
+src/lib/public/x64/protobuf.lib
+src/devtools/bin/x64/protoc.exe
