@@ -41,7 +41,7 @@ ConVar cl_freeman_hl2deathcamera("cl_freeman_hl2deathcamera", "1", FCVAR_ARCHIVE
 ConVar cl_ragdollblood("cl_ragdollblood", "1", FCVAR_ARCHIVE);
 ConVar cl_ragdollblood_intensity("cl_ragdollblood_intensity", "1", FCVAR_ARCHIVE, "", true, 0, true, 2);
 
-ConVar cl_freeman_priority("cl_freeman_priority", "1", FCVAR_ARCHIVE);
+ConVar cl_freeman_priority("cl_freeman_priority", "1", FCVAR_ARCHIVE | FCVAR_USERINFO);
 
 LINK_ENTITY_TO_CLASS( player, C_HL2MP_Player );
 
