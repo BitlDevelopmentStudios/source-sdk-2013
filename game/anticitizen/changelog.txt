@@ -32,6 +32,7 @@ Early Access Build v1 (WIP):
 - Added sv_pure options for listen servers.
 - Fixed HEV suit sounds not playing.
 - Implemented some unused HEV sounds. Use the sv_freeman_usenewsuitlines ConVar to toggle them on and off.
+- Added a mod_version command.
 
 -----------------------------------------------------------------------------------------------------------------------
 MODDB EARLY ACCESS
