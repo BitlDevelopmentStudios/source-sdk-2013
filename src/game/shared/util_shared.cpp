@@ -1692,7 +1692,7 @@ const char *GetCleanMapName( const char *pszUnCleanMapName, char (&pszTmp)[256])
 	return pszUnCleanMapName;
 }
 
-const char* UTIL_GetModVersion(bool cmd)
+const char* UTIL_GetModVersion(bool full)
 {
 	char verString[1024];
 	const char* result = "";
@@ -1707,7 +1707,7 @@ const char* UTIL_GetModVersion(bool cmd)
 
 		filesystem->Close(fh);
 
-		if (cmd)
+		if (full)
 		{
 			const char* modName = "";
 			KeyValuesAD pKVGameInfo("GameInfo");
@@ -1716,7 +1716,7 @@ const char* UTIL_GetModVersion(bool cmd)
 				modName = pKVGameInfo->GetString("game", "Half-Life 2");
 			}
 
-			Q_snprintf(verString, sizeof(verString), "%s Version: %s (%s, %s)\n", modName, GameInfo + 8, __DATE__, __TIME__);
+			Q_snprintf(verString, sizeof(verString), "%s | Version: %s (%s, %s)\n", modName, GameInfo + 8, __DATE__, __TIME__);
 		}
 		else
 		{
