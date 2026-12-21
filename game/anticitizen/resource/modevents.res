@@ -71,4 +71,12 @@
 	"localplayer_respawn"
 	{
 	}
+	
+	"gameui_activated"
+	{
+	}
+	
+	"gameui_hidden"
+	{
+	}
 }
