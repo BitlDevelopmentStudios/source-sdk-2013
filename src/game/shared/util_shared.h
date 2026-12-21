@@ -700,6 +700,8 @@ const char		   *UTIL_GetActiveOperationString();
 
 const char *GetCleanMapName( const char *pszUnCleanMapName, char (&pszTmp)[256] );
 
+const char* UTIL_GetModVersion(bool full = false);
+
 inline bool	MapHasPrefix( const char *pszUnCleanMapName, const char *prefix )
 {
 	char maptmp[ 256 ];
