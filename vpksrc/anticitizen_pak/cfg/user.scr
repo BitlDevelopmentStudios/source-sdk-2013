@@ -142,6 +142,23 @@ DESCRIPTION INFO_OPTIONS
 		{ "1" }
 	}
 	
+	
+	"cl_first_person_legs"
+	{
+		"#anticitizen_firstperson_legs"
+		"#anticitizen_firstperson_legs_tooltip"
+		{ BOOL }
+		{ "0" }
+	}
+	
+	"cl_freeman_first_person_legs"
+	{
+		"#anticitizen_firstperson_legs_freeman"
+		"#anticitizen_firstperson_legs_freeman_tooltip"
+		{ BOOL }
+		{ "1" }
+	}
+	
 	"cl_ragdoll_collide"
 	{
 		"#anticitizen_ragdoll_collisions"
