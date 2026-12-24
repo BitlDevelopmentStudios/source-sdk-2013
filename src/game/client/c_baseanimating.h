@@ -474,6 +474,7 @@ protected:
 
 #ifdef GLOWS_ENABLE
 	virtual void					UpdateGlow();
+	virtual bool					IsGlowEnabled(void) { return true; }
 #endif
 
 private:

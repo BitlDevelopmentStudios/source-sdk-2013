@@ -141,7 +141,7 @@ void C_BaseCombatCharacter::UpdateGlowEffect( void )
 		DestroyGlowEffect();
 	}
 
-	if (!IsGlowEffectEnabled())
+	if (!IsGlowEnabled())
 	{
 		return;
 	}
