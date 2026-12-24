@@ -6807,6 +6807,11 @@ void C_BaseAnimating::MoveBoneAttachments( C_BaseAnimating* attachTarget )
 #ifdef GLOWS_ENABLE
 void C_BaseAnimating::UpdateGlow()
 {
+	if (!IsGlowEnabled())
+	{
+		m_bGlowEnabled = false;
+	}
+
 	if ( !m_bGlowEnabled )
 	{
 		if ( m_pGlowObject )

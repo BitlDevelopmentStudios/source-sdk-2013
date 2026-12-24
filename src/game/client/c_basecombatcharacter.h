@@ -112,7 +112,6 @@ protected:
 #ifdef GLOWS_ENABLE	
 	virtual void		UpdateGlowEffect( void );
 	virtual void		DestroyGlowEffect( void );
-	virtual bool		IsGlowEffectEnabled( void ) { return true; }
 #endif // GLOWS_ENABLE
 
 	int			m_bloodColor;			// color of blood particless
