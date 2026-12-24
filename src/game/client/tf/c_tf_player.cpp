@@ -9460,6 +9460,10 @@ ShadowType_t C_TFPlayer::ShadowCastType( void )
 	// Removed the GetPercentInvisible - should be taken care off in BindProxy now.
 	if ( !IsVisible() /*|| GetPercentInvisible() > 0.0f*/ )
 		return SHADOWS_NONE;
+	
+	// we shouldn't see the floating torso as a shadow.
+	if (ShouldDrawFirstPersonBody())
+		return SHADOWS_NONE;
 
 	if ( IsEffectActive(EF_NODRAW | EF_NOSHADOW) )
 		return SHADOWS_NONE;
