@@ -33,6 +33,9 @@ Early Access Build v1 (WIP):
 - Fixed HEV suit sounds not playing.
 - Implemented some unused HEV sounds. Use the sv_freeman_usenewsuitlines ConVar to toggle them on and off.
 - Added a mod_version command.
+- Added an option to see your legs in first-person.
+	- You can enable this for Combine classes only, or for all classes.
+- Fixed the Combine Assassin eye trail not being visible in third person mode.
 
 -----------------------------------------------------------------------------------------------------------------------
 MODDB EARLY ACCESS

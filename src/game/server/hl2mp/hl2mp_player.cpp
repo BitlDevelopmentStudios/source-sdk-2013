@@ -454,6 +454,7 @@ void CHL2MP_Player::Spawn(void)
 			}
 		}
 		
+		KillEye();
 		ChangeTeam(TEAM_SPECTATOR);
 	}
 	else
