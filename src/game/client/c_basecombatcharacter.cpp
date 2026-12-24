@@ -141,6 +141,11 @@ void C_BaseCombatCharacter::UpdateGlowEffect( void )
 		DestroyGlowEffect();
 	}
 
+	if (!IsGlowEffectEnabled())
+	{
+		return;
+	}
+
 	// create a new effect
 	if ( m_bGlowEnabled || m_bClientSideGlowEnabled )
 	{
