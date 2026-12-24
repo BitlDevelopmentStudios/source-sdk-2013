@@ -121,6 +121,19 @@ DESCRIPTION INFO_OPTIONS
 		{ "1" }
 	}
 	
+	"cl_first_person_legs"
+	{
+		"#anticitizen_firstperson_legs"
+		"#anticitizen_firstperson_legs_tooltip"
+		{
+			LIST
+			"#GameUI_SettingOff" "0"
+			"#anticitizen_firstperson_combineonly" "1"
+			"#anticitizen_firstperson_all" "2"
+		}
+		{ "0" }
+	}
+	
 	"cl_ragdollblood"
 	{
 		"#anticitizen_ragdoll_blood"
@@ -139,23 +152,6 @@ DESCRIPTION INFO_OPTIONS
 			"#GameUI_Medium" "1"
 			"#GameUI_High" "2"
 		}
-		{ "1" }
-	}
-	
-	
-	"cl_first_person_legs"
-	{
-		"#anticitizen_firstperson_legs"
-		"#anticitizen_firstperson_legs_tooltip"
-		{ BOOL }
-		{ "0" }
-	}
-	
-	"cl_freeman_first_person_legs"
-	{
-		"#anticitizen_firstperson_legs_freeman"
-		"#anticitizen_firstperson_legs_freeman_tooltip"
-		{ BOOL }
 		{ "1" }
 	}
 	

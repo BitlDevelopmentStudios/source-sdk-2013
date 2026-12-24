@@ -865,6 +865,14 @@ void AppendChildren_R(CUtlVector< const mstudiobone_t* >* pChildBones, const stu
 	}
 }
 
+bool C_HL2MP_Player::IsGlowEffectEnabled()
+{
+	if (cl_first_person_legs.GetInt() >= 0)
+		return false;
+
+	return true;
+}
+
 //-----------------------------------------------------------------------------
 // Purpose:
 //-----------------------------------------------------------------------------
