@@ -1794,9 +1794,12 @@ int CHL2MPRules::PlayerRelationship( CBaseEntity *pPlayer, CBaseEntity *pTarget 
 			return GR_TEAMMATE;
 	}
 
-	if ( (*GetTeamID(pPlayer) != '\0') && (*GetTeamID(pTarget) != '\0') && !stricmp( GetTeamID(pPlayer), GetTeamID(pTarget) ) )
+	if (IsTeamplay())
 	{
-		return GR_TEAMMATE;
+		if ((*GetTeamID(pPlayer) != '\0') && (*GetTeamID(pTarget) != '\0') && !stricmp(GetTeamID(pPlayer), GetTeamID(pTarget)))
+		{
+			return GR_TEAMMATE;
+		}
 	}
 #endif
 
