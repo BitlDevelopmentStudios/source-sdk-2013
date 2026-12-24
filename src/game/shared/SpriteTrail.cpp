@@ -95,7 +95,7 @@ BEGIN_NETWORK_TABLE( CSpriteTrail, DT_SpriteTrail )
 	SendPropFloat( SENDINFO(m_flMinFadeLength),	0,	SPROP_NOSCALE ),
 	SendPropVector( SENDINFO(m_vecSkyboxOrigin),0,	SPROP_NOSCALE ),
 	SendPropFloat( SENDINFO(m_flSkyboxScale),	0,	SPROP_NOSCALE ),
-	SendPropBool(SENDINFO(m_bDrawForLocalPlayer)),
+	SendPropBool(SENDINFO(m_bDrawForFirstPersonLocalPlayer)),
 #else
 	RecvPropFloat( RECVINFO(m_flLifeTime)),
 	RecvPropFloat( RECVINFO(m_flStartWidth)),
@@ -105,7 +105,7 @@ BEGIN_NETWORK_TABLE( CSpriteTrail, DT_SpriteTrail )
 	RecvPropFloat( RECVINFO(m_flMinFadeLength)),
 	RecvPropVector( RECVINFO(m_vecSkyboxOrigin)),
 	RecvPropFloat( RECVINFO(m_flSkyboxScale)),
-	RecvPropBool(RECVINFO(m_bDrawForLocalPlayer)),
+	RecvPropBool(RECVINFO(m_bDrawForFirstPersonLocalPlayer)),
 #endif
 END_NETWORK_TABLE()
 
@@ -130,7 +130,7 @@ CSpriteTrail::CSpriteTrail( void )
 	m_flSkyboxScale = 1.0f;
 	m_flEndWidth = -1.0f;
 	m_bDrawForMoveParent = true;
-	m_bDrawForLocalPlayer = true;
+	m_bDrawForFirstPersonLocalPlayer = true;
 }
 
 void CSpriteTrail::Spawn( void )
@@ -426,7 +426,8 @@ int CSpriteTrail::DrawModel( int flags )
 {
 	VPROF_BUDGET( "CSpriteTrail::DrawModel", VPROF_BUDGETGROUP_PARTICLE_RENDERING );
 
-	if (!m_bDrawForLocalPlayer && IsMoveParentLocalPlayer())
+	CBasePlayer* pLocalPlayer = CBasePlayer::GetLocalPlayer();
+	if (!m_bDrawForFirstPersonLocalPlayer && (pLocalPlayer && pLocalPlayer->InFirstPersonView()))
 	{
 		return 0;
 	}
@@ -538,16 +539,6 @@ int CSpriteTrail::DrawModel( int flags )
 	return 1;
 }
 
-bool CSpriteTrail::IsMoveParentLocalPlayer(void)
-{
-	CBasePlayer* pLocalPlayer = CBasePlayer::GetLocalPlayer();
-
-	if (pLocalPlayer && (GetMoveParent() == pLocalPlayer))
-		return true;
-
-	return false;
-}
-
 //-----------------------------------------------------------------------------
 // Purpose: 
 // Output : Vector const&
@@ -557,7 +548,8 @@ const Vector &CSpriteTrail::GetRenderOrigin( void )
 	static Vector vOrigin;
 	vOrigin = GetAbsOrigin();
 
-	if (!m_bDrawForLocalPlayer && IsMoveParentLocalPlayer())
+	CBasePlayer* pLocalPlayer = CBasePlayer::GetLocalPlayer();
+	if (!m_bDrawForFirstPersonLocalPlayer && (pLocalPlayer && pLocalPlayer->InFirstPersonView()))
 	{
 		return vOrigin;
 	}
