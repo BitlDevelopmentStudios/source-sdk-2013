@@ -865,9 +865,13 @@ void AppendChildren_R(CUtlVector< const mstudiobone_t* >* pChildBones, const stu
 	}
 }
 
-bool C_HL2MP_Player::IsGlowEffectEnabled()
+bool C_HL2MP_Player::IsGlowEnabled()
 {
-	if (cl_first_person_legs.GetInt() >= 0)
+	if (ShouldDrawFirstPersonBody())
+		return false;
+
+	// so outlines don't show in thirdperson. these should only show up to other players.
+	if (!InFirstPersonView() || ShouldDrawThisPlayer())
 		return false;
 
 	return true;

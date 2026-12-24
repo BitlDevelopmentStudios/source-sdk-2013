@@ -70,7 +70,7 @@ public:
 	virtual C_BaseAnimating *BecomeRagdollOnClient();
 	virtual const QAngle& GetRenderAngles();
 	virtual bool ShouldDraw( void );
-	virtual bool IsGlowEffectEnabled(void) OVERRIDE;
+	virtual bool IsGlowEnabled(void) OVERRIDE;
 	virtual bool ShouldDrawFirstPersonBody() OVERRIDE;
 	virtual float* GetRenderClipPlane(void) OVERRIDE;
 	virtual void BuildTransformations(CStudioHdr* hdr, Vector* pos, Quaternion q[], const matrix3x4_t& cameraTransform, int boneMask, CBoneBitList& boneComputed);
