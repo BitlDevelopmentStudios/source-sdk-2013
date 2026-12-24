@@ -423,7 +423,7 @@ bool CSpriteTrail::IsTrailMoveParentPlayerInFirstPerson(void)
 	CBasePlayer* pLocalPlayer = CBasePlayer::GetLocalPlayer();
 	if (pLocalPlayer && (pLocalPlayer->GetObserverMode() == OBS_MODE_IN_EYE && pLocalPlayer->GetObserverTarget() == ToBasePlayer(GetMoveParent())))
 	{
-		return ((GetMoveParent() == pLocalPlayer->GetObserverTarget()));
+		return (GetMoveParent() == pLocalPlayer->GetObserverTarget());
 	}
 
 	return ((GetMoveParent() == pLocalPlayer) && pLocalPlayer->InFirstPersonView());
