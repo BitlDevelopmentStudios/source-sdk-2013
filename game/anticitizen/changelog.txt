@@ -36,6 +36,7 @@ Early Access Build v1:
 - Added an option to see your legs in first-person.
 	- You can enable this for Combine classes only, or for all classes.
 - Fixed the Combine Assassin eye trail not being visible in third person mode.
+- Improved Sniper Rifle hit responsiveness.
 
 -----------------------------------------------------------------------------------------------------------------------
 MODDB EARLY ACCESS
