@@ -54,15 +54,16 @@ public:
 	void Spawn( void );
 	void Precache( void );
 	void SetTransmit( bool bTransmit = true ) { m_bDrawForMoveParent = bTransmit; }
-	void SetVisibleByLocalPlayer(bool bVisibleByLocalPlayer = true) { m_bDrawForLocalPlayer = bVisibleByLocalPlayer; }
+	void SetVisibleByFirstPersonLocalPlayer(bool bVisibleByFirstPersonLocalPlayer = true) 
+	{ 
+		m_bDrawForFirstPersonLocalPlayer = bVisibleByFirstPersonLocalPlayer; 
+	}
 
 #if defined( CLIENT_DLL ) 
 	// Client only code
 	virtual int DrawModel( int flags );
 	virtual const Vector &GetRenderOrigin( void );
 	virtual const QAngle &GetRenderAngles( void );
-
-	virtual bool IsMoveParentLocalPlayer(void);
 
 	// On data update
 	virtual void OnPreDataChanged( DataUpdateType_t updateType );
@@ -113,7 +114,7 @@ private:
 	CNetworkVar( float, m_flMinFadeLength );	// The end of the trail must fade out for this many units
 	CNetworkVector( m_vecSkyboxOrigin );	// What's our skybox origin?
 	CNetworkVar( float, m_flSkyboxScale );	// What's our skybox scale?
-	CNetworkVar(bool, m_bDrawForLocalPlayer);
+	CNetworkVar(bool, m_bDrawForFirstPersonLocalPlayer);
 
 	string_t m_iszSpriteName;
 	bool	m_bAnimate;
