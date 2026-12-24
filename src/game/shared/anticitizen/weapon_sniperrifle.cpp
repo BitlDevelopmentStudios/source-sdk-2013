@@ -189,7 +189,7 @@ void CWeaponSniperRifle::PrimaryAttack( void )
 
 	if (dist > m_fMinRange1)
 	{
-		float flSpeedBoost = (dist / m_fMinRange1);
+		float flSpeedBoost = (dist / m_fMinRange1) * SNIPER_BULLET_SPEED_BOOST_MULTIPLIER;
 		speed = speed * flSpeedBoost;
 		DevMsg("target exceeds minimum distance.\n - speed boost %fx.\n - firing at %f hu/s.\n", flSpeedBoost, speed);
 	}
