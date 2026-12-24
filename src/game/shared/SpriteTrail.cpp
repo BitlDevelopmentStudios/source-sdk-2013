@@ -418,6 +418,16 @@ void CSpriteTrail::UpdateTrail( void )
 	m_flUpdateTime = gpGlobals->curtime + ( m_flLifeTime / (float) MAX_SPRITE_TRAIL_POINTS );
 }
 
+bool CSpriteTrail::IsTrailMoveParentPlayerInFirstPerson(void)
+{
+	CBasePlayer* pLocalPlayer = CBasePlayer::GetLocalPlayer();
+	if (pLocalPlayer && (pLocalPlayer->GetObserverMode() == OBS_MODE_IN_EYE && pLocalPlayer->GetObserverTarget() == ToBasePlayer(GetMoveParent())))
+	{
+		return ((GetMoveParent() == pLocalPlayer->GetObserverTarget()));
+	}
+
+	return ((GetMoveParent() == pLocalPlayer) && pLocalPlayer->InFirstPersonView());
+}
 
 //-----------------------------------------------------------------------------
 // Purpose: 
@@ -426,8 +436,7 @@ int CSpriteTrail::DrawModel( int flags )
 {
 	VPROF_BUDGET( "CSpriteTrail::DrawModel", VPROF_BUDGETGROUP_PARTICLE_RENDERING );
 
-	CBasePlayer* pLocalPlayer = CBasePlayer::GetLocalPlayer();
-	if (!m_bDrawForFirstPersonLocalPlayer && (pLocalPlayer && pLocalPlayer->InFirstPersonView()))
+	if (!m_bDrawForFirstPersonLocalPlayer && (IsTrailMoveParentPlayerInFirstPerson()))
 	{
 		return 0;
 	}
@@ -548,8 +557,7 @@ const Vector &CSpriteTrail::GetRenderOrigin( void )
 	static Vector vOrigin;
 	vOrigin = GetAbsOrigin();
 
-	CBasePlayer* pLocalPlayer = CBasePlayer::GetLocalPlayer();
-	if (!m_bDrawForFirstPersonLocalPlayer && (pLocalPlayer && pLocalPlayer->InFirstPersonView()))
+	if (!m_bDrawForFirstPersonLocalPlayer && (IsTrailMoveParentPlayerInFirstPerson()))
 	{
 		return vOrigin;
 	}
