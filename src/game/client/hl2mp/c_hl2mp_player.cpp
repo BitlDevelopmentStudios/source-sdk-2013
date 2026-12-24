@@ -837,7 +837,7 @@ bool C_HL2MP_Player::ShouldDraw( void )
 	return BaseClass::ShouldDraw();
 }
 
-ConVar cl_first_person_legs("cl_first_person_legs", "0", FCVAR_ARCHIVE, "Draw your legs in first person. 1 = body only");
+ConVar cl_first_person_legs("cl_first_person_legs", "0", FCVAR_ARCHIVE, "Draw your legs in first person. 1 = combine only. 2 = all classes.");
 ConVar cl_first_person_legs_offset("cl_first_person_legs_offset", "16", FCVAR_ARCHIVE);
 ConVar cl_first_person_legs_height("cl_first_person_legs_height", "0", FCVAR_ARCHIVE);
 ConVar cl_first_person_legs_lean("cl_first_person_legs_lean", "60", FCVAR_ARCHIVE);
@@ -871,6 +871,9 @@ void AppendChildren_R(CUtlVector< const mstudiobone_t* >* pChildBones, const stu
 bool C_HL2MP_Player::ShouldDrawFirstPersonBody()
 {
 	if (cl_first_person_legs.GetInt() <= 0)
+		return false;
+
+	if (IsFreeman() && (cl_first_person_legs.GetInt() <= 1))
 		return false;
 
 	if (!IsLocalPlayer() || !IsAlive())
