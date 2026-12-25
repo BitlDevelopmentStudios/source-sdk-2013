@@ -91,14 +91,14 @@
 			// folder.
 			//
 			// Note that this folder is scanned only when the game is booted.
-			game+mod+custom_mod		|gameinfo_path|custom/*
+			game+mod+custom_mod	|gameinfo_path|custom/*
 
 			// Now search loose files.  We'll set the directory containing the gameinfo.txt file
 			// as the first "mod" search path (after any user customizations).  This is also the one
 			// that's used when writing to the "mod" path.
-			mod+mod_write			|gameinfo_path|.
-			game+game_write			|gameinfo_path|.
-			default_write_path			|gameinfo_path|.
+			mod+mod_write		|gameinfo_path|.
+			game+game_write		|gameinfo_path|.
+			default_write_path	|gameinfo_path|.
 			gamebin				|gameinfo_path|bin
 			
 			// We search VPK files before ordinary folders, because most files will be found in
@@ -126,14 +126,14 @@
 			game				|all_source_engine_paths|hl2/hl2_sound_misc.vpk
 			game				|all_source_engine_paths|hl2/hl2_misc.vpk
 
-			platform				|all_source_engine_paths|platform/platform_misc.vpk
+			platform			|all_source_engine_paths|platform/platform_misc.vpk
 
 			game				|all_source_engine_paths|hl2mp
 
 			// Last, mount in shared HL2 loose files
 			game				|all_source_engine_paths|hl2_complete
 			game				|all_source_engine_paths|hl2
-			platform				|all_source_engine_paths|platform
+			platform			|all_source_engine_paths|platform
 
 			// Random files downloaded from gameservers go into a seperate directory, so
 			// that it's easy to keep those files segregated from the official game files
