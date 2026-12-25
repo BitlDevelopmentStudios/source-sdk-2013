@@ -14,7 +14,53 @@
 	{
 		"test_speakers"		1
 		"test_hardware"		1
+
+		"credits" 			1
+
 		"dm_lockdown" 		1
+		
+		"ep2_background01" 	1
+		"ep2_background02" 	1
+		"ep2_background02a" 	1
+		"ep2_background03" 	1
+		"ep2_outland_01" 		1
+		"ep2_outland_01a" 		1
+		"ep2_outland_02" 		1
+		"ep2_outland_03" 		1
+		"ep2_outland_04" 		1
+		"ep2_outland_05" 		1
+		"ep2_outland_06" 		1
+		"ep2_outland_06a" 		1
+		"ep2_outland_07" 		1
+		"ep2_outland_08" 		1
+		"ep2_outland_09" 		1
+		"ep2_outland_10" 		1
+		"ep2_outland_10a" 		1
+		"ep2_outland_11" 		1
+		"ep2_outland_11a" 		1
+		"ep2_outland_11b" 		1
+		"ep2_outland_12" 		1
+		"ep2_outland_12a" 		1
+		
+		"ep1_background01" 	1
+		"ep1_background01a" 	1
+		"ep1_background02" 	1
+		"ep1_c17_00" 		1
+		"ep1_c17_00a" 		1
+		"ep1_c17_01" 		1
+		"ep1_c17_01a" 		1
+		"ep1_c17_02" 		1
+		"ep1_c17_02a" 		1
+		"ep1_c17_02b" 		1
+		"ep1_c17_05" 		1
+		"ep1_c17_06" 		1
+		"ep1_citadel_00" 		1
+		"ep1_citadel_00_demo" 	1
+		"ep1_citadel_01" 		1
+		"ep1_citadel_02" 		1
+		"ep1_citadel_02b" 		1
+		"ep1_citadel_03" 		1
+		"ep1_citadel_04" 		1
 	}
 
 
@@ -45,14 +91,14 @@
 			// folder.
 			//
 			// Note that this folder is scanned only when the game is booted.
-			game+mod+custom_mod	|gameinfo_path|custom/*
+			game+mod+custom_mod		|gameinfo_path|custom/*
 
 			// Now search loose files.  We'll set the directory containing the gameinfo.txt file
 			// as the first "mod" search path (after any user customizations).  This is also the one
 			// that's used when writing to the "mod" path.
-			mod+mod_write		|gameinfo_path|.
-			game+game_write		|gameinfo_path|.
-			default_write_path	|gameinfo_path|.
+			mod+mod_write			|gameinfo_path|.
+			game+game_write			|gameinfo_path|.
+			default_write_path			|gameinfo_path|.
 			gamebin				|gameinfo_path|bin
 			
 			// We search VPK files before ordinary folders, because most files will be found in
@@ -67,30 +113,27 @@
 			// optional assets.
 			game+mod			|gameinfo_path|bds_optional_assets_pak.vpk
 
-			game+mod			|appid_243750|hl2mp/hl2mp_english.vpk
-			game+mod			|appid_243750|hl2mp/hl2mp_pak.vpk
+			game+mod			|all_source_engine_paths|hl2mp/hl2mp_english.vpk
+			game+mod			|all_source_engine_paths|hl2mp/hl2mp_pak.vpk
 
-			game				|appid_243750|hl2_complete/hl2_complete_textures.vpk
-			game				|appid_243750|hl2_complete/hl2_complete_sound_vo_english.vpk
-			game				|appid_243750|hl2_complete/hl2_complete_sound_misc.vpk
-			game				|appid_243750|hl2_complete/hl2_complete_misc.vpk
+			game				|all_source_engine_paths|hl2_complete/hl2_complete_textures.vpk
+			game				|all_source_engine_paths|hl2_complete/hl2_complete_sound_vo_english.vpk
+			game				|all_source_engine_paths|hl2_complete/hl2_complete_sound_misc.vpk
+			game				|all_source_engine_paths|hl2_complete/hl2_complete_misc.vpk
 
-			game				|appid_243750|hl2/hl2_textures.vpk
-			game				|appid_243750|hl2/hl2_sound_vo_english.vpk
-			game				|appid_243750|hl2/hl2_sound_misc.vpk
-			game				|appid_243750|hl2/hl2_misc.vpk
+			game				|all_source_engine_paths|hl2/hl2_textures.vpk
+			game				|all_source_engine_paths|hl2/hl2_sound_vo_english.vpk
+			game				|all_source_engine_paths|hl2/hl2_sound_misc.vpk
+			game				|all_source_engine_paths|hl2/hl2_misc.vpk
 
-			platform				|appid_243750|platform/platform_misc.vpk
+			platform				|all_source_engine_paths|platform/platform_misc.vpk
 
-			// this mounts hl2mp maps, assuming they are installed alongside SDK 2013.
-			game                			|appid_320|hl2mp
-			// we then overwrite the extra files with what we have in sdk 2013.
-			game				|appid_243750|hl2mp
+			game				|all_source_engine_paths|hl2mp
 
 			// Last, mount in shared HL2 loose files
-			game				|appid_243750|hl2_complete
-			game				|appid_243750|hl2
-			platform			|appid_243750|platform
+			game				|all_source_engine_paths|hl2_complete
+			game				|all_source_engine_paths|hl2
+			platform				|all_source_engine_paths|platform
 
 			// Random files downloaded from gameservers go into a seperate directory, so
 			// that it's easy to keep those files segregated from the official game files
@@ -103,7 +146,7 @@
 			// packed up in the .bsp file so that it will be mounted as a map search pack.
 			// The map search pack is mounted at the top of the search path list,
 			// but only while you are connected that server and on that map.
-			game+download	mod_hl2mp/download
+			game+download			|gameinfo_path|download
 		}
 	}
 }
