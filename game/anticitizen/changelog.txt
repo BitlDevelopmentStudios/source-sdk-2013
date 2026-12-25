@@ -1,3 +1,11 @@
+Early Access Build v2:
+
+Early Access Build v1 Hotfix (attempt 2):
+- Fixed a bug where background maps load when launching through Steam by disabling Episodic content.
+
+Early Access Build v1 Hotfix (attempt 1):
+- Fixed a bug where background maps load when launching through Steam by adding a steam.rc file that disables backgrounds.
+
 Early Access Build v1:
 - Improved crate item behavior.
 	- Crates will now ignore grenades if the player does not have any grenades. Freeman is the only exception.

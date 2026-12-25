@@ -10,56 +10,11 @@
 	supportsvr	1
 	GameData	"gamedata/anticitizen.fgd"
 	icon		"resource/game"
-	DependsOnAppID 	243730
 	hidden_maps
 	{
 		"test_speakers"		1
 		"test_hardware"		1
-
-		"dm_lockdown" 1
-		
-		"ep2_background01" 1
-		"ep2_background02" 1
-		"ep2_background02a" 1
-		"ep2_background03" 1
-		"ep2_outland_01" 1
-		"ep2_outland_01a" 1
-		"ep2_outland_02" 1
-		"ep2_outland_03" 1
-		"ep2_outland_04" 1
-		"ep2_outland_05" 1
-		"ep2_outland_06" 1
-		"ep2_outland_06a" 1
-		"ep2_outland_07" 1
-		"ep2_outland_08" 1
-		"ep2_outland_09" 1
-		"ep2_outland_10" 1
-		"ep2_outland_10a" 1
-		"ep2_outland_11" 1
-		"ep2_outland_11a" 1
-		"ep2_outland_11b" 1
-		"ep2_outland_12" 1
-		"ep2_outland_12a" 1
-		"credits" 1
-		"ep1_background01" 1
-		"ep1_background01a" 1
-		"ep1_background02" 1
-		"ep1_c17_00" 1
-		"ep1_c17_00a" 1
-		"ep1_c17_01" 1
-		"ep1_c17_01a" 1
-		"ep1_c17_02" 1
-		"ep1_c17_02a" 1
-		"ep1_c17_02b" 1
-		"ep1_c17_05" 1
-		"ep1_c17_06" 1
-		"ep1_citadel_00" 1
-		"ep1_citadel_00_demo" 1
-		"ep1_citadel_01" 1
-		"ep1_citadel_02" 1
-		"ep1_citadel_02b" 1
-		"ep1_citadel_03" 1
-		"ep1_citadel_04" 1
+		"dm_lockdown" 		1
 	}
 
 
@@ -115,13 +70,6 @@
 			game+mod			|appid_243750|hl2mp/hl2mp_english.vpk
 			game+mod			|appid_243750|hl2mp/hl2mp_pak.vpk
 
-			// episodic assets from ep1/ep2
-			// may scrap this for seperately stored vpks later, maybe.
-			game				|appid_243730|ep2/ep2_english.vpk
-			game				|appid_243730|ep2/ep2_pak.vpk
-			game				|appid_243730|episodic/ep1_english.vpk
-			game				|appid_243730|episodic/ep1_pak.vpk
-
 			game				|appid_243750|hl2_complete/hl2_complete_textures.vpk
 			game				|appid_243750|hl2_complete/hl2_complete_sound_vo_english.vpk
 			game				|appid_243750|hl2_complete/hl2_complete_sound_misc.vpk
@@ -132,7 +80,7 @@
 			game				|appid_243750|hl2/hl2_sound_misc.vpk
 			game				|appid_243750|hl2/hl2_misc.vpk
 
-			platform			|appid_243750|platform/platform_misc.vpk
+			platform				|appid_243750|platform/platform_misc.vpk
 
 			// this mounts hl2mp maps, assuming they are installed alongside SDK 2013.
 			game                			|appid_320|hl2mp
