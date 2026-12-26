@@ -4,7 +4,7 @@
 	title	"-'NTICITIZEN -"
 	title2	"ONE"
 	type multiplayer_only
-	nomodels 0
+	nomodels 1
 	nohimodel 1
 	nocrosshair 0
 	supportsvr	1

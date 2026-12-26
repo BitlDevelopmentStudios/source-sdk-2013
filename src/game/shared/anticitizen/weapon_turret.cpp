@@ -91,6 +91,23 @@ public:
 		//SetGlowColor(clrHighlightColor.r(), clrHighlightColor.g(), clrHighlightColor.b(), 255);
 	}
 
+	int	UpdateTransmitState()
+	{
+		return SetTransmitState(FL_EDICT_FULLCHECK);
+	}
+
+	int ShouldTransmit(const CCheckTransmitInfo* pInfo)
+	{
+		CBaseEntity* pEnt = CBaseEntity::Instance(pInfo->m_pClientEnt);
+
+		if (pEnt && pEnt->IsPlayer() && (pEnt->GetTeamNumber() != GetTeamNumber()))
+		{
+			return FL_EDICT_DONTSEND;
+		}
+
+		return BaseClass::ShouldTransmit(pInfo);
+	}
+
 	void SetStatus(HologramStatus statusToReport) { status = statusToReport; }
 	void Precache(void) { PrecacheModel(FLOOR_TURRET_MODEL); }
 	HologramStatus GetStatus(void) { return status; }
@@ -439,6 +456,7 @@ void CWeaponTurret::StartHologram(void)
 	if (pHologram)
 	{
 		pHologram->SetOwnerEntity(pOwner);
+		pHologram->ChangeTeam(pOwner->GetTeamNumber());
 		pHologram->Spawn();
 	}
 
