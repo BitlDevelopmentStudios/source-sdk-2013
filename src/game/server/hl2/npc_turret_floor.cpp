@@ -22,6 +22,7 @@
 #include "beam_shared.h"
 #include "props.h"
 #include "particle_parse.h"
+#include "hl2mp_gamerules.h"
 
 #ifdef PORTAL
 	#include "prop_portal_shared.h"

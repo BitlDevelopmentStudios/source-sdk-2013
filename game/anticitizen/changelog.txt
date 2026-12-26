@@ -5,6 +5,7 @@ Early Access Build v2:
 - Restored Sniper Rifle textures.
 - Turret placement holograms are now only visible to Combine teammates.
 - Improved the look of the Multiplayer Options menu.
+- Turrets can no longer be picked up.
 
 Early Access Build v1 Hotfix (attempt 2):
 - Fixed a bug where background maps load when launching through Steam by disabling Episodic content.

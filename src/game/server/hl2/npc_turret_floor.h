@@ -74,6 +74,7 @@ public:
 #endif	// HL2_EPISODIC
 
 	// Player pickup
+	virtual	bool	AllowNormalPlayerPickup() { return !m_bSpawnedTurret; }
 	virtual void	OnPhysGunPickup( CBasePlayer *pPhysGunUser, PhysGunPickup_t reason );
 	virtual void	OnPhysGunDrop( CBasePlayer *pPhysGunUser, PhysGunDrop_t Reason );
 	virtual bool	HasPreferredCarryAnglesForPlayer( CBasePlayer *pPlayer );
@@ -198,6 +199,9 @@ protected:
 	bool	UpdateFacing( void );
 	void	DryFire( void );
 	void	UpdateMuzzleMatrix();
+
+public:
+	bool	m_bSpawnedTurret;
 
 protected:
 	matrix3x4_t m_muzzleToWorld;

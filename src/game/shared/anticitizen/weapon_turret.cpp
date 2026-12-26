@@ -37,6 +37,7 @@
 #define	FLOOR_TURRET_MODEL			"models/combine_turrets/Floor_turret_hologram.mdl"
 
 #ifndef CLIENT_DLL
+
 class CTurretHologram : public CAI_BaseNPC
 {
 public:
@@ -321,6 +322,7 @@ void CWeaponTurret::SpawnTurret(void)
 		pTurret->SetName(AllocPooledString("spawnedTurret"));
 		pTurret->SetOwnerEntity(pOwner);
 		pTurret->AddSpawnFlags(SF_FLOOR_TURRET_AUTOACTIVATE);
+		pTurret->m_bSpawnedTurret = true;
 		pTurret->Spawn();
 
 		//our mass is increased to prevent us getting knocked over as easily.
