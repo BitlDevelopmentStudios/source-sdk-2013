@@ -12,5 +12,5 @@ PlayerClassDatafile
 	"AllWeapons"		"1"
 	"MovementType"		"1"
 	"HEVSuit"			"1"
-	"HEVSuitArmor"		"200"
+	"HEVSuitArmor"		"100"
 }

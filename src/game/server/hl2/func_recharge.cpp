@@ -113,7 +113,12 @@ int CRecharge::DrawDebugTextOverlays(void)
 //-----------------------------------------------------------------------------
 float CRecharge::MaxJuice()	const
 {
-	return sk_suitcharger_citadel.GetFloat();
+	if ( HasSpawnFlags( SF_CITADEL_RECHARGER ) )
+	{
+		return sk_suitcharger_citadel.GetFloat();
+	}
+
+	return sk_suitcharger.GetFloat();
 }
 
 
@@ -257,14 +262,18 @@ void CRecharge::Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE use
 	if (pl->IsSuitEquipped())
 	{
 		// charge the player
-		// SF_CITADEL_RECHARGER represents all chargers for gordon
-		int nMaxArmor = sk_suitcharger_citadel_maxarmor.GetInt();
-		int nIncrementArmor = 10;
-
-		// Also give health for the citadel version.
-		if (pActivator->GetHealth() < pActivator->GetMaxHealth())
+		int nMaxArmor = 100;
+		int nIncrementArmor = 1;
+		if (HasSpawnFlags(SF_CITADEL_RECHARGER))
 		{
-			pActivator->TakeHealth(5, DMG_GENERIC);
+			nMaxArmor = sk_suitcharger_citadel_maxarmor.GetInt();
+			nIncrementArmor = 10;
+
+			// Also give health for the citadel version.
+			if (pActivator->GetHealth() < pActivator->GetMaxHealth())
+			{
+				pActivator->TakeHealth(5, DMG_GENERIC);
+			}
 		}
 
 		if (pl->ArmorValue() < nMaxArmor)
@@ -396,7 +405,13 @@ void CNewRecharge::SetInitialCharge( void )
 		return;
 	}
 
-	m_iMaxJuice = sk_suitcharger_citadel.GetFloat();
+	if ( HasSpawnFlags( SF_CITADEL_RECHARGER ) )
+	{
+		m_iMaxJuice = sk_suitcharger_citadel.GetFloat();
+		return;
+	}
+
+	m_iMaxJuice =  sk_suitcharger.GetFloat();
 }
 
 void CNewRecharge::Spawn()
@@ -568,10 +583,8 @@ void CNewRecharge::Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE 
 		float flCharges = CHARGES_PER_SECOND;
 		float flCalls = CALLS_PER_SECOND;
 
-		if (pPlayer->IsSuitEquipped())
-		{
+		if (HasSpawnFlags(SF_CITADEL_RECHARGER))
 			flCharges = CITADEL_CHARGES_PER_SECOND;
-		}
 
 		m_flJuice -= flCharges / flCalls;		
 		StudioFrameAdvance();
@@ -599,30 +612,38 @@ void CNewRecharge::Use( CBaseEntity *pActivator, CBaseEntity *pCaller, USE_TYPE 
 	}
 
 	// Get our maximum armor value
-	int nMaxArmor = sk_suitcharger_citadel_maxarmor.GetInt();
-	int nIncrementArmor = 10;
-
-	// Also give health for the citadel version.
-	if (pActivator->GetHealth() < pActivator->GetMaxHealth() && m_flNextCharge < gpGlobals->curtime)
+	int nMaxArmor = 100;
+	if (HasSpawnFlags(SF_CITADEL_RECHARGER))
 	{
-		pActivator->TakeHealth(5, DMG_GENERIC);
+		nMaxArmor = sk_suitcharger_citadel_maxarmor.GetInt();
 	}
 
-	if (pPlayer->IsSuitEquipped())
-	{
-		// If we're over our limit, debounce our keys
-		if (pPlayer->ArmorValue() >= nMaxArmor)
-		{
-			// Citadel charger must also be at max health
-			if (pActivator->GetHealth() >= pActivator->GetMaxHealth())
-			{
-				// Make the user re-use me to get started drawing health.
-				pPlayer->m_afButtonPressed &= ~IN_USE;
-				m_iCaps = FCAP_IMPULSE_USE;
+	int nIncrementArmor = 1;
 
-				EmitSound("SuitRecharge.Deny");
-				return;
-			}
+	// The citadel charger gives more per charge and also gives health
+	if (HasSpawnFlags(SF_CITADEL_RECHARGER))
+	{
+		nIncrementArmor = 10;
+
+		// Also give health for the citadel version.
+		if (pActivator->GetHealth() < pActivator->GetMaxHealth() && m_flNextCharge < gpGlobals->curtime)
+		{
+			pActivator->TakeHealth(5, DMG_GENERIC);
+		}
+	}
+
+	// If we're over our limit, debounce our keys
+	if (pPlayer->ArmorValue() >= nMaxArmor)
+	{
+		// Citadel charger must also be at max health
+		if (!HasSpawnFlags(SF_CITADEL_RECHARGER) || (HasSpawnFlags(SF_CITADEL_RECHARGER) && pActivator->GetHealth() >= pActivator->GetMaxHealth()))
+		{
+			// Make the user re-use me to get started drawing health.
+			pPlayer->m_afButtonPressed &= ~IN_USE;
+			m_iCaps = FCAP_IMPULSE_USE;
+
+			EmitSound("SuitRecharge.Deny");
+			return;
 		}
 	}
 
