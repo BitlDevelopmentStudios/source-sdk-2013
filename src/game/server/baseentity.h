@@ -475,6 +475,8 @@ public:
 	// Called by physics to see if we should avoid a collision test....
 	virtual	bool			ShouldCollide( int collisionGroup, int contentsMask ) const;
 
+	virtual	bool			AllowNormalPlayerPickup() { return true; }
+
 	// Move type / move collide
 	MoveType_t				GetMoveType() const;
 	MoveCollide_t			GetMoveCollide() const;
