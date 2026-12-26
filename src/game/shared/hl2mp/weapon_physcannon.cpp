@@ -954,6 +954,12 @@ END_NETWORK_TABLE()
 #ifndef CLIENT_DLL
 void CPlayerPickupController::Init( CBasePlayer *pPlayer, CBaseEntity *pObject )
 {
+	if (!pObject->AllowNormalPlayerPickup())
+	{
+		Shutdown();
+		return;
+	}
+
 	// Holster player's weapon
 	if ( pPlayer->GetActiveWeapon() )
 	{
@@ -963,7 +969,6 @@ void CPlayerPickupController::Init( CBasePlayer *pPlayer, CBaseEntity *pObject )
 			return;
 		}
 	}
-
 
 	CHL2MP_Player *pOwner = (CHL2MP_Player *)ToBasePlayer( pPlayer );
 	if ( pOwner )
@@ -1753,6 +1758,7 @@ void CWeaponPhysCannon::PuntVPhysics( CBaseEntity *pEntity, const Vector &vecFor
 	{
 		// misyl: Disable pred filtering in this server-only section.
 		CDisablePredictionFiltering disablePred;
+
 		CTakeDamageInfo	info;
 
 		Vector forward = vecForward;
@@ -1935,6 +1941,9 @@ void CWeaponPhysCannon::PuntRagdoll(CBaseEntity* pEntity, const Vector& vecForwa
 	m_flRepuntObjectTime = gpGlobals->curtime + 0.5f;
 
 #ifndef CLIENT_DLL
+	// misyl: Disable pred filtering in this server-only section.
+	CDisablePredictionFiltering disablePred;
+
 	Pickup_OnPhysGunDrop(pEntity, pOwner, LAUNCHED_BY_CANNON);
 
 	CTakeDamageInfo	info;
