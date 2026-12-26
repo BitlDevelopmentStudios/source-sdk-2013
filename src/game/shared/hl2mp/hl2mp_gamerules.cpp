@@ -542,6 +542,32 @@ void CHL2MPRules::CheckLastMemberLeft(void)
 #endif
 }
 
+void CHL2MPRules::RevertLastMemberLeftGlow(void)
+{
+#ifndef CLIENT_DLL
+	if (m_iRoundState != STATE_PLAYING)
+		return;
+
+	if (!HasRoundStarted())
+		return;
+
+	CTeam* pCombine = g_Teams[TEAM_COMBINE];
+
+	for (int i = 0; i < MAX_PLAYERS; i++)
+	{
+		CHL2MP_Player* pPlayer = ToHL2MPPlayer(UTIL_PlayerByIndex(i));
+
+		if (!pPlayer)
+			continue;
+
+		if (pPlayer->GetTeam() != pCombine)
+			continue;
+
+		pPlayer->ToggleGlow(false);
+	}
+#endif
+}
+
 #ifndef CLIENT_DLL
 bool CHL2MPRules::AreAllPlayersLowPriority(void)
 {
@@ -1617,12 +1643,12 @@ int CHL2MPRules::WeaponShouldRespawn( CBaseCombatWeapon *pWeapon )
 	return GR_WEAPON_RESPAWN_YES;
 }
 
+#ifndef CLIENT_DLL
 //-----------------------------------------------------------------------------
 // Purpose: Player has just left the game
 //-----------------------------------------------------------------------------
 void CHL2MPRules::ClientDisconnected( edict_t *pClient )
 {
-#ifndef CLIENT_DLL
 	CBasePlayer *pPlayer = (CBasePlayer *)CBaseEntity::Instance( pClient );
 	if (pPlayer)
 	{
@@ -1646,9 +1672,20 @@ void CHL2MPRules::ClientDisconnected( edict_t *pClient )
 	}
 
 	BaseClass::ClientDisconnected(pClient);
-#endif
 }
 
+bool CHL2MPRules::ClientConnected(edict_t* pEntity, const char* pszName, const char* pszAddress, char* reject, int maxrejectlen)
+{
+	// A new player is joining. m_bLastSquadMemberAnnounced should not be true.
+	if (m_bLastSquadMemberAnnounced)
+	{
+		m_bLastSquadMemberAnnounced = false;
+		RevertLastMemberLeftGlow();
+	}
+
+	return BaseClass::ClientConnected(pEntity, pszName, pszAddress, reject, maxrejectlen);
+}
+#endif
 
 //=========================================================
 // Deathnotice. 
@@ -2047,6 +2084,9 @@ void CHL2MPRules::SendHudMessage(CBasePlayer* pToPlayer, const char* text, float
 
 void CHL2MPRules::SendHudMessage(CBasePlayer* pToPlayer, string_t text, float flDuration)
 {
+	if (text == NULL_STRING)
+		return;
+	
 	CRecipientFilter filter;
 
 	if (pToPlayer)
