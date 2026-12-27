@@ -105,6 +105,14 @@ DESCRIPTION INFO_OPTIONS
 		{ "1" }
 	}
 	
+	"cl_combineoverlay"
+	{
+		"#anticitizen_show_combineoverlay"
+		"#anticitizen_show_combineoverlay_tooltip"
+		{ BOOL }
+		{ "1" }
+	}
+	
 	"cl_show_teamhealthbars"
 	{
 		"#anticitizen_show_healthbars"

@@ -8,6 +8,7 @@ Early Access Build v2:
 - Fixed a bug where the HUD message would show up in some rare instances.
 - Fixed a bug where if the last player is still dead the game won't properly highlight them when they respawn.
 - Fixed a bug where if a player joins if the last Combine player has 1 life, the game still thinks there is 1 player life left even though another player has joined.
+- Added a missing setting for Combine overlays.
 
 Early Access Build v1 Hotfix (attempt 2):
 - Fixed a bug where background maps load when launching through Steam by disabling Episodic content.
