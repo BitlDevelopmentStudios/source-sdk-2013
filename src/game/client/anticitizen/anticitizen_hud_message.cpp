@@ -9,6 +9,7 @@
 #include "hud_macros.h"
 #include "iclientmode.h"
 #include "view.h"
+#include "hl2mp_gamerules.h"
 
 using namespace vgui;
 

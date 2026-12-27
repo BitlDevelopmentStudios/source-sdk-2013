@@ -47,6 +47,9 @@ particles_manifest
 	"file"		"particles/rocket_fx.pcf"	
 	"file"		"particles/impact_fx.pcf"
 
+	// Imported EP2 FX
+	"file"		"particles/hunter_projectile.pcf"
+
 	// ANTICITIZEN
 	"file"		"particles/weapon_smoke.pcf"
 }

@@ -197,7 +197,6 @@ public:
 	void RegisterScriptFunctions() override;
 
 	virtual void ClientDisconnected(edict_t* pClient);
-	virtual bool ClientConnected(edict_t* pEntity, const char* pszName, const char* pszAddress, char* reject, int maxrejectlen);
 #endif
 
 	bool IsOfficialMap( void );

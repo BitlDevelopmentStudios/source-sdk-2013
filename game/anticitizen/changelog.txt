@@ -1,11 +1,13 @@
 Early Access Build v2:
 - Rewrote the gameinfo.txt to not have any appid mounting, enabling ANTICITIZEN ONE to be more stable when launching via Steam and for greater compatibility with Source SDK tools.
 - Gordon now only uses normal HEV chargers by default.
-- Fixed a bug where if a player joins if the last Combine player has 1 life, the game still thinks there is 1 player life left even though another player has joined. (TEST THIS)
-- Restored Sniper Rifle textures.
+- Restored Sniper Rifle textures and particle effects.
 - Turret placement holograms are now only visible to Combine teammates.
 - Improved the look of the Multiplayer Options menu.
 - Turrets can no longer be picked up.
+- Fixed a bug where the HUD message would show up in some rare instances.
+- Fixed a bug where if the last player is still dead the game won't properly highlight them when they respawn.
+- Fixed a bug where if a player joins if the last Combine player has 1 life, the game still thinks there is 1 player life left even though another player has joined.
 
 Early Access Build v1 Hotfix (attempt 2):
 - Fixed a bug where background maps load when launching through Steam by disabling Episodic content.

@@ -514,6 +514,12 @@ void CHL2MPRules::CheckLastMemberLeft(void)
 	if (!HasRoundStarted())
 		return;
 
+	if (GetRemainingSoldierCount() > 1 && m_bLastSquadMemberAnnounced)
+	{
+		m_bLastSquadMemberAnnounced = false;
+		RevertLastMemberLeftGlow();
+	}
+
 	if (GetRemainingSoldierCount() == 1 && !m_bLastSquadMemberAnnounced)
 	{
 		CTeam* pCombine = g_Teams[TEAM_COMBINE];
@@ -531,12 +537,16 @@ void CHL2MPRules::CheckLastMemberLeft(void)
 			if (pPlayer->IsAlive())
 			{
 				pPlayer->SpeakSentence("LAST_OF_SQUAD", SENTENCE_PRIORITY_INVALID, SENTENCE_CRITERIA_ALWAYS);
-			}
 
-			pPlayer->ToggleGlow(true);
-			Color teamColor = COLOR_RED;
-			pPlayer->SetGlowColor(teamColor.r(), teamColor.g(), teamColor.b(), teamColor.a());
-			m_bLastSquadMemberAnnounced = true;
+				pPlayer->ToggleGlow(true);
+				Color teamColor = COLOR_RED;
+				pPlayer->SetGlowColor(teamColor.r(), teamColor.g(), teamColor.b(), teamColor.a());
+				m_bLastSquadMemberAnnounced = true;
+			}
+			else
+			{
+				return;
+			}
 		}
 	}
 #endif
@@ -1672,18 +1682,6 @@ void CHL2MPRules::ClientDisconnected( edict_t *pClient )
 	}
 
 	BaseClass::ClientDisconnected(pClient);
-}
-
-bool CHL2MPRules::ClientConnected(edict_t* pEntity, const char* pszName, const char* pszAddress, char* reject, int maxrejectlen)
-{
-	// A new player is joining. m_bLastSquadMemberAnnounced should not be true.
-	if (m_bLastSquadMemberAnnounced)
-	{
-		m_bLastSquadMemberAnnounced = false;
-		RevertLastMemberLeftGlow();
-	}
-
-	return BaseClass::ClientConnected(pEntity, pszName, pszAddress, reject, maxrejectlen);
 }
 #endif
 
