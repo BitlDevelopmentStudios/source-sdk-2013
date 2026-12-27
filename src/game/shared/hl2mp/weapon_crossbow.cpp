@@ -815,7 +815,7 @@ void CWeaponCrossbow::DoLoadEffect( void )
 	CEffectData	data;
 
 	data.m_nAttachmentIndex = 1;
-	data.m_vOrigin = pOwner->GetAbsOrigin();
+	data.m_vOrigin = pViewModel->GetAbsOrigin();
 
 	CPASFilter filter(data.m_vOrigin);
 
