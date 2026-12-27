@@ -815,19 +815,21 @@ void CWeaponCrossbow::DoLoadEffect( void )
 	CEffectData	data;
 
 	data.m_nAttachmentIndex = 1;
-	data.m_vOrigin = pViewModel->GetAbsOrigin();
 
 	CPASFilter filter(data.m_vOrigin);
 
 #ifdef GAME_DLL
 	filter.RemoveRecipient(pOwner);
 	data.m_nEntIndex = entindex();
+	data.m_vOrigin = pOwner->GetAbsOrigin();
 #else
 	CBaseViewModel* pViewModel = pOwner->GetViewModel();
 	if (ShouldDrawUsingViewModel() && pViewModel != NULL)
 		data.m_hEntity = pViewModel->GetRefEHandle();
 	else
 		data.m_hEntity = GetRefEHandle();
+
+	data.m_vOrigin = pViewModel->GetAbsOrigin();
 #endif
 
 	DispatchEffect("CrossbowLoad", data, filter);
