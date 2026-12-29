@@ -74,7 +74,7 @@ ConVar sv_wallbug( "sv_wallbug", "0", FCVAR_REPLICATED );
 // duck controls. Its value is meaningless anytime we don't have the options window open.
 ConVar option_duck_method("option_duck_method", "1", FCVAR_REPLICATED|FCVAR_ARCHIVE );// 0 = HOLD to duck, 1 = Duck is a toggle
 
-ConVar sv_gordon_movement_system("sv_gordon_movement_system", "1", FCVAR_REPLICATED, "0 = 2006, 1 = orangebox");
+ConVar sv_gordon_movement_system("sv_gordon_movement_system", "1", FCVAR_REPLICATED, "0 = orangebox, 1 = 2006");
 
 // [MD] I'll remove this eventually. For now, I want the ability to A/B the optimizations.
 bool g_bMovementOptimizations = true;
@@ -2603,27 +2603,6 @@ bool CGameMovement::CheckJumpButton( void )
 
 				if (sv_gordon_movement_system.GetInt() <= 0)
 				{
-					if (!pMoveData->m_bIsSprinting && !player->m_Local.m_bDucked)
-					{
-						for (int iAxis = 0; iAxis < 2; ++iAxis)
-						{
-							vecForward[iAxis] *= (mv->m_flForwardMove * 0.5f);
-							//			vecForward[iAxis] *= ( mv->m_flForwardMove * jumpforwardscale.GetFloat() );
-						}
-					}
-					else
-					{
-						for (int iAxis = 0; iAxis < 2; ++iAxis)
-						{
-							vecForward[iAxis] *= (mv->m_flForwardMove * 0.1f);
-							//			vecForward[iAxis] *= ( mv->m_flForwardMove * jumpforwardsprintscale.GetFloat() );
-						}
-					}
-
-					VectorAdd(vecForward, mv->m_vecVelocity, mv->m_vecVelocity);
-				}
-				else if (sv_gordon_movement_system.GetInt() >= 1)
-				{
 					// We give a certain percentage of the current forward movement as a bonus to the jump speed.  That bonus is clipped
 					// to not accumulate over time.
 					float flSpeedBoostPerc = (!pMoveData->m_bIsSprinting && !player->m_Local.m_bDucked) ? 0.5f : 0.1f;
@@ -2644,6 +2623,27 @@ bool CGameMovement::CheckJumpButton( void )
 					// Add it on
 
 					VectorAdd((vecForward * flSpeedAddition), mv->m_vecVelocity, mv->m_vecVelocity);
+				}
+				else if (sv_gordon_movement_system.GetInt() >= 1)
+				{
+					if (!pMoveData->m_bIsSprinting && !player->m_Local.m_bDucked)
+					{
+						for (int iAxis = 0; iAxis < 2; ++iAxis)
+						{
+							vecForward[iAxis] *= (mv->m_flForwardMove * 0.5f);
+							//			vecForward[iAxis] *= ( mv->m_flForwardMove * jumpforwardscale.GetFloat() );
+						}
+					}
+					else
+					{
+						for (int iAxis = 0; iAxis < 2; ++iAxis)
+						{
+							vecForward[iAxis] *= (mv->m_flForwardMove * 0.1f);
+							//			vecForward[iAxis] *= ( mv->m_flForwardMove * jumpforwardsprintscale.GetFloat() );
+						}
+					}
+
+					VectorAdd(vecForward, mv->m_vecVelocity, mv->m_vecVelocity);
 				}
 			}
 		}

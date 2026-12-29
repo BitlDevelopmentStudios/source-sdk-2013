@@ -19,6 +19,7 @@
 #include "hl2mptextwindow.h"
 #include "ienginevgui.h"
 #include "classmenu.h"
+#include "hl2mp_gamerules.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
@@ -62,6 +63,8 @@ protected:
 
 	virtual IViewPortPanel *CreatePanelByName( const char *szPanelName );
 	virtual void CreateDefaultPanels(void);
+
+	virtual void ShowPanel(const char* pName, bool state);
 };
 
 int ClientModeHL2MPNormal::GetDeathMessageStartHeight( void )
@@ -118,6 +121,16 @@ IViewPortPanel* CHudViewport::CreatePanelByName( const char *szPanelName )
 	}
 	
 	return BaseClass::CreatePanelByName( szPanelName ); 
+}
+
+void CHudViewport::ShowPanel(const char* pName, bool state)
+{
+	if ((Q_strcmp(PANEL_SCOREBOARD, pName) == 0) && 
+		state == false && 
+		(HL2MPRules()->GetState() == STATE_COMPLETION))
+		return;
+
+	BaseClass::ShowPanel(pName, state);
 }
 
 //-----------------------------------------------------------------------------

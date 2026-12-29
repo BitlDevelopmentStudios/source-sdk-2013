@@ -4,15 +4,15 @@
 	{
 		"id"		"1"
 		"value"		"0"
-		"data"		"14"
+		"data"		"25"
 		"hud"		"0"
-		"msg"		"0"
+		"msg"		"1"
 	}
 	"2"
 	{
 		"id"		"2"
 		"value"		"0"
-		"data"		"16"
+		"data"		"17"
 		"hud"		"0"
 		"msg"		"0"
 	}
@@ -34,23 +34,23 @@
 	{
 		"id"		"1003"
 		"value"		"0"
-		"data"		"9"
+		"data"		"10"
 		"hud"		"0"
-		"msg"		"1"
+		"msg"		"2"
 	}
 	"6"
 	{
 		"id"		"1004"
 		"value"		"0"
-		"data"		"9"
+		"data"		"10"
 		"hud"		"0"
-		"msg"		"0"
+		"msg"		"1"
 	}
 	"7"
 	{
 		"id"		"1005"
 		"value"		"0"
-		"data"		"9"
+		"data"		"10"
 		"hud"		"0"
 		"msg"		"0"
 	}

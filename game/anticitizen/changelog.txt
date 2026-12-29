@@ -21,6 +21,8 @@ Early Access Build v2:
 - Bot responses can now be disabled with hl2mp_bot_responses.
 - "CPU Players" are now known as just "Bots" in the server settings.
 - Reorganized server settings.
+- Fixed a bug where the scoreboard is able to be closed at the end of the round.
+- Fixed a bug where the Freeman movement options were misconfigured.
 
 Early Access Build v1 Hotfix (attempt 2):
 - Fixed a bug where background maps load when launching through Steam by disabling Episodic content.
