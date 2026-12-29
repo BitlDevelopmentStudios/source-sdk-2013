@@ -24,6 +24,7 @@ Early Access Build v2:
 - Fixed a bug where the scoreboard is able to be closed at the end of the round.
 - Fixed a bug where the Freeman movement options were misconfigured.
 - Fixed crossbow load effects.
+- Fixed a bug where the class menu opens up on spectate even when you're out of lives.
 
 Early Access Build v1 Hotfix (attempt 2):
 - Fixed a bug where background maps load when launching through Steam by disabling Episodic content.
