@@ -2405,6 +2405,9 @@ int		ScriptSoldierCount() { return HL2MPRules()->GetRemainingSoldierCount(); }
 float	ScriptGetTime() { return HL2MPRules()->GetTimeSinceGameStart(); }
 float	ScriptGetWaitTime() { return HL2MPRules()->GetMapRemainingTime(); }
 HSCRIPT ScriptGetFreeman() { return ToHScript(HL2MPRules()->GetFreeman()); }
+bool	ScriptHasRoundStarted() { return HL2MPRules()->HasRoundStarted(); }
+bool	ScriptInActiveRound() { return HL2MPRules()->InActiveRound(); }
+
 void ScriptSetNextPlayerToBecomeFreeman(HSCRIPT pPlayer) 
 { 
 	CHL2MP_Player* pHL2MPPlayer = ScriptToEntClass< CHL2MP_Player >(pPlayer);
@@ -2448,6 +2451,8 @@ void CHL2MPRules::RegisterScriptFunctions()
 	HL2MP_GAMERULES_SCRIPT_FUNC(GetRoundCount, "Get the round count.");
 	HL2MP_GAMERULES_SCRIPT_FUNC(AddLevelDesignerPlacedObject, "Adds an entity to the respawn list.");
 	HL2MP_GAMERULES_SCRIPT_FUNC(RemoveLevelDesignerPlacedObject, "Removes an entity from the respawn list.");
+	HL2MP_GAMERULES_SCRIPT_FUNC(HasRoundStarted, "Has the round started?");
+	HL2MP_GAMERULES_SCRIPT_FUNC(InActiveRound, "Are we in an active round?");
 }
 
 #endif
