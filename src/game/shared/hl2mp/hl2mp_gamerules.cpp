@@ -65,7 +65,7 @@ ConVar sv_friendlyfire_deathnotice("sv_friendlyfire_deathnotice", "0", FCVAR_GAM
 
 ConVar sv_lowpriority_considermajority("sv_lowpriority_considermajority", "1", FCVAR_GAMEDLL | FCVAR_NOTIFY);
 
-ConVar sv_determine_freeman_mode("sv_determine_freeman_mode", "1", FCVAR_GAMEDLL | FCVAR_NOTIFY, "0 - The player who kills Freeman becomes Freeman. 1 - The player with the most damage becomes Freeman. 2 - The next Freeman player is randomized every time the round ends.");
+ConVar sv_determine_freeman_mode("sv_determine_freeman_mode", "0", FCVAR_GAMEDLL | FCVAR_NOTIFY, "0 - The player who kills Freeman becomes Freeman. 1 - The player with the most damage becomes Freeman. 2 - The next Freeman player is randomized every time the round ends.");
 
 extern ConVar mp_chattime;
 

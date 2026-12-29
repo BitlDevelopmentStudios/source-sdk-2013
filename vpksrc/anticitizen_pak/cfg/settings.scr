@@ -141,8 +141,8 @@ DESCRIPTION SERVER_OPTIONS
 		"#anticitizen_determine_freeman_mode"
 		{
 			LIST	
-			"#anticitizen_determine_freeman_mode_killer" "0"
-			"#anticitizen_determine_freeman_mode_mostdmg" "1"
+			"#anticitizen_determine_freeman_mode_mostdmg" "0"
+			"#anticitizen_determine_freeman_mode_killer" "1"
 			"#anticitizen_determine_freeman_mode_random" "2"
 		}
 		{ "1" }
