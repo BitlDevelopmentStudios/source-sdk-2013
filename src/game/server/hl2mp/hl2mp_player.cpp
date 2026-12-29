@@ -1281,45 +1281,127 @@ void CHL2MP_Player::LoadClass(int iClass)
 	}
 }
 
-const char* CHL2MP_Player::SentenceForConcept(int iConcept, int iVoiceMode)
+int CHL2MP_Player::CheckSentenceGroups(int iConcept, int iVoiceMode)
 {
 	int concept = iConcept;
 
-	if (concept == MP_SENTENCE_LOST_GROUP)
+	switch (concept)
 	{
-		int choice = random->RandomInt(0, 1);
+		case MP_SENTENCE_LOST_GROUP:
+		{
+			if (iVoiceMode == VOICE_TYPE_METROPOLICE)
+			{
+				int choice = random->RandomInt(0, 2);
 
-		if (choice == 1)
-		{
-			concept = MP_SENTENCE_LOST_LONG;
-		}
-		else
-		{
-			concept = MP_SENTENCE_LOST_SHORT;
-		}
-	}
-	else if (concept == MP_SENTENCE_ALERT_GROUP)
-	{
-		if (iVoiceMode == VOICE_TYPE_METROPOLICE)
-		{
-			concept = MP_SENTENCE_GO_ALERT;
-		}
-		else if (iVoiceMode == VOICE_TYPE_SOLDIER)
-		{
-			int choice = random->RandomInt(0, 1);
+				if (choice == 0)
+				{
+					concept = MP_SENTENCE_LOST_LONG;
+				}
+				else if (choice == 1)
+				{
+					concept = MP_SENTENCE_LOST_SHORT;
+				}
+				else if (choice == 2)
+				{
+					concept = MP_SENTENCE_METROPOLICE_HES_RUNNING;
+				}
+			}
+			else if (iVoiceMode == VOICE_TYPE_SOLDIER)
+			{
+				int choice = random->RandomInt(0, 1);
 
-			if (choice == 1)
+				if (choice == 1)
+				{
+					concept = MP_SENTENCE_LOST_LONG;
+				}
+				else
+				{
+					concept = MP_SENTENCE_LOST_SHORT;
+				}
+			}
+
+			break;
+		}
+		case MP_SENTENCE_ALERT_GROUP:
+		{
+			if (iVoiceMode == VOICE_TYPE_METROPOLICE)
 			{
 				concept = MP_SENTENCE_GO_ALERT;
 			}
-			else
+			else if (iVoiceMode == VOICE_TYPE_SOLDIER)
 			{
-				concept = MP_SENTENCE_COMBINE_ALERT;
+				int choice = random->RandomInt(0, 1);
+
+				if (choice == 1)
+				{
+					concept = MP_SENTENCE_GO_ALERT;
+				}
+				else
+				{
+					concept = MP_SENTENCE_COMBINE_ALERT;
+				}
 			}
+
+			break;
 		}
+		case MP_SENTENCE_FLANK_GROUP:
+		{
+			if (iVoiceMode == VOICE_TYPE_METROPOLICE)
+			{
+				int choice = random->RandomInt(0, 2);
+
+				if (choice == 0)
+				{
+					concept = MP_SENTENCE_FLANK;
+				}
+				else if (choice == 1)
+				{
+					concept = MP_SENTENCE_METROPOLICE_TAKE_HIM_DOWN;
+				}
+				else if (choice == 2)
+				{
+					concept = MP_SENTENCE_METROPOLICE_FREEZE;
+				}
+			}
+			else if (iVoiceMode == VOICE_TYPE_SOLDIER)
+			{
+				concept = MP_SENTENCE_FLANK;
+			}
+
+			break;
+		}
+		case MP_SENTENCE_REFIND_ENEMY_GROUP:
+		{
+			if (iVoiceMode == VOICE_TYPE_METROPOLICE)
+			{
+				int choice = random->RandomInt(0, 1);
+
+				if (choice == 0)
+				{
+					concept = MP_SENTENCE_REFIND_ENEMY;
+				}
+				else
+				{
+					concept = MP_SENTENCE_METROPOLICE_HES_OVER_HERE;
+				}
+			}
+			else if (iVoiceMode == VOICE_TYPE_SOLDIER)
+			{
+				concept = MP_SENTENCE_REFIND_ENEMY;
+			}
+
+			break;
+		}
+		default:
+			break;
 	}
 
-	switch (concept)
+	return concept;
+}
+
+const char* CHL2MP_Player::SentenceForConcept(int iConcept, int iVoiceMode)
+{
+	switch (iConcept)
 	{
 		case MP_SENTENCE_COMBINE_ANNOUNCE:
 			return "ANNOUNCE";
@@ -1364,6 +1446,14 @@ const char* CHL2MP_Player::SentenceForConcept(int iConcept, int iVoiceMode)
 				return "IDLE_CHECK_CR";
 			else if (iVoiceMode == VOICE_TYPE_SOLDIER)
 				return "CHECK";
+		case MP_SENTENCE_METROPOLICE_FREEZE:
+			return "FREEZE";
+		case MP_SENTENCE_METROPOLICE_HES_OVER_HERE:
+			return "OVER_HERE";
+		case MP_SENTENCE_METROPOLICE_HES_RUNNING:
+			return "HES_RUNNING";
+		case MP_SENTENCE_METROPOLICE_TAKE_HIM_DOWN:
+			return "TAKE_HIM_DOWN";
 		default:
 			break;
 	}

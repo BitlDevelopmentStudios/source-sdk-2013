@@ -591,7 +591,7 @@ void CHL2MP_Player::HandleSpeedChanges(CMoveData* mv)
 
 								if (pBot)
 								{
-									SpeakSentenceForConcept(MP_SENTENCE_FLANK);
+									SpeakSentenceForConcept(MP_SENTENCE_FLANK_GROUP);
 								}
 								else
 								{

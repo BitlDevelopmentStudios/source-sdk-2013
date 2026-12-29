@@ -43,6 +43,8 @@ ConVar hl2mp_bot_fire_weapon_allowed( "hl2mp_bot_fire_weapon_allowed", "1", FCVA
 ConVar hl2mp_bot_allow_retreat( "hl2mp_bot_allow_retreat", "1", FCVAR_CHEAT, "If zero, bots will not attempt to retreat if they are are in a bad situation." );
 ConVar hl2mp_bot_physcannon_wait_fire_time( "hl2mp_bot_physcannon_wait_fire_time", "1", FCVAR_CHEAT, "Time to wait after picking up a prop to firing." );
 
+ConVar hl2mp_bot_responses("hl2mp_bot_responses", "1", FCVAR_NOTIFY);
+
 //---------------------------------------------------------------------------------------------
 Action< CHL2MPBot > *CHL2MPBotMainAction::InitialContainedAction( CHL2MPBot *me )
 {
@@ -215,11 +217,18 @@ EventDesiredResult< CHL2MPBot > CHL2MPBotMainAction::OnActorEmoted(CHL2MPBot* me
 	if (emoter == me)
 		return TryContinue();
 
+	if (!hl2mp_bot_responses.GetBool())
+		return TryContinue();
+
 	//CHL2MP_Player* emotingPlayer = ToHL2MPPlayer(emoter);
 
 	switch (emote)
 	{
 		case MP_SENTENCE_FLANK:
+		case MP_SENTENCE_METROPOLICE_FREEZE:
+		case MP_SENTENCE_METROPOLICE_HES_OVER_HERE:
+		case MP_SENTENCE_METROPOLICE_HES_RUNNING:
+		case MP_SENTENCE_METROPOLICE_TAKE_HIM_DOWN:
 		case MP_SENTENCE_REFIND_ENEMY:
 		case MP_SENTENCE_GO_ALERT:
 		case MP_SENTENCE_COMBINE_ALERT:

@@ -68,16 +68,31 @@ public:
 
 	virtual const Vector& GetBulletSpread( void )
 	{		
-		static Vector cone;
+		// Handle NPCs first
+		static Vector npcCone = VECTOR_CONE_5DEGREES;
 
-		float ramp = RemapValClamped(	m_flAccuracyPenalty, 
-											0.0f, 
-											PISTOL_ACCURACY_MAXIMUM_PENALTY_TIME, 
-											0.0f, 
-											1.0f ); 
+		CBasePlayer* pOwner = ToBasePlayer(GetOwner());
+
+		if (pOwner)
+		{
+			CHL2MP_Player* pHL2MPPlayer = ToHL2MPPlayer(pOwner);
+
+			if (!pHL2MPPlayer->IsFreeman())
+			{
+				return npcCone;
+			}
+		}
 
 		// We lerp from very accurate to inaccurate over time
-		VectorLerp( VECTOR_CONE_1DEGREES, VECTOR_CONE_6DEGREES, ramp, cone );
+		static Vector cone;
+
+		float ramp = RemapValClamped(m_flAccuracyPenalty,
+									0.0f,
+									PISTOL_ACCURACY_MAXIMUM_PENALTY_TIME,
+									0.0f,
+									1.0f);
+
+		VectorLerp(VECTOR_CONE_1DEGREES, VECTOR_CONE_6DEGREES, ramp, cone);
 
 		if (IsIronsighted())
 			cone = VECTOR_CONE_2DEGREES;
@@ -525,12 +540,28 @@ public:
 
 	virtual const Vector& GetBulletSpread(void)
 	{
+		// Handle NPCs first
+		static Vector npcCone = VECTOR_CONE_5DEGREES;
+
+		CBasePlayer* pOwner = ToBasePlayer(GetOwner());
+
+		if (pOwner)
+		{
+			CHL2MP_Player* pHL2MPPlayer = ToHL2MPPlayer(pOwner);
+
+			if (!pHL2MPPlayer->IsFreeman())
+			{
+				return npcCone;
+			}
+		}
+
+		// We lerp from very accurate to inaccurate over time
 		static Vector cone;
 
 		float ramp = 1.0f;
 
 		if (ShouldSwitchPistol())
-		{ 
+		{
 			ramp = RemapValClamped(m_flAccuracyPenaltyLeft,
 				0.0f,
 				PISTOL_ACCURACY_MAXIMUM_PENALTY_TIME,
@@ -545,8 +576,7 @@ public:
 				0.0f,
 				1.0f);
 		}
-
-		// We lerp from very accurate to inaccurate over time
+		
 		VectorLerp(VECTOR_CONE_1DEGREES, VECTOR_CONE_6DEGREES, ramp, cone);
 
 		return cone;

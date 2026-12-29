@@ -15,6 +15,12 @@ Early Access Build v2:
 	- 1: The player who kills Freeman becomes Freeman. 
 	- 2: The next Freeman player is randomized every time the round ends.
 - Freeman can now only hold up to 3 frag grenades and 3 AR2 balls at the same time.
+- Added more flank, enemy found and enemy lost voice lines for Civil Protection.
+- Improved hipfire accuracy of the Civil Protection Officer's pistol and accuracy of the Assassin's dual pistols to match their NPC counterparts.
+- Fixed bots not properly responding to players.
+- Bot responses can now be disabled with hl2mp_bot_responses.
+- "CPU Players" are now known as just "Bots" in the server settings.
+- Reorganized server settings.
 
 Early Access Build v1 Hotfix (attempt 2):
 - Fixed a bug where background maps load when launching through Steam by disabling Episodic content.

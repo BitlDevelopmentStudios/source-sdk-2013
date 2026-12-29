@@ -87,45 +87,18 @@ DESCRIPTION SERVER_OPTIONS
 		{ NUMBER 2 7 }
 		{ "2" }
 	}
-
-	"sv_password"
-	{
-		"#Valve_Server_Password"
-		{ STRING }
-		{ "" }
-	}
-	
-	"hl2mp_bot_quota"
-	{
-		"#Cstrike_Bot_NumberOfBots"
-		{ NUMBER 0 6 }
-		{ "0" }
-	}
-	
-	"hl2mp_bot_difficulty"
-	{
-		"#Cstrike_Bot_Difficulty"
-		{
-			LIST	
-			"#Cstrike_Bot_Difficulty0" "0"
-			"#Cstrike_Bot_Difficulty1" "1"
-			"#Cstrike_Bot_Difficulty2" "2"
-			"#Cstrike_Bot_Difficulty3" "3"
-		}
-		{ "1" }
-	}
 	
 	"sv_startwaitime"
 	{
 		"#anticitizen_waitime_round"
-		{ NUMBER 0 90 }
+		{ NUMBER 0 9999 }
 		{ "30" }
 	}
 	
 	"sv_startplaywaitime"
 	{
 		"#anticitizen_waitime_start"
-		{ NUMBER 0 90 }
+		{ NUMBER 0 9999 }
 		{ "5" }
 	}
 	
@@ -136,25 +109,6 @@ DESCRIPTION SERVER_OPTIONS
 		{ "5" }
 	}
 	
-	"sv_determine_freeman_mode"
-	{
-		"#anticitizen_determine_freeman_mode"
-		{
-			LIST	
-			"#anticitizen_determine_freeman_mode_mostdmg" "0"
-			"#anticitizen_determine_freeman_mode_killer" "1"
-			"#anticitizen_determine_freeman_mode_random" "2"
-		}
-		{ "1" }
-	}
-	
-	"sv_freemanroundlimit"
-	{
-		"#anticitizen_max_rounds_freeman"
-		{ NUMBER 1 99 }
-		{ "2" }
-	}
-
 	"mp_footsteps"
 	{
 		"#Valve_Footsteps"
@@ -181,6 +135,52 @@ DESCRIPTION SERVER_OPTIONS
 		"#Serverfinder_RespawnTimes_Instant"
 		{ BOOL }
 		{ "0" }
+	}
+	
+	"hl2mp_bot_quota"
+	{
+		"#Cstrike_Bot_NumberOfBots"
+		{ NUMBER 0 6 }
+		{ "0" }
+	}
+	
+	"hl2mp_bot_difficulty"
+	{
+		"#Cstrike_Bot_Difficulty"
+		{
+			LIST	
+			"#Cstrike_Bot_Difficulty0" "0"
+			"#Cstrike_Bot_Difficulty1" "1"
+			"#Cstrike_Bot_Difficulty2" "2"
+			"#Cstrike_Bot_Difficulty3" "3"
+		}
+		{ "1" }
+	}
+	
+	"hl2mp_bot_responses"
+	{
+		"#anticitizen_bot_responses"
+		{ BOOL }
+		{ "1" }
+	}
+	
+	"sv_determine_freeman_mode"
+	{
+		"#anticitizen_determine_freeman_mode"
+		{
+			LIST	
+			"#anticitizen_determine_freeman_mode_mostdmg" "0"
+			"#anticitizen_determine_freeman_mode_killer" "1"
+			"#anticitizen_determine_freeman_mode_random" "2"
+		}
+		{ "0" }
+	}
+	
+	"sv_freemanroundlimit"
+	{
+		"#anticitizen_max_rounds_freeman"
+		{ NUMBER 1 99 }
+		{ "2" }
 	}
 	
 	"sv_gordon_movement_system"

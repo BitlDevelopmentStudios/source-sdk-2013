@@ -32,7 +32,7 @@
 
 
 // Half-Life User Info Configuration Layout Script (stores last settings chosen, too)
-// File generated:  Sat Dec 26 20:22:50 AM
+// File generated:  Mon Dec 28 22:54:41 AM
 //
 //
 // Cvar	-	Setting
@@ -139,7 +139,7 @@ DESCRIPTION INFO_OPTIONS
 			"#anticitizen_firstperson_combineonly" "1"
 			"#anticitizen_firstperson_all" "2"
 		}
-		{ "0" }
+		{ "2" }
 	}
 
 	"cl_ragdollblood"

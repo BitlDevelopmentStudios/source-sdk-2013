@@ -1305,7 +1305,7 @@ void CHL2MPBot::UpdateLookingAroundForEnemies( void )
 		if ( known->IsVisibleInFOVNow() )
 		{
 			// I see you!
-			SpeakSentenceForConcept(MP_SENTENCE_REFIND_ENEMY);
+			SpeakSentenceForConcept(MP_SENTENCE_REFIND_ENEMY_GROUP);
 			GetBodyInterface()->AimHeadTowards( known->GetEntity(), IBody::CRITICAL, 1.0f, NULL, "Aiming at a visible threat" );
 			return;
 		}

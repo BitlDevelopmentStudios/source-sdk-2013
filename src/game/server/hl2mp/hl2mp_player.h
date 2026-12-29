@@ -275,15 +275,17 @@ public:
 	bool IsThreatFiringAtMe( CBaseEntity* threat ) const;
 
 	const char* SentenceForConcept(int iConcept, int iVoiceMode);
+	int CheckSentenceGroups(int iConcept, int iVoiceMode);
 	void SpeakSentence(const char *pSentence, SentencePriority_t nSoundPriority = SENTENCE_PRIORITY_NORMAL, SentenceCriteria_t nCriteria = SENTENCE_CRITERIA_NORMAL);
 
 	void SpeakSentenceForConcept(int iConcept, SentencePriority_t nSoundPriority = SENTENCE_PRIORITY_NORMAL, SentenceCriteria_t nCriteria = SENTENCE_CRITERIA_NORMAL)
 	{ 
 		if (GetVoiceMode() > VOICE_TYPE_NONE)
 		{
-			SpeakSentence(SentenceForConcept(iConcept, GetVoiceMode()), nSoundPriority, nCriteria);
+			int concept = CheckSentenceGroups(iConcept, GetVoiceMode());
+			SpeakSentence(SentenceForConcept(concept, GetVoiceMode()), nSoundPriority, nCriteria);
 
-			m_iLastConcept = iConcept;
+			m_iLastConcept = concept;
 			m_bBotNotifier = true;
 		}
 	}

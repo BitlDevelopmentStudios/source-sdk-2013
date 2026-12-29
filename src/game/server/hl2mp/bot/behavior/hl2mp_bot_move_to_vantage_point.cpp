@@ -41,7 +41,7 @@ ActionResult< CHL2MPBot >	CHL2MPBotMoveToVantagePoint::Update( CHL2MPBot *me, fl
 	const CKnownEntity *threat = me->GetVisionInterface()->GetPrimaryKnownThreat();
 	if ( threat && threat->IsVisibleInFOVNow() )
 	{
-		me->SpeakSentenceForConcept(MP_SENTENCE_REFIND_ENEMY);
+		me->SpeakSentenceForConcept(MP_SENTENCE_REFIND_ENEMY_GROUP);
 		return Done( "Enemy is visible" );
 	}
 

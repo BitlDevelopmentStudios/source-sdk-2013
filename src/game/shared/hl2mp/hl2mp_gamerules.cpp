@@ -65,7 +65,7 @@ ConVar sv_friendlyfire_deathnotice("sv_friendlyfire_deathnotice", "0", FCVAR_GAM
 
 ConVar sv_lowpriority_considermajority("sv_lowpriority_considermajority", "1", FCVAR_GAMEDLL | FCVAR_NOTIFY);
 
-ConVar sv_determine_freeman_mode("sv_determine_freeman_mode", "0", FCVAR_GAMEDLL | FCVAR_NOTIFY, "0 - The player who kills Freeman becomes Freeman. 1 - The player with the most damage becomes Freeman. 2 - The next Freeman player is randomized every time the round ends.");
+ConVar sv_determine_freeman_mode("sv_determine_freeman_mode", "0", FCVAR_GAMEDLL | FCVAR_NOTIFY, "0 - The player with the most damage becomes Freeman. 1 - The player who kills Freeman becomes Freeman.  2 - The next Freeman player is randomized every time the round ends.");
 
 extern ConVar mp_chattime;
 
@@ -630,7 +630,7 @@ void CHL2MPRules::DetermineFreemanByDamageCount()
 	for (int i = 0; i < vecPlayerScores.Count(); ++i)
 	{
 		// we don't need to check for the player's validity again, but we do so to make sure it functions...
-		CHL2MP_Player* pPlayer = ToHL2MPPlayer(UTIL_PlayerByIndex(vecPlayerScores[i].m_idPlayerID.GetAccountID()));
+		CHL2MP_Player* pPlayer = ToHL2MPPlayer(UTIL_PlayerBySteamID(vecPlayerScores[i].m_idPlayerID));
 
 		if (!pPlayer)
 			continue;

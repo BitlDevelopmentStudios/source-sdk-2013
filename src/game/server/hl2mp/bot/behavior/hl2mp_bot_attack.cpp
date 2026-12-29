@@ -80,7 +80,7 @@ ActionResult< CHL2MPBot >	CHL2MPBotAttack::Update( CHL2MPBot *me, float interval
 		 me->IsRangeGreaterThan( threat->GetEntity()->GetAbsOrigin(), me->GetDesiredAttackRange() ) || 
 		 !me->IsLineOfFireClear( threat->GetEntity()->EyePosition() ) )
 	{
-		me->SpeakSentenceForConcept(MP_SENTENCE_FLANK);
+		me->SpeakSentenceForConcept(MP_SENTENCE_FLANK_GROUP);
 
 		if ( threat->IsVisibleRecently() )
 		{
