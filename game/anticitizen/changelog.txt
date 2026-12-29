@@ -25,6 +25,12 @@ Early Access Build v2:
 - Fixed a bug where the Freeman movement options were misconfigured.
 - Fixed crossbow load effects.
 - Fixed a bug where the class menu opens up on spectate even when you're out of lives.
+- Reduced the amount of turrets that can be deployed in one Combine Shotgunner's life from 3 to 2.
+- Reduced the amount of crates that can be deployed in one Combine Soldier's life from 4 to 3.
+- Bots can now use weapon abilities in Normal difficulty.
+- Fixed bots not throwing grenades or AR2 balls.
+- Fixed a bug where you can play certain sounds in Spectator mode with the sprint button.
+- Combine troops now throw grenades at an arc like their NPC counterparts.
 
 Early Access Build v1 Hotfix (attempt 2):
 - Fixed a bug where background maps load when launching through Steam by disabling Episodic content.

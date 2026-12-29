@@ -459,6 +459,9 @@ extern ConVar sv_maxspeed;
 
 void CHL2MP_Player::HandleSpeedChanges(CMoveData* mv)
 {
+	if (GetTeamNumber() == TEAM_SPECTATOR)
+		return;
+
 	if (GetPlayerClass() > CLS_INVALID)
 	{
 		const CAnticitizen_FilePlayerClassInfo_t& info = GetPlayerClassInfo();

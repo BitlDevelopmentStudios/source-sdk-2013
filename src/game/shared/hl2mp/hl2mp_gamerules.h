@@ -226,6 +226,8 @@ public:
 
 	bool HasRoundStarted() { return (m_flGameStartTime < gpGlobals->curtime); }
 
+	bool InActiveRound() { return ((GetState() == STATE_PLAYING) && HasRoundStarted()); }
+
 	int GetTimerState() { return m_iTimerType; }
 
 	void Announce(bool gameend = false);

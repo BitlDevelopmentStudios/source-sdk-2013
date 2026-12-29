@@ -139,7 +139,7 @@ void CHudViewport::ShowPanel(const char* pName, bool state)
 			if (pPlayer->IsFreeman())
 				return;
 
-			if ((HL2MPRules()->GetState() == STATE_ACTIVE) && (pPlayer->GetLifeCount() == 0))
+			if (HL2MPRules()->InActiveRound() && (pPlayer->GetLifeCount() == 0))
 				return;
 		}
 	}

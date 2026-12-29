@@ -509,10 +509,7 @@ int CHL2MPRules::GetRemainingSoldierCount(void)
 void CHL2MPRules::CheckLastMemberLeft(void)
 {
 #ifndef CLIENT_DLL
-	if (m_iRoundState != STATE_PLAYING)
-		return;
-
-	if (!HasRoundStarted())
+	if (!InActiveRound())
 		return;
 
 	if (GetRemainingSoldierCount() > 1 && m_bLastSquadMemberAnnounced)
@@ -556,10 +553,7 @@ void CHL2MPRules::CheckLastMemberLeft(void)
 void CHL2MPRules::RevertLastMemberLeftGlow(void)
 {
 #ifndef CLIENT_DLL
-	if (m_iRoundState != STATE_PLAYING)
-		return;
-
-	if (!HasRoundStarted())
+	if (!InActiveRound())
 		return;
 
 	CTeam* pCombine = g_Teams[TEAM_COMBINE];

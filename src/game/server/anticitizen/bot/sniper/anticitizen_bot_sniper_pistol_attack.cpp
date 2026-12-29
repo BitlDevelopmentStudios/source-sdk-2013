@@ -46,6 +46,15 @@ ActionResult< CHL2MPBot >	CHL2MPBotSniperPistolAttack::Update( CHL2MPBot *me, fl
 		iMinChargeLevel = SNIPER_CHARGE_LEVEL_TO_WAIT_FOR_HARD;
 	}
 
+	// toss a nade if we have one as a distraction!
+	if (me->GetDifficulty() >= CHL2MPBot::DifficultyType::NORMAL)
+	{
+		if ((me->GetAmmoCount("grenade") > 0) || (me->GetAmmoCount("Manhacks") > 0))
+		{
+			me->PressGrenadeButton();
+		}
+	}
+
 	if (me->GetAmmoCount(pSniperWeapon->GetPrimaryAmmoType()) >= iMinChargeLevel)
 	{
 		me->PopRequiredWeapon();

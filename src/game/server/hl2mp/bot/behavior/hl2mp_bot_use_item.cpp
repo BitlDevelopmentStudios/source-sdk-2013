@@ -48,16 +48,14 @@ ActionResult< CHL2MPBot >	CHL2MPBotUseItem::OnStart( CHL2MPBot *me, Action< CHL2
 		{
 			if (!me->IsFreeman())
 			{
-				if (me->GetClassType() != CLS_TYPE_HIGH_TIER)
-				{
-					return Done("Cannot use secondary fire");
-				}
-				else if (me->m_HL2Local.m_bNewSprinting)
+				if (me->m_HL2Local.m_bNewSprinting)
 				{
 					return Done("Cannot use secondary fire while sprinting");
 				}
 			}
 		}
+
+		me->PressAltFireButton();
 	}
 	else
 	{
@@ -65,15 +63,7 @@ ActionResult< CHL2MPBot >	CHL2MPBotUseItem::OnStart( CHL2MPBot *me, Action< CHL2
 		{
 			return Done("No weapon ammo");
 		}
-	}
 
-	// use it
-	if (m_AltFire)
-	{
-		me->PressAltFireButton();
-	}
-	else
-	{
 		me->PressFireButton();
 	}
 

@@ -2356,11 +2356,11 @@ void CHL2MPBot::ScriptGetAllTags( HSCRIPT hTable )
 //-----------------------------------------------------------------------------------------
 Action< CHL2MPBot > *CHL2MPBot::OpportunisticallyUseWeaponAbilities( void )
 {
-	if (GetDifficulty() <= CHL2MPBot::DifficultyType::NORMAL)
-		return NULL;
-
 	// don't use weapon abilities at this time.
 	if (GetPlayerClass() == CLS_COMBINE_ASSASSIN)
+		return NULL;
+
+	if (GetDifficulty() < CHL2MPBot::DifficultyType::NORMAL)
 		return NULL;
 
 	if ( !m_opportunisticTimer.IsElapsed() )
@@ -2368,85 +2368,60 @@ Action< CHL2MPBot > *CHL2MPBot::OpportunisticallyUseWeaponAbilities( void )
 		return NULL;
 	}
 
+	ReleaseADSButton();
+	ReleaseSprintButton();
+
+	bool bIsEnemyInSight = false;
+
+	const CKnownEntity* threat = GetVisionInterface()->GetPrimaryKnownThreat();
+	if (threat && threat->GetEntity() && threat->IsVisibleInFOVNow() && IsLineOfFireClear(threat->GetEntity()))
+	{
+		bIsEnemyInSight = true;
+	}
+
+	if (!bIsEnemyInSight)
+	{
+		return NULL;
+	}
+
 	m_opportunisticTimer.Start( RandomFloat( 0.1f, 0.2f ) );
 
-	for ( int w=0; w<MAX_WEAPONS; ++w )
+	//first, can we throw grenades?
+	//we should use the grenade button!
+	if (!IsFreeman())
 	{
-		CBaseHL2MPCombatWeapon *weapon = ( CBaseHL2MPCombatWeapon * )GetWeapon( w );
-		if ( !weapon )
-			continue;
-
-		// crate healing code. see if anyone is hurt and throw a crate at them.
-		/*if (FClassnameIs(weapon, "weapon_crate"))
+		if ((GetAmmoCount("grenade") > 0) || (GetAmmoCount("Manhacks") > 0))
 		{
-			// focus on our threat, don't toss him medkits.
-			const CKnownEntity* threat = GetVisionInterface()->GetPrimaryKnownThreat();
-			if (threat && threat->GetEntity() && threat->IsVisibleInFOVNow() && IsLineOfFireClear(threat->GetEntity()))
-				continue;
-
-			bool SquadHealing = false;
-
-			if (IsInASquad() && GetSquad())
-			{
-				if (GetSquad()->GetMemberCount() > 1)
-				{
-					SquadHealing = true;
-
-					CHL2MPBot* theMemberToBeHealed = NULL;
-
-					CUtlVector< CHL2MPBot* > rawMemberVector;
-					GetSquad()->CollectMembers(&rawMemberVector);
-
-					for (int member = 0; member < rawMemberVector.Count(); ++member)
-					{
-						CHL2MPBot* theMember = rawMemberVector[member];
-
-						if (theMember->IsSquadmate(this) && theMember->GetTeamNumber() == GetTeamNumber())
-						{
-							if (theMember->GetHealth() < theMember->GetMaxHealth())
-							{
-								theMemberToBeHealed = theMember;
-								break;
-							}
-						}
-					}
-
-					if (theMemberToBeHealed)
-					{
-						GetVisionInterface()->AddKnownEntity(theMemberToBeHealed);
-						const CKnownEntity* theToBeHealed = GetVisionInterface()->GetKnown(theMemberToBeHealed);
-
-						if (theToBeHealed && theToBeHealed->GetEntity() && theToBeHealed->IsVisibleInFOVNow() && IsLineOfFireClear(theToBeHealed->GetEntity()->WorldSpaceCenter()))
-						{
-							return new CHL2MPBotUseItem(weapon, false);
-						}
-					}
-				}
-			}
-		}*/
-
-		// TODO(misyl): SMG1, AR2, Grenades here?
-		// you got it!
-		if (FClassnameIs(weapon, "weapon_frag") || FClassnameIs(weapon, "weapon_manhack"))
-		{
-			if (GetAmmoCount(weapon->GetPrimaryAmmoType()) > 0)
-			{
-				// is the enemy in our LOS?
-				const CKnownEntity* threat = GetVisionInterface()->GetPrimaryKnownThreat();
-				if (threat && threat->GetEntity() && threat->IsVisibleInFOVNow() && IsLineOfFireClear(threat->GetEntity()))
-				{
-					return new CHL2MPBotUseItem(weapon, false);
-				}
-			}
+			PressGrenadeButton();
+			return NULL;
 		}
-		else if (FClassnameIs(weapon, "weapon_ar2") || ((IsFreeman()) && (FClassnameIs(weapon, "weapon_smg1") || FClassnameIs(weapon, "weapon_shotgun"))))
+	}
+
+	CBaseHL2MPCombatWeapon* weapon = dynamic_cast<CBaseHL2MPCombatWeapon*>(GetActiveWeapon());
+
+	if (weapon)
+	{
+		if ((GetClassType() >= CLS_TYPE_HIGH_TIER) && FClassnameIs(weapon, "weapon_ar2"))
 		{
 			if (GetAmmoCount(weapon->GetSecondaryAmmoType()) > 0)
 			{
-				const CKnownEntity* threat = GetVisionInterface()->GetPrimaryKnownThreat();
-				if (threat && threat->GetEntity() && threat->IsVisibleInFOVNow() && IsLineOfFireClear(threat->GetEntity()))
+				PressAltFireButton();
+			}
+		}
+		else if (IsFreeman())
+		{
+			if (FClassnameIs(weapon, "weapon_smg1"))
+			{
+				if (GetAmmoCount(weapon->GetSecondaryAmmoType()) > 0)
 				{
-					return new CHL2MPBotUseItem(weapon, true);
+					PressAltFireButton();
+				}
+			}
+			else if (FClassnameIs(weapon, "weapon_shotgun"))
+			{
+				if (GetAmmoCount(weapon->GetPrimaryAmmoType()) >= 2)
+				{
+					PressAltFireButton();
 				}
 			}
 		}

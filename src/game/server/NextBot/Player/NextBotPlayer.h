@@ -223,6 +223,9 @@ public:
 	virtual void PressSprintButton(float duration = -1.0f) { PressWalkButton(duration); }
 	virtual void ReleaseSprintButton(void) { ReleaseWalkButton(); }
 
+	virtual void PressGrenadeButton(float duration = -1.0f);
+	virtual void ReleaseGrenadeButton(void);
+
 	virtual void SetButtonScale( float forward, float right );
 
 	//------------------------------------------------------------------------
@@ -515,6 +518,20 @@ inline void NextBotPlayer< PlayerType >::ReleaseRightButton( void )
 {
 	m_inputButtons &= ~IN_MOVERIGHT;
 	m_rightButtonTimer.Invalidate();
+}
+
+template < typename PlayerType >
+inline void NextBotPlayer< PlayerType >::PressGrenadeButton(float duration = -1.0f)
+{
+	m_inputButtons |= IN_GRENADE1;
+	m_ADSButtonTimer.Start(duration);
+}
+
+template < typename PlayerType >
+inline void NextBotPlayer< PlayerType >::ReleaseGrenadeButton(void)
+{
+	m_inputButtons &= ~IN_GRENADE1;
+	m_ADSButtonTimer.Invalidate();
 }
 
 template < typename PlayerType >

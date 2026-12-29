@@ -620,8 +620,20 @@ void CWeaponFrag::ThrowGrenade( CBasePlayer *pPlayer )
 	vForward[2] += 0.1f;
 
 	Vector vecThrow;
-	pPlayer->GetVelocity( &vecThrow, NULL );
-	vecThrow += vForward * 1200;
+
+	if (!pHL2MPPlayer->IsFreeman())
+	{
+		//use the npc throwing code!
+		Vector forward, up;
+
+		GetVectors(&forward, NULL, &up);
+		vecThrow = forward * 750 + up * 175;
+	}
+	else
+	{
+		pPlayer->GetVelocity(&vecThrow, NULL);
+		vecThrow += vForward * 1200;
+	}
 
 	float timer = GetTimerTime(ToHL2MPPlayer(pPlayer));
 

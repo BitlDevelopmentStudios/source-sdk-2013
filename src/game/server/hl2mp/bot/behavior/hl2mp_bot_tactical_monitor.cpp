@@ -184,6 +184,12 @@ ActionResult< CHL2MPBot >	CHL2MPBotTacticalMonitor::Update( CHL2MPBot *me, float
 		}
 	}
 
+	if ((HL2MPRules()->GetState() == STATE_PREROUND) || !HL2MPRules()->InActiveRound())
+	{
+		// clear stuck monitor so we dont jump when the preround elapses
+		me->GetLocomotionInterface()->ClearStuckStatus("In preround");
+	}
+
 	const CKnownEntity* threat = me->GetVisionInterface()->GetPrimaryKnownThreat();
 	me->EquipBestWeaponForThreat( threat );
 
