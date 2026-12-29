@@ -183,4 +183,6 @@ bool UTIL_HasLoadedAnyMap();
 // miss is detected.
 bool UTIL_BPerformNearMiss( const CBaseEntity* pEntity, const char* pszNearMissSound, float flNearMissDistanceThreshold );
 
+void UTIL_MountContent(int appid, const char* modFolder, bool unmount = false);
+
 #endif // !UTIL_H

@@ -28,6 +28,7 @@
 #include "view.h"
 #include "ixboxsystem.h"
 #include "inputsystem/iinputsystem.h"
+#include "steam/steam_api.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
@@ -1407,4 +1408,37 @@ bool UTIL_BPerformNearMiss( const CBaseEntity* pEntity, const char* pszNearMissS
 	CBaseEntity::EmitSound( localFilter, pLocalPlayer->entindex(), params );
 
 	return true;
+}
+
+#define Mount_Log(...) ConColorMsg( Color( 254, 181, 5, 255 ), "[UTIL_MountContent] " __VA_ARGS__ )
+
+void UTIL_MountContent(int appid, const char *modFolder, bool unmount)
+{
+	if (steamapicontext && steamapicontext->SteamApps())
+	{
+		if (!steamapicontext->SteamApps()->BIsAppInstalled(appid) && !unmount)
+		{
+			Mount_Log("App %i (in folder %s) isn't installed. Not mounting.\n", appid, modFolder);
+			return;
+		}
+
+		char szPath[MAX_PATH * 2];
+		int ccFolder = steamapicontext->SteamApps()->GetAppInstallDir(appid, szPath, sizeof(szPath));
+		if (ccFolder > 0)
+		{
+			V_AppendSlash(szPath, sizeof(szPath));
+			V_strncat(szPath, modFolder, sizeof(szPath));
+
+			if (!unmount)
+			{
+				g_pFullFileSystem->AddSearchPath(szPath, "GAME");
+				Mount_Log("App %i (in folder %s) mounted.\n", appid, modFolder);
+			}
+			else
+			{
+				g_pFullFileSystem->RemoveSearchPath(szPath, "GAME");
+				Mount_Log("App %i (in folder %s) unmounted.\n", appid, modFolder);
+			}
+		}
+	}
 }

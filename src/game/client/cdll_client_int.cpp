@@ -442,18 +442,46 @@ ConVar cl_backgroundmap_music("cl_backgroundmap_music", "1", FCVAR_ARCHIVE);
 ConVar cl_backgroundmap_music_volume("cl_backgroundmap_music_volume", "1.0", FCVAR_ARCHIVE);
 ConVar cl_backgroundmap_music_duck("cl_backgroundmap_music_duck", "1.0", FCVAR_ARCHIVE);
 
+void MountCallback(IConVar* pVar, const char* pszOldValue, float flOldValue);
+
 #ifdef HL1MP_CLIENT_DLL
-static ConVar s_cl_load_hl1_content("cl_load_hl1_content", "0", FCVAR_ARCHIVE, "Mount the content from Half-Life: Source if possible");
+static ConVar s_cl_load_hl1_content("cl_load_hl1_content", "0", FCVAR_ARCHIVE, "Mount the content from Half-Life: Source if possible", MountCallback);
+#endif
+
+#ifdef HL2MP
+static ConVar s_cl_load_hl2mp_content("cl_load_hl2mp_content", "1", FCVAR_ARCHIVE, "Mount the content from Half-Life 2 Deathmatch if possible", MountCallback);
 #endif
 
 ConVar r_lightmap_bicubic_set( "r_lightmap_bicubic_set", "0", FCVAR_ARCHIVE | FCVAR_HIDDEN, "Hack to get this convar to be re-set on first launch." );
 
 // Physics system
 bool g_bLevelInitialized;
-bool g_bTextMode = false;
-
+bool g_bTextMode = false; 
+bool g_bPostInit = false;
 
 static ConVar *g_pcv_ThreadMode = NULL;
+
+void DetermineContentMounting()
+{
+	if (!g_bPostInit)
+		return;
+
+#ifdef HL1MP_CLIENT_DLL
+	UTIL_MountContent(280, "hl1", !s_cl_load_hl1_content.GetBool());
+#endif
+
+#ifdef HL2MP
+	UTIL_MountContent(320, "hl2mp", !s_cl_load_hl2mp_content.GetBool());
+#endif
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void MountCallback(IConVar* pVar, const char* pszOldValue, float flOldValue)
+{
+	DetermineContentMounting();
+}
 
 //-----------------------------------------------------------------------------
 // Purpose: interface for gameui to modify voice bans
@@ -1366,6 +1394,8 @@ bool CHLClient::ReplayPostInit()
 //-----------------------------------------------------------------------------
 void CHLClient::PostInit()
 {
+	g_bPostInit = true;
+
 	IGameSystem::PostInitAllSystems();
 
 #ifdef SIXENSE
@@ -1375,21 +1405,7 @@ void CHLClient::PostInit()
 
 	g_ClientVirtualReality.StartupComplete();
 
-#ifdef HL1MP_CLIENT_DLL
-	if ( s_cl_load_hl1_content.GetBool() && steamapicontext && steamapicontext->SteamApps() )
-	{
-		char szPath[ MAX_PATH*2 ];
-		int ccFolder= steamapicontext->SteamApps()->GetAppInstallDir( 280, szPath, sizeof(szPath) );
-		if ( ccFolder > 0 )
-		{
-			V_AppendSlash( szPath, sizeof(szPath) );
-			V_strncat( szPath, "hl1", sizeof( szPath ) );
-
-			g_pFullFileSystem->AddSearchPath( szPath, "HL1" );
-			g_pFullFileSystem->AddSearchPath( szPath, "GAME" );
-		}
-	}
-#endif
+	DetermineContentMounting();
 
 	if ( !r_lightmap_bicubic_set.GetBool() && materials )
 	{
