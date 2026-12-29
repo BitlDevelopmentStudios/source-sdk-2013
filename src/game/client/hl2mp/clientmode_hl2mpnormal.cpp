@@ -130,6 +130,20 @@ void CHudViewport::ShowPanel(const char* pName, bool state)
 		(HL2MPRules()->GetState() == STATE_COMPLETION))
 		return;
 
+	if ((Q_strcmp(PANEL_CLASS, pName) == 0) && state == true)
+	{
+		C_HL2MP_Player* pPlayer = (C_HL2MP_Player*)C_BasePlayer::GetLocalPlayer();
+
+		if (pPlayer)
+		{
+			if (pPlayer->IsFreeman())
+				return;
+
+			if ((HL2MPRules()->GetState() == STATE_ACTIVE) && (pPlayer->GetLifeCount() == 0))
+				return;
+		}
+	}
+
 	BaseClass::ShowPanel(pName, state);
 }
 

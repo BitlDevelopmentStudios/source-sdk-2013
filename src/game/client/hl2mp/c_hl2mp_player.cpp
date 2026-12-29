@@ -110,9 +110,6 @@ void IN_ClassDown(const CCommand& args)
 	if (pPlayer == NULL)
 		return;
 
-	if (pPlayer->IsFreeman())
-		return;
-
 	gViewPortInterface->ShowPanel(PANEL_CLASS, true);
 }
 
