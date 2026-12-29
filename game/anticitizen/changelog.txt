@@ -23,6 +23,7 @@ Early Access Build v2:
 - Reorganized server settings.
 - Fixed a bug where the scoreboard is able to be closed at the end of the round.
 - Fixed a bug where the Freeman movement options were misconfigured.
+- Fixed crossbow load effects.
 
 Early Access Build v1 Hotfix (attempt 2):
 - Fixed a bug where background maps load when launching through Steam by disabling Episodic content.
