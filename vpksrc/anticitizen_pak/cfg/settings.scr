@@ -136,11 +136,16 @@ DESCRIPTION SERVER_OPTIONS
 		{ "5" }
 	}
 	
-	"sv_randomize_freeman_player"
+	"sv_determine_freeman_mode"
 	{
-		"#anticitizen_always_randomize_freeman"
-		{ BOOL }
-		{ "0" }
+		"#anticitizen_determine_freeman_mode"
+		{
+			LIST	
+			"#anticitizen_determine_freeman_mode_killer" "0"
+			"#anticitizen_determine_freeman_mode_mostdmg" "1"
+			"#anticitizen_determine_freeman_mode_random" "2"
+		}
+		{ "1" }
 	}
 	
 	"sv_freemanroundlimit"

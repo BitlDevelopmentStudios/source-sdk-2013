@@ -58,6 +58,13 @@ enum
 	TIMERSTATE_CHANGELEVEL,
 };
 
+enum
+{
+	FREEMAN_MODE_KILLER,
+	FREEMAN_MODE_MOSTDMG,
+	FREEMAN_MODE_RANDOMIZE
+};
+
 #ifdef CLIENT_DLL
 	#define CHL2MPRules C_HL2MPRules
 	#define CHL2MPGameRulesProxy C_HL2MPGameRulesProxy
@@ -134,6 +141,7 @@ public:
 	virtual int GetSpectatorCount(void);
 	virtual void CheckLastMemberLeft(void);
 	virtual void RevertLastMemberLeftGlow(void);
+	virtual void DetermineFreemanByDamageCount(void);
 	virtual void SelectFreeman(void);
 	virtual void ReassignSpectators(void);
 	virtual bool IsFreemanAlive(void);
@@ -257,6 +265,7 @@ private:
 	uint64 m_uiFreemanID;
 	uint64 m_uiLastFreemanID;
 	int m_iNumTimesFreemanIDShowedUpIFuckingHateThis;
+	bool m_bFreemanChosenFromHighestDMG;
 #endif
 };
 

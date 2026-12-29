@@ -63,9 +63,9 @@ ConVar sv_spectatorlimit("sv_spectatorlimit", "2", FCVAR_GAMEDLL | FCVAR_NOTIFY)
 
 ConVar sv_friendlyfire_deathnotice("sv_friendlyfire_deathnotice", "0", FCVAR_GAMEDLL | FCVAR_NOTIFY);
 
-ConVar sv_randomize_freeman_player("sv_randomize_freeman_player", "0", FCVAR_GAMEDLL | FCVAR_NOTIFY);
-
 ConVar sv_lowpriority_considermajority("sv_lowpriority_considermajority", "1", FCVAR_GAMEDLL | FCVAR_NOTIFY);
+
+ConVar sv_determine_freeman_mode("sv_determine_freeman_mode", "1", FCVAR_GAMEDLL | FCVAR_NOTIFY, "0 - The player who kills Freeman becomes Freeman. 1 - The player with the most damage becomes Freeman. 2 - The next Freeman player is randomized every time the round ends.");
 
 extern ConVar mp_chattime;
 
@@ -261,6 +261,7 @@ CHL2MPRules::CHL2MPRules()
 	m_bStrippedFlags = false;
 	m_bJustEnded = false;
 	m_bReassignSpectators = false;
+	m_bFreemanChosenFromHighestDMG = false;
 	m_uiFreemanID = 0;
 	m_uiLastFreemanID = 0;
 	m_iNumTimesFreemanIDShowedUpIFuckingHateThis = 0;
@@ -578,6 +579,96 @@ void CHL2MPRules::RevertLastMemberLeftGlow(void)
 #endif
 }
 
+struct PlayerScoreInfo_t
+{
+	CSteamID m_idPlayerID;
+	int m_iScore = -1;
+};
+
+void CHL2MPRules::DetermineFreemanByDamageCount()
+{
+#ifndef CLIENT_DLL
+	if (m_bFreemanChosenFromHighestDMG)
+		return;
+
+	CTeam* pCombine = g_Teams[TEAM_COMBINE];
+	CUtlVector<PlayerScoreInfo_t> vecPlayerScores;
+
+	for (int i = 0; i < MAX_PLAYERS; i++)
+	{
+		CHL2MP_Player* pPlayer = ToHL2MPPlayer(UTIL_PlayerByIndex(i));
+
+		if (!pPlayer)
+			continue;
+
+		if (pPlayer->GetTeam() != pCombine)
+			continue;
+
+		CSteamID id;
+		pPlayer->GetSteamID(&id);
+
+		PlayerScoreInfo_t score;
+		score.m_idPlayerID = id;
+		score.m_iScore = pPlayer->FragCount();
+
+		vecPlayerScores.AddToTail(score);
+	}
+
+	if (vecPlayerScores.Count() == 0)
+	{
+		// if no players were found, force-randomize the freeman player.
+		// This condition should never be reached though.
+		if (pNextPlayerToBecomeFreeman)
+		{
+			pNextPlayerToBecomeFreeman = NULL;
+		}
+		return;
+	}
+
+	PlayerScoreInfo_t highestScore;
+
+	for (int i = 0; i < vecPlayerScores.Count(); ++i)
+	{
+		// we don't need to check for the player's validity again, but we do so to make sure it functions...
+		CHL2MP_Player* pPlayer = ToHL2MPPlayer(UTIL_PlayerByIndex(vecPlayerScores[i].m_idPlayerID.GetAccountID()));
+
+		if (!pPlayer)
+			continue;
+
+		if (highestScore.m_iScore > 0)
+		{
+			if (highestScore.m_iScore < vecPlayerScores[i].m_iScore)
+			{
+				DevMsg("Considering %i at %i DMG...\n", vecPlayerScores[i].m_idPlayerID.GetAccountID(), vecPlayerScores[i].m_iScore);
+
+				highestScore.m_iScore = vecPlayerScores[i].m_iScore;
+				highestScore.m_idPlayerID = vecPlayerScores[i].m_idPlayerID;
+
+				if (!highestScore.m_idPlayerID.IsValid())
+					continue;
+			}
+		}
+		else if (highestScore.m_iScore <= 0)
+		{
+			DevMsg("Initalizing with %i at %i DMG...\n", vecPlayerScores[i].m_idPlayerID.GetAccountID(), vecPlayerScores[i].m_iScore);
+
+			highestScore.m_iScore = vecPlayerScores[i].m_iScore;
+			highestScore.m_idPlayerID = vecPlayerScores[i].m_idPlayerID;
+
+			if (!highestScore.m_idPlayerID.IsValid())
+				continue;
+		}
+	}
+
+	if (highestScore.m_idPlayerID.IsValid() && (highestScore.m_iScore > 0))
+	{
+		DevMsg("Chosen player is %i at %i DMG!\n", highestScore.m_idPlayerID.GetAccountID(), highestScore.m_iScore);
+		SetNextPlayerToBecomeFreeman(ToHL2MPPlayer(UTIL_PlayerBySteamID(highestScore.m_idPlayerID)));
+		m_bFreemanChosenFromHighestDMG = true;
+	}
+#endif
+}
+
 #ifndef CLIENT_DLL
 bool CHL2MPRules::AreAllPlayersLowPriority(void)
 {
@@ -628,7 +719,7 @@ void CHL2MPRules::SelectFreeman(void)
 
 	CHL2MP_Player* pPlayer = NULL;
 
-	if (sv_randomize_freeman_player.GetBool())
+	if (sv_determine_freeman_mode.GetInt() == FREEMAN_MODE_RANDOMIZE)
 	{
 		if (pNextPlayerToBecomeFreeman)
 		{
@@ -1001,7 +1092,7 @@ void CHL2MPRules::Announce(bool gameend)
 #ifndef CLIENT_DLL
 void CHL2MPRules::SetNextPlayerToBecomeFreeman(CHL2MP_Player* pPlayer)
 {
-	if (!sv_randomize_freeman_player.GetBool())
+	if (sv_determine_freeman_mode.GetInt() < FREEMAN_MODE_RANDOMIZE)
 	{
 		pNextPlayerToBecomeFreeman = pPlayer;
 	}
@@ -1269,6 +1360,14 @@ void CHL2MPRules::Think( void )
 							CSteamID id;
 							pFreeman->GetSteamID(&id);
 							SetNextPlayerToBecomeFreeman(ToHL2MPPlayer(UTIL_PlayerBySteamID(id)));
+						}
+					}
+
+					if (sv_determine_freeman_mode.GetInt() == FREEMAN_MODE_MOSTDMG)
+					{
+						if (m_iGameEndReason == GAME_END_FREEMANDEAD)
+						{
+							DetermineFreemanByDamageCount();
 						}
 					}
 
@@ -1612,7 +1711,6 @@ convar_tags_t convars_to_check_for_tags[] =
 	{ "mp_fadetoblack", "fadetoblack", NULL },
 	{ "mp_disable_respawn_times", "norespawntime", NULL },
 	{ "hl2mp_bot_count", "bots", NULL },
-	{ "sv_randomize_freeman_player", "randomizedfreeman", NULL}
 };
 
 //-----------------------------------------------------------------------------
@@ -2037,6 +2135,7 @@ void CHL2MPRules::RestartGame(bool gameend)
 
 		m_iGameEndReason = GAME_NOT_ENDED;
 		m_bReassignSpectators = false;
+		m_bFreemanChosenFromHighestDMG = false;
 
 		m_bAnnouncedGameStart = false;
 		m_bAnnouncedGameEnd = false;

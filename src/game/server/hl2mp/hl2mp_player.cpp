@@ -56,6 +56,8 @@ ConVar sv_sentencebotdelay("sv_sentencebotdelay", "3.5", FCVAR_NOTIFY);
 ConVar hl2mp_spawnprotection("hl2mp_spawnprotection", "1", FCVAR_REPLICATED | FCVAR_NOTIFY);
 ConVar hl2mp_spawnprotection_time("hl2mp_spawnprotection_time", "5", FCVAR_REPLICATED | FCVAR_NOTIFY);
 
+extern ConVar sv_determine_freeman_mode;
+
 #define HL2MP_COMMAND_MAX_RATE 0.3
 
 #define CYCLELATCH_UPDATE_INTERVAL	0.2f
@@ -2090,8 +2092,11 @@ void CHL2MP_Player::Event_Killed( const CTakeDamageInfo &info )
 					pPlayer->SpeakSentence(pSentenceName, SENTENCE_PRIORITY_INVALID, SENTENCE_CRITERIA_ALWAYS);
 				}
 
-				// this killer becomes freeman next round.
-				HL2MPRules()->SetNextPlayerToBecomeFreeman(pPlayer);
+				if (sv_determine_freeman_mode.GetInt() == FREEMAN_MODE_KILLER)
+				{
+					// this killer becomes freeman next round.
+					HL2MPRules()->SetNextPlayerToBecomeFreeman(pPlayer);
+				}
 
 				CBaseCombatWeapon* pSniper = pPlayer->Weapon_OwnsThisType("weapon_sniperrifle");
 				CWeaponSniperRifle* pSniperRifle = (CWeaponSniperRifle*)pSniper;
