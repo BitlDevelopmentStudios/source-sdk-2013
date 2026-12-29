@@ -27,6 +27,8 @@ using namespace vgui;
 // memdbgon must be the last include file in a .cpp file!!!
 #include <tier0/memdbgon.h>
 
+static ConVar tipdialog_shown("tipdialog_shown", "0", FCVAR_CLIENTDLL | FCVAR_HIDDEN | FCVAR_ALLOWED_IN_COMPETITIVE);
+
 //-----------------------------------------------------------------------------
 // Purpose: Constructor
 //-----------------------------------------------------------------------------
@@ -66,6 +68,9 @@ void CTipsDialog::DialogInit()
 void CTipsDialog::OnClose()
 {
 	BaseClass::OnClose();
+
+	tipdialog_shown.SetValue("0");
+
 	MarkForDeletion();
 }
 
@@ -103,7 +108,7 @@ void CTipsDialog::OnKeyCodeTyped(KeyCode code)
 	// force ourselves to be closed if the escape key it pressed
 	if (code == KEY_ESCAPE)
 	{
-		Close();
+		OnClose();
 	}
 	else
 	{
@@ -113,6 +118,11 @@ void CTipsDialog::OnKeyCodeTyped(KeyCode code)
 
 CON_COMMAND(tipsdialog, "")
 {
-	CTipsDialog* pCTipsDialog = new CTipsDialog(NULL);
-	pCTipsDialog->Activate();
+	if (!tipdialog_shown.GetBool())
+	{
+		CTipsDialog* pCTipsDialog = new CTipsDialog(NULL);
+		pCTipsDialog->Activate();
+
+		tipdialog_shown.SetValue("1");
+	}
 }
