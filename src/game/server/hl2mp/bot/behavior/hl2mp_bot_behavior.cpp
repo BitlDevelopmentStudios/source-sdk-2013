@@ -225,6 +225,7 @@ EventDesiredResult< CHL2MPBot > CHL2MPBotMainAction::OnActorEmoted(CHL2MPBot* me
 	switch (emote)
 	{
 		case MP_SENTENCE_FLANK:
+		case MP_SENTENCE_DANGER:
 		case MP_SENTENCE_METROPOLICE_FREEZE:
 		case MP_SENTENCE_METROPOLICE_HES_OVER_HERE:
 		case MP_SENTENCE_METROPOLICE_HES_RUNNING:
@@ -234,6 +235,8 @@ EventDesiredResult< CHL2MPBot > CHL2MPBotMainAction::OnActorEmoted(CHL2MPBot* me
 		case MP_SENTENCE_COMBINE_ALERT:
 		case MP_SENTENCE_LOST_LONG:
 		case MP_SENTENCE_LOST_SHORT:
+		case MP_SENTENCE_CLEAR:
+		case MP_SENTENCE_CHECK:
 		case MP_SENTENCE_QUEST:
 		{
 			// if a squadmade asks a question, answer them.
