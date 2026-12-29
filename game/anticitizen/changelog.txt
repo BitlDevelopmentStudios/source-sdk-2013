@@ -9,6 +9,7 @@ Early Access Build v2:
 - Fixed a bug where if the last player is still dead the game won't properly highlight them when they respawn.
 - Fixed a bug where if a player joins if the last Combine player has 1 life, the game still thinks there is 1 player life left even though another player has joined.
 - Added a missing setting for Combine overlays.
+- The next player who becomes Freeman is now determined by having the most damage at the end of the round, instead of just killing Freeman.
 - Added a new ConVar for determining how the game selects Freeman: sv_determine_freeman_mode
 	- 0: The player who kills Freeman becomes Freeman. 
 	- 1: The player with the most damage becomes Freeman. 
