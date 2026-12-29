@@ -42,10 +42,17 @@ ConVar serverfinder_debug("serverfinder_debug", "2", FCVAR_NONE);
 ConVar serverfinder_debug("serverfinder_debug", "1", FCVAR_DEVELOPMENTONLY);
 #endif
 
+static ConVar serverfinder_shown("tipdialog_shown", "0", FCVAR_CLIENTDLL | FCVAR_HIDDEN | FCVAR_ALLOWED_IN_COMPETITIVE);
+
 void LoadCommand(void)
 {
-	CServerFinderDialog* pCServerFinderDialog = new CServerFinderDialog(NULL);
-	pCServerFinderDialog->Activate();
+	if (!serverfinder_shown.GetBool())
+	{
+		CServerFinderDialog* pCServerFinderDialog = new CServerFinderDialog(NULL);
+		pCServerFinderDialog->Activate();
+
+		serverfinder_shown.SetValue("1");
+	}
 }
 
 ConCommand serverfinderdialog("serverfinderdialog", LoadCommand, "", FCVAR_NONE);
@@ -210,6 +217,8 @@ void CServerFinderDialog::OnClose()
 	
 	m_vecServerJoinQueue.RemoveAll();
 	SaveOptionSelection(false);
+
+	serverfinder_shown.SetValue("0");
 
 	MarkForDeletion();
 }
@@ -629,7 +638,7 @@ void CServerFinderDialog::OnKeyCodeTyped(KeyCode code)
 	// force ourselves to be closed if the escape key it pressed
 	if (code == KEY_ESCAPE)
 	{
-		Close();
+		OnClose();
 	}
 	else
 	{
