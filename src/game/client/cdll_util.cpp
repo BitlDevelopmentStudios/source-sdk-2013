@@ -1431,13 +1431,11 @@ void UTIL_MountContent(int appid, const char *modFolder, bool unmount)
 
 			if (!unmount)
 			{
-				g_pFullFileSystem->AddSearchPath(szPath, modFolder);
 				g_pFullFileSystem->AddSearchPath(szPath, "GAME");
 				Mount_Log("App %i (in folder %s) mounted.\n", appid, modFolder);
 			}
 			else
 			{
-				g_pFullFileSystem->RemoveSearchPath(szPath, modFolder);
 				g_pFullFileSystem->RemoveSearchPath(szPath, "GAME");
 				Mount_Log("App %i (in folder %s) unmounted.\n", appid, modFolder);
 			}
