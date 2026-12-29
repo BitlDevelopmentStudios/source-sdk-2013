@@ -13,7 +13,7 @@ Early Access Build v2:
 	- 0: The player who kills Freeman becomes Freeman. 
 	- 1: The player with the most damage becomes Freeman. 
 	- 2: The next Freeman player is randomized every time the round ends.
-- Freeman can now only hold up to 3 SMG1 grenades and 3 AR2 balls at the same time.
+- Freeman can now only hold up to 3 frag grenades and 3 AR2 balls at the same time.
 
 Early Access Build v1 Hotfix (attempt 2):
 - Fixed a bug where background maps load when launching through Steam by disabling Episodic content.
