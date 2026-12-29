@@ -41,6 +41,14 @@ VERSION 1.0
 
 DESCRIPTION INFO_OPTIONS
 {
+	"cl_load_hl2mp_content"
+	{
+		"#anticitizen_show_hl2mp_mounting"
+		"#anticitizen_show_hl2mp_mounting_tooltip"
+		{ BOOL }
+		{ "1" }
+	}
+
 	"voice_modenable"
 	{
 		"#TF_EnableVoiceChat"

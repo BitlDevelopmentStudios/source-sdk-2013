@@ -31,6 +31,7 @@ Early Access Build v2:
 - Fixed bots not throwing grenades or AR2 balls.
 - Fixed a bug where you can play certain sounds in Spectator mode with the sprint button.
 - Combine troops now throw grenades at an arc like their NPC counterparts.
+- Added the option to enable or disable Half-Life 2: Deathmatch map mounting. This mounting system works without restarting the mod.
 
 Early Access Build v1 Hotfix (attempt 2):
 - Fixed a bug where background maps load when launching through Steam by disabling Episodic content.
