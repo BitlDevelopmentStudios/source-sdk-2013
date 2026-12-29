@@ -150,7 +150,8 @@ void respawn( CBaseEntity *pEdict, bool fCopyCorpse )
 
 		if (!mp_disable_respawn_times.GetBool())
 		{
-			bRespawn = (gpGlobals->curtime > pPlayer->GetDeathTime() + DEATH_ANIMATION_TIME);
+			// A game restart can also respawn living players, who have no death animation to wait for.
+			bRespawn = (pPlayer->IsAlive() || gpGlobals->curtime > pPlayer->GetDeathTime() + DEATH_ANIMATION_TIME);
 		}
 
 		if (bRespawn)

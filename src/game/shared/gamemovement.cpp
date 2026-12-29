@@ -2528,7 +2528,7 @@ bool CGameMovement::CheckJumpButton( void )
 	// In the air now.
     SetGroundEntity( NULL );
 	
-	player->PlayStepSound( (Vector &)mv->GetAbsOrigin(), player->m_pSurfaceData, 1.0, true );
+	player->PlayStepSound( (Vector &)mv->GetAbsOrigin(), player->GetGroundSurface(), 1.0, true );
 	
 #ifdef HL2MP
 	if (pHL2MPPlayer)
@@ -4218,7 +4218,7 @@ void CGameMovement::PlayerRoughLandingEffects( float fvol )
 		player->m_flStepSoundTime = 400;
 
 		// Play step sound for current texture.
-		player->PlayStepSound( (Vector &)mv->GetAbsOrigin(), player->m_pSurfaceData, fvol, true );
+		player->PlayStepSound( (Vector &)mv->GetAbsOrigin(), player->GetGroundSurface(), fvol, true );
 
 		//
 		// Knock the screen around a little bit, temporary effect.
@@ -4850,7 +4850,7 @@ void CGameMovement::PlayerMove( void )
 
 	m_nOnLadder = 0;
 
-	player->UpdateStepSound( player->m_pSurfaceData, mv->GetAbsOrigin(), mv->m_vecVelocity );
+	player->UpdateStepSound( player->GetGroundSurface(), mv->GetAbsOrigin(), mv->m_vecVelocity );
 
 	UpdateDuckJumpEyeOffset();
 	Duck();
