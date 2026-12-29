@@ -810,29 +810,22 @@ void CWeaponCrossbow::DoLoadEffect( void )
 	if (pOwner == NULL)
 		return;
 
-	//Tony; change this up a bit; on the server, dispatch an effect but don't send it to the client who fires
-	//on the client, create an effect either in the view model, or on the world model if first person.
+	CBaseViewModel* pViewModel = pOwner->GetViewModel();
+
+	if (pViewModel == NULL)
+		return;
+
 	CEffectData	data;
 
-	data.m_nAttachmentIndex = 1;
-
-	CPASFilter filter(data.m_vOrigin);
-
-#ifdef GAME_DLL
-	filter.RemoveRecipient(pOwner);
-	data.m_nEntIndex = entindex();
-	data.m_vOrigin = pOwner->GetAbsOrigin();
+#ifdef CLIENT_DLL
+	data.m_hEntity = pViewModel->GetRefEHandle();
 #else
-	CBaseViewModel* pViewModel = pOwner->GetViewModel();
-	if (ShouldDrawUsingViewModel() && pViewModel != NULL)
-		data.m_hEntity = pViewModel->GetRefEHandle();
-	else
-		data.m_hEntity = GetRefEHandle();
-
-	data.m_vOrigin = pViewModel->GetAbsOrigin();
+	data.m_nEntIndex = pViewModel->entindex();
 #endif
+	data.m_nAttachmentIndex = 1;
+	data.m_vOrigin = pViewModel->GetAbsOrigin();
 
-	DispatchEffect("CrossbowLoad", data, filter);
+	DispatchEffect("CrossbowLoad", data);
 
 #ifndef CLIENT_DLL
 
