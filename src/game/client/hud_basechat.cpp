@@ -1529,7 +1529,8 @@ void CBaseHudChatLine::Colorize( int alpha )
 			InsertColorChange( color );
 			InsertString( wText );
 
-			ConColorMsg(color, "%ls", wText);
+			// TERROR: color console echo
+			ConColorMsg( color, "%ls", wText );
 
 			if ( pChat && pChat->GetChatHistory() )
 			{	
@@ -1546,7 +1547,8 @@ void CBaseHudChatLine::Colorize( int alpha )
 		}
 	}
 
-	Msg("\n");
+	// TERROR: color console echo
+	Msg( "\n" );
 
 	InvalidateLayout( true );
 }
