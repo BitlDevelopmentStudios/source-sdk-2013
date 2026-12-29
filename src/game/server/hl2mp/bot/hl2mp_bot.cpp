@@ -2356,7 +2356,7 @@ void CHL2MPBot::ScriptGetAllTags( HSCRIPT hTable )
 //-----------------------------------------------------------------------------------------
 Action< CHL2MPBot > *CHL2MPBot::OpportunisticallyUseWeaponAbilities( void )
 {
-	if (GetDifficulty() <= CHL2MPBot::DifficultyType::NORMAL)
+	if (GetDifficulty() < CHL2MPBot::DifficultyType::NORMAL)
 		return NULL;
 
 	if ( !m_opportunisticTimer.IsElapsed() )
@@ -2366,35 +2366,44 @@ Action< CHL2MPBot > *CHL2MPBot::OpportunisticallyUseWeaponAbilities( void )
 
 	m_opportunisticTimer.Start( RandomFloat( 0.1f, 0.2f ) );
 
-	for ( int w=0; w<MAX_WEAPONS; ++w )
-	{
-		CBaseHL2MPCombatWeapon *weapon = ( CBaseHL2MPCombatWeapon * )GetWeapon( w );
-		if ( !weapon )
-			continue;
+	bool bIsEnemyInSight = false;
 
+	const CKnownEntity* threat = GetVisionInterface()->GetPrimaryKnownThreat();
+	if (threat && threat->GetEntity() && threat->IsVisibleInFOVNow() && IsLineOfFireClear(threat->GetEntity()))
+	{
+		bIsEnemyInSight = true;
+	}
+
+	if (!bIsEnemyInSight)
+	{
+		return NULL;
+	}
+
+	CBaseHL2MPCombatWeapon* weapon = dynamic_cast<CBaseHL2MPCombatWeapon*>(GetActiveWeapon());
+
+	if (weapon)
+	{
 		// TODO(misyl): SMG1, AR2, Grenades here?
 		// you got it!
 		if (FClassnameIs(weapon, "weapon_frag"))
 		{
 			if (GetAmmoCount(weapon->GetPrimaryAmmoType()) > 0)
 			{
-				// is the enemy in our LOS?
-				const CKnownEntity* threat = GetVisionInterface()->GetPrimaryKnownThreat();
-				if (threat && threat->GetEntity() && threat->IsVisibleInFOVNow() && IsLineOfFireClear(threat->GetEntity()->WorldSpaceCenter()))
-				{
-					return new CHL2MPBotUseItem(weapon, false);
-				}
+				PressFireButton();
 			}
 		}
-		else if (FClassnameIs(weapon, "weapon_ar2") || FClassnameIs(weapon, "weapon_smg1") || FClassnameIs(weapon, "weapon_shotgun"))
+		else if (FClassnameIs(weapon, "weapon_ar2") || FClassnameIs(weapon, "weapon_smg1"))
 		{
 			if (GetAmmoCount(weapon->GetSecondaryAmmoType()) > 0)
 			{
-				const CKnownEntity* threat = GetVisionInterface()->GetPrimaryKnownThreat();
-				if (threat && threat->GetEntity() && threat->IsVisibleInFOVNow() && IsLineOfFireClear(threat->GetEntity()->WorldSpaceCenter()))
-				{
-					return new CHL2MPBotUseItem(weapon, true);
-				}
+				PressAltFireButton();
+			}
+		}
+		else if (FClassnameIs(weapon, "weapon_shotgun"))
+		{
+			if (GetAmmoCount(weapon->GetPrimaryAmmoType()) >= 2)
+			{
+				PressAltFireButton();
 			}
 		}
 	}

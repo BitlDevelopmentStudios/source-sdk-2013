@@ -40,26 +40,20 @@ ActionResult< CHL2MPBot >	CHL2MPBotUseItem::OnStart( CHL2MPBot *me, Action< CHL2
 
 	if (m_AltFire)
 	{
-		if (me->GetAmmoCount(myCurrentWeapon->GetSecondaryAmmoType()) > 0)
+		if (me->GetAmmoCount(myCurrentWeapon->GetSecondaryAmmoType()) <= 0)
 		{
 			return Done("No weapon alt ammo");
 		}
-	}
-	else
-	{
-		if (me->GetAmmoCount(myCurrentWeapon->GetPrimaryAmmoType()) > 0)
-		{
-			return Done("No weapon ammo");
-		}
-	}
 
-	// use it
-	if (m_AltFire)
-	{
 		me->PressAltFireButton();
 	}
 	else
 	{
+		if (me->GetAmmoCount(myCurrentWeapon->GetPrimaryAmmoType()) <= 0)
+		{
+			return Done("No weapon ammo");
+		}
+
 		me->PressFireButton();
 	}
 
