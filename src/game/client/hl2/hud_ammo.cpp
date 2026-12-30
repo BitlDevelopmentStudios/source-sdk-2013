@@ -311,6 +311,21 @@ void CHudAmmo::UpdateVehicleAmmo( C_BasePlayer *player, IClientVehicle *pVehicle
 //-----------------------------------------------------------------------------
 void CHudAmmo::OnThink()
 {
+	C_BasePlayer* player = C_BasePlayer::GetLocalPlayer();
+
+	if (player)
+	{
+		C_HL2MP_Player* local = ToHL2MPPlayer(player);
+		if (local && !local->IsFreeman())
+		{
+			SetUseCombineFont(true);
+		}
+		else
+		{
+			SetUseCombineFont(false);
+		}
+	}
+
 	UpdateAmmoDisplays();
 }
 
@@ -500,6 +515,20 @@ protected:
 		// set whether or not the panel draws based on if we have a weapon that supports secondary ammo
 		C_BaseCombatWeapon *wpn = GetActiveWeapon();
 		C_BasePlayer *player = C_BasePlayer::GetLocalPlayer();
+
+		if (player)
+		{
+			C_HL2MP_Player* local = ToHL2MPPlayer(player);
+			if (local && !local->IsFreeman())
+			{
+				SetUseCombineFont(true);
+			}
+			else
+			{
+				SetUseCombineFont(false);
+			}
+		}
+
 		IClientVehicle *pVehicle = player ? player->GetVehicle() : NULL;
 		if (!wpn || !player || pVehicle)
 		{

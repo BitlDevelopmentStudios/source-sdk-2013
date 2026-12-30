@@ -46,7 +46,9 @@ private:
 
 	CPanelAnimationVar( vgui::HFont, m_hNumberFont, "NumberFont", "HudNumbers" );
 	CPanelAnimationVar( vgui::HFont, m_hNumberGlowFont, "NumberGlowFont", "HudNumbersGlow" );
-	CPanelAnimationVar( vgui::HFont, m_hSmallNumberFont, "SmallNumberFont", "HudNumbersSmall" );
+
+	CPanelAnimationVar(vgui::HFont, m_hNumberFont_Combine, "NumberFont_Combine", "HudNumbers_Combine");
+	CPanelAnimationVar(vgui::HFont, m_hNumberGlowFont_Combine, "NumberGlowFont_Combine", "HudNumbersGlow_Combine");
 };
 
 

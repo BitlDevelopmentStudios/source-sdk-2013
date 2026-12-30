@@ -30,6 +30,7 @@ public:
 	void SetLabelText(const wchar_t *text);
 	void SetIndent(bool state);
 	void SetIsTime(bool state);
+	void SetUseCombineFont(bool state);
 
 	bool ShouldDisplayValue( void ) { return m_bDisplayValue; }
 	bool ShouldDisplaySecondaryValue( void ) { return m_bDisplaySecondaryValue; }
@@ -51,6 +52,7 @@ protected:
 	bool m_bDisplayValue, m_bDisplaySecondaryValue;
 	bool m_bIndent;
 	bool m_bIsTime;
+	bool m_bUseCombineFont;
 
 	CPanelAnimationVar( float, m_flBlur, "Blur", "0" );
 	CPanelAnimationVar( Color, m_TextColor, "TextColor", "FgColor" );
@@ -59,6 +61,11 @@ protected:
 	CPanelAnimationVar( vgui::HFont, m_hNumberFont, "NumberFont", "HudNumbers" );
 	CPanelAnimationVar( vgui::HFont, m_hNumberGlowFont, "NumberGlowFont", "HudNumbersGlow" );
 	CPanelAnimationVar( vgui::HFont, m_hSmallNumberFont, "SmallNumberFont", "HudNumbersSmall" );
+
+	CPanelAnimationVar(vgui::HFont, m_hNumberFont_Combine, "NumberFont_Combine", "HudNumbers_Combine");
+	CPanelAnimationVar(vgui::HFont, m_hNumberGlowFont_Combine, "NumberGlowFont_Combine", "HudNumbersGlow_Combine");
+	CPanelAnimationVar(vgui::HFont, m_hSmallNumberFont_Combine, "SmallNumberFont_Combine", "HudNumbersSmall_Combine");
+
 	CPanelAnimationVar( vgui::HFont, m_hTextFont, "TextFont", "Default" );
 
 	CPanelAnimationVarAliasType( float, text_xpos, "text_xpos", "8", "proportional_float" );

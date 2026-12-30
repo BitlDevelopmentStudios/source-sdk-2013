@@ -46,6 +46,8 @@ The_author for various SMOD and SMOD2 assets, such as
 - SMOD gibs
 - SMOD gore sounds
 
+K12HL2 font made by an unknown author (Please let me know who made it so I can add them here).
+
 This mod uses the following articles: 
 https://web.archive.org/web/20170621064352/http://articles.thewavelength.net/702/
 https://developer.valvesoftware.com/wiki/Adding_Ironsights

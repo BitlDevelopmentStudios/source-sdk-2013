@@ -102,6 +102,14 @@ void CHudNumericDisplay::SetIsTime(bool state)
 }
 
 //-----------------------------------------------------------------------------
+// Purpose: data accessor
+//-----------------------------------------------------------------------------
+void CHudNumericDisplay::SetUseCombineFont(bool state)
+{
+	m_bUseCombineFont = state;
+}
+
+//-----------------------------------------------------------------------------
 // Purpose: paints a number at the specified position
 //-----------------------------------------------------------------------------
 void CHudNumericDisplay::PaintNumbers(HFont font, int xpos, int ypos, int value)
@@ -165,14 +173,24 @@ void CHudNumericDisplay::Paint()
 	{
 		// draw our numbers
 		surface()->DrawSetTextColor(GetFgColor());
-		PaintNumbers(m_hNumberFont, digit_xpos, digit_ypos, m_iValue);
+
+		vgui::HFont fontNormal = m_hNumberFont;
+		vgui::HFont fontGlow = m_hNumberGlowFont;
+
+		if (m_bUseCombineFont)
+		{
+			fontNormal = m_hNumberFont_Combine;
+			fontGlow = m_hNumberGlowFont_Combine;
+		}
+
+		PaintNumbers(fontNormal, digit_xpos, digit_ypos, m_iValue);
 
 		// draw the overbright blur
 		for (float fl = m_flBlur; fl > 0.0f; fl -= 1.0f)
 		{
 			if (fl >= 1.0f)
 			{
-				PaintNumbers(m_hNumberGlowFont, digit_xpos, digit_ypos, m_iValue);
+				PaintNumbers(fontGlow, digit_xpos, digit_ypos, m_iValue);
 			}
 			else
 			{
@@ -180,7 +198,7 @@ void CHudNumericDisplay::Paint()
 				Color col = GetFgColor();
 				col[3] *= fl;
 				surface()->DrawSetTextColor(col);
-				PaintNumbers(m_hNumberGlowFont, digit_xpos, digit_ypos, m_iValue);
+				PaintNumbers(fontGlow, digit_xpos, digit_ypos, m_iValue);
 			}
 		}
 	}
@@ -188,8 +206,15 @@ void CHudNumericDisplay::Paint()
 	// total ammo
 	if (m_bDisplaySecondaryValue)
 	{
+		vgui::HFont fontSmall = m_hSmallNumberFont;
+
+		if (m_bUseCombineFont)
+		{
+			fontSmall = m_hSmallNumberFont_Combine;
+		}
+
 		surface()->DrawSetTextColor(GetFgColor());
-		PaintNumbers(m_hSmallNumberFont, digit2_xpos, digit2_ypos, m_iSecondaryValue);
+		PaintNumbers(fontSmall, digit2_xpos, digit2_ypos, m_iSecondaryValue);
 	}
 
 	PaintLabel();

@@ -135,6 +135,7 @@ private:
 	void DrawBox(int x, int y, int wide, int tall, Color color, float normalizedAlpha, int number);
 
 	CPanelAnimationVar( vgui::HFont, m_hNumberFont, "NumberFont", "HudSelectionNumbers" );
+	CPanelAnimationVar(vgui::HFont, m_hNumberFont_Combine, "NumberFont_Combine", "HudSelectionNumbers_Combine");
 	CPanelAnimationVar( vgui::HFont, m_hTextFont, "TextFont", "HudSelectionText" );
 	CPanelAnimationVar( float, m_flBlur, "Blur", "0" );
 
@@ -1018,10 +1019,23 @@ void CHudWeaponSelection::DrawBox(int x, int y, int wide, int tall, Color color,
 	// draw the number
 	if (number >= 0)
 	{
+		vgui::HFont fontNumbers = m_hNumberFont;
+
+		C_BasePlayer* player = C_BasePlayer::GetLocalPlayer();
+
+		if (player)
+		{
+			C_HL2MP_Player* local = ToHL2MPPlayer(player);
+			if (local && !local->IsFreeman())
+			{
+				fontNumbers = m_hNumberFont_Combine;
+			}
+		}
+
 		Color numberColor = GetFgColor();
 		numberColor[3] *= normalizedAlpha / 255.0f;
 		surface()->DrawSetTextColor(numberColor);
-		surface()->DrawSetTextFont(m_hNumberFont);
+		surface()->DrawSetTextFont(fontNumbers);
 		wchar_t wch = '0' + number;
 		surface()->DrawSetTextPos(x + m_flSelectionNumberXPos, y + m_flSelectionNumberYPos);
 		surface()->DrawUnicodeChar(wch);

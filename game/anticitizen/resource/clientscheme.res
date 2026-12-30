@@ -983,13 +983,83 @@ Scheme
 			}
 		}
 		
-		"HudNumbersSmallTimer"
+		HudNumbers_Combine
 		{
 			"1"
 			{
-				"name"		"Verdana"
+				"name"		"OCRA"
+				"tall"		"32"	[!$DECK]
+				"tall"		"40"	[$DECK]
+				"weight"	"200"
+				"antialias" "1"
+				"additive"	"1"
+				"custom"	"1"
+			}
+		}
+		
+		HudNumbersGlow_Combine
+		{
+			"1"
+			{
+				"name"		"OCRA"
+				"tall"		"32"	[!$DECK]
+				"tall"		"40"	[$DECK]
+				"weight"	"200"
+				"blur"		"4"
+				"scanlines" "2"
+				"antialias" "1"
+				"additive"	"1"
+				"custom"	"1"
+			}
+		}
+		
+		HudNumbersSmall_Combine
+		{
+			"1"
+			{
+				"name"		"OCRA"
+				"tall"		"16"	[!$DECK]
+				"tall"		"26"	[$DECK]
+				"weight"	"1000"
+				"additive"	"1"
+				"antialias" "1"
+				"custom"	"1"
+			}
+		}
+		
+		"HudNumbersTimer_Combine"
+		{
+			"1"
+			{
+				"name"		"OCRA"
 				"tall"		"24"
-				"weight"	"0"
+				"weight"	"200"
+				"antialias" "1"
+				"additive"	"1"
+			}
+		}
+		
+		"HudNumbersGlowTimer_Combine"
+		{
+			"1"
+			{
+				"name"		"OCRA"
+				"tall"		"24"
+				"weight"	"200"
+				"blur"      "4"
+				"antialias" "1"
+				"additive"	"1"
+			}
+		}
+		
+		HudSelectionNumbers_Combine
+		{
+			"1"
+			{
+				"name"		"OCRA"
+				"tall"		"16" [$DECK] 
+				"tall"		"11"
+				"weight"	"700"
 				"antialias" "1"
 				"additive"	"1"
 			}
@@ -1371,6 +1441,6 @@ Scheme
 		
 		"16"	"resource/cstrike.ttf"
 		"17"	"resource/K12HL2.ttf"
+		"18"	"resource/ocra.ttf"
 	}
-
 }

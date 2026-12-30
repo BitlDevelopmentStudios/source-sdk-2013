@@ -94,6 +94,11 @@ void CHudHealth::Reset()
 	if (local && !local->IsFreeman())
 	{
 		tempString = g_pVGuiLocalize->Find("#anticitizen_vitals");
+		SetUseCombineFont(true);
+	}
+	else
+	{
+		SetUseCombineFont(false);
 	}
 
 	if (tempString)

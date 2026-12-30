@@ -51,14 +51,24 @@ void CHudBaseTimer::Paint()
 	SetFgColor( fgColor );
 	
 	surface()->DrawSetTextColor(GetFgColor());
-	PaintTime( m_hNumberFont, digit_xpos, digit_ypos, m_iMinutes, m_iSeconds );
+
+	vgui::HFont fontNormal = m_hNumberFont;
+	vgui::HFont fontGlow = m_hNumberGlowFont;
+
+	if (m_bUseCombineFont)
+	{
+		fontNormal = m_hNumberFont_Combine;
+		fontGlow = m_hNumberGlowFont_Combine;
+	}
+
+	PaintTime(fontNormal, digit_xpos, digit_ypos, m_iMinutes, m_iSeconds );
 
 	// draw the overbright blur
 	for (float fl = m_flBlur; fl > 0.0f; fl -= 1.0f)
 	{
 		if (fl >= 1.0f)
 		{
-			PaintTime(m_hNumberGlowFont, digit_xpos, digit_ypos, m_iMinutes, m_iSeconds);
+			PaintTime(fontGlow, digit_xpos, digit_ypos, m_iMinutes, m_iSeconds);
 		}
 		else
 		{
@@ -66,7 +76,7 @@ void CHudBaseTimer::Paint()
 			Color col = GetFgColor();
 			col[3] *= fl;
 			surface()->DrawSetTextColor(col);
-			PaintTime(m_hNumberGlowFont, digit_xpos, digit_ypos, m_iMinutes, m_iSeconds);
+			PaintTime(fontGlow, digit_xpos, digit_ypos, m_iMinutes, m_iSeconds);
 		}
 	}
 

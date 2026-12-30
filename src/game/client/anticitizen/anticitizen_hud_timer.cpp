@@ -101,6 +101,21 @@ void CHudTimer::OnThink()
 	if (!HL2MPRules())
 		return;
 
+	C_BasePlayer* player = C_BasePlayer::GetLocalPlayer();
+
+	if (player)
+	{
+		C_HL2MP_Player* local = ToHL2MPPlayer(player);
+		if (local && !local->IsFreeman())
+		{
+			SetUseCombineFont(true);
+		}
+		else
+		{
+			SetUseCombineFont(false);
+		}
+	}
+
 	float flCurTime = HL2MPRules()->GetMapRemainingTime();
 	if (flCurTime > 0)
 	{

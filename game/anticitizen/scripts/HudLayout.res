@@ -803,7 +803,8 @@
 		"digit_ypos" "5"
 		"NumberFont"	"HudNumbersTimer"
 		"NumberGlowFont"	"HudNumbersGlowTimer"
-		"SmallNumberFont"	"HudNumbersSmallTimer"
+		"NumberFont_Combine"	"HudNumbersTimer_Combine"
+		"NumberGlowFont_Combine"	"HudNumbersGlowTimer_Combine"
     }
 
 	HudTroops
