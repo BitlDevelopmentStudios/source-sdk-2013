@@ -15,6 +15,8 @@
 #include <vgui/ILocalize.h>
 #include <vgui/ISurface.h>
 #include "ihudlcd.h"
+#include "c_hl2mp_player.h"
+#include "ammodef.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
@@ -32,6 +34,7 @@ public:
 	CHudAmmo( const char *pElementName );
 	void Init( void );
 	void VidInit( void );
+	void UpdateLabel(void);
 	void Reset();
 
 	void SetAmmo(int ammo, bool playAnimation);
@@ -51,6 +54,8 @@ private:
 	int		m_iAmmo;
 	int		m_iAmmo2;
 	CHudTexture *m_iconPrimaryAmmo;
+	CPanelAnimationVarAliasType(float, combine_digit_xpos, "combine_digit_xpos", "50", "proportional_float");
+	CPanelAnimationVarAliasType(float, combine_long_digit_xoffset, "combine_long_digit_xoffset", "0", "proportional_float");
 };
 
 DECLARE_HUDELEMENT( CHudAmmo );
@@ -78,7 +83,60 @@ void CHudAmmo::Init( void )
 	
 	m_iconPrimaryAmmo = NULL;
 
-	wchar_t *tempString = g_pVGuiLocalize->Find("#Valve_Hud_AMMO");
+	UpdateLabel();
+}
+
+void CHudAmmo::UpdateLabel(void)
+{
+	wchar_t* tempString = g_pVGuiLocalize->Find("#Valve_Hud_AMMO");
+
+	C_HL2MP_Player* local = ToHL2MPPlayer(C_BasePlayer::GetLocalPlayer());
+	if (local && !local->IsFreeman())
+	{
+		C_BaseCombatWeapon* wpn = GetActiveWeapon();
+		if (wpn)
+		{
+			int ammoindex = wpn->GetPrimaryAmmoType();
+			digit_xpos = combine_digit_xpos;
+
+			// ew.
+			if (ammoindex == GetAmmoDef()->Index("Manhacks"))
+			{
+				digit_xpos += combine_long_digit_xoffset;
+				tempString = g_pVGuiLocalize->Find("#anticitizen_viscerator");
+			}
+			else if (ammoindex == GetAmmoDef()->Index("grenade"))
+			{
+				digit_xpos += combine_long_digit_xoffset;
+				tempString = g_pVGuiLocalize->Find("#anticitizen_extractors");
+			}
+			else if (ammoindex == GetAmmoDef()->Index("Turret"))
+			{
+				digit_xpos += combine_long_digit_xoffset;
+				tempString = g_pVGuiLocalize->Find("#anticitizen_sterilizers");
+			}
+			else if (ammoindex == GetAmmoDef()->Index("SniperRound"))
+			{
+				tempString = g_pVGuiLocalize->Find("#anticitizen_battery");
+			}
+			else if (ammoindex == GetAmmoDef()->Index("Crate"))
+			{
+				tempString = g_pVGuiLocalize->Find("#anticitizen_boxes");
+			}
+			else
+			{
+				if (local->GetPlayerClass() == CLS_METROPOLICE)
+				{
+					tempString = g_pVGuiLocalize->Find("#anticitizen_verdicts");
+				}
+				else
+				{
+					tempString = g_pVGuiLocalize->Find("#anticitizen_daggers");
+				}
+			}
+		}
+	}
+
 	if (tempString)
 	{
 		SetLabelText(tempString);
@@ -185,6 +243,8 @@ void CHudAmmo::UpdatePlayerAmmo( C_BasePlayer *player )
 		g_pClientMode->GetViewportAnimationController()->StartAnimationSequence("WeaponChanged");
 		m_hCurrentActiveWeapon = wpn;
 	}
+
+	UpdateLabel();
 }
 
 void CHudAmmo::UpdateVehicleAmmo( C_BasePlayer *player, IClientVehicle *pVehicle )

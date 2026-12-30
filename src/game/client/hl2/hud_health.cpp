@@ -31,6 +31,8 @@ using namespace vgui;
 
 #include "convar.h"
 
+#include "c_hl2mp_player.h"
+
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
 
@@ -87,6 +89,12 @@ void CHudHealth::Reset()
 	m_bitsDamage	= 0;
 
 	wchar_t *tempString = g_pVGuiLocalize->Find("#Valve_Hud_HEALTH");
+
+	C_HL2MP_Player* local = ToHL2MPPlayer(C_BasePlayer::GetLocalPlayer());
+	if (local && !local->IsFreeman())
+	{
+		tempString = g_pVGuiLocalize->Find("#anticitizen_vitals");
+	}
 
 	if (tempString)
 	{

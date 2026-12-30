@@ -4,17 +4,17 @@ Scheme
 {
 	Colors
 	{
-		"AnticitizenOneBaseColor"				"47 98 168 255"
+		"AnticitizenOneBaseColor"				"47 98 168 200"
 		"AnticitizenOneBaseColor_Trans"			"47 98 168 128"
 		
-		"AnticitizenOneDarkColor"				"35 75 130 255"
+		"AnticitizenOneDarkColor"				"35 75 130 200"
 		"AnticitizenOneDarkColor_Trans"			"35 75 130 128"
 		
-		"AnticitizenOneVeryDarkColor"			"18 42 74 255"
+		"AnticitizenOneVeryDarkColor"			"18 42 74 200"
 		"AnticitizenOneVeryDarkColor_Trans"		"18 42 74 128"
 		
-		"AnticitizenOneSelection"				"221 221 221 255"
-		"AnticitizenOneSelection_OutOfFocus"	"168 168 168 255"
+		"AnticitizenOneSelection"				"156 218 235 255"
+		"AnticitizenOneSelection_OutOfFocus"	"140 172 181 255"
 		
 		//AnticitizenOneVeryDarkColor
 		"AchievementsProgressBG"	"18 42 74 255"
@@ -40,9 +40,8 @@ Scheme
 		ListPanel.SelectedBgColor			"AnticitizenOneSelection"
 		ListPanel.SelectedOutOfFocusBgColor	"AnticitizenOneSelection_OutOfFocus"
 		
-		Menu.ArmedBgColor					"AnticitizenOneSelection"
-		
 		SectionedListPanel.SelectedBgColor	"AnticitizenOneSelection"
+		SectionedListPanel.OutOfFocusSelectedBgColor	"AnticitizenOneSelection_OutOfFocus"
 		
 		Tooltip.BgColor						"AnticitizenOneSelection"
 		

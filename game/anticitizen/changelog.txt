@@ -33,6 +33,9 @@ Early Access Build v2:
 - Combine troops now throw grenades at an arc like their NPC counterparts.
 - Added the option to enable or disable Half-Life 2: Deathmatch map mounting. This mounting system works without restarting the mod.
 - You can no longer open multiple tip or quick search dialogs at once.
+- Added more bot names.
+- Customized the Combine HUD.
+- Customized the UI.
 
 Early Access Build v1 Hotfix (attempt 2):
 - Fixed a bug where background maps load when launching through Steam by disabling Episodic content.
