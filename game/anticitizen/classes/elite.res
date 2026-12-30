@@ -23,22 +23,23 @@
 	
 	"classInfo"
 	{
-		"ControlName"		"RichText"
+		"ControlName"		"CLabelTeamColored"
 		"fieldName"		"classInfo"
 		"xpos"			"7"
 		"ypos"			"200"
 		"wide"			"300"
 		"tall"			"90"
-		"autoResize"		"3"
+		"autoResize"		"0"
 		"pinCorner"		"0"
 		"visible"		"1"
 		"enabled"		"1"
 		"tabPosition"		"0"
-		"maxchars"		"-1"
-		"text"			"#anticitizen_class_overwatchelite_info"
-		"wrap"			"1"
+		"labelText"		"#anticitizen_class_overwatchelite_info"
 		"textAlignment"		"north-west"
+		"dulltext"		"0"
+		"brighttext"		"1"
 		"font"			"ClassMenuDefaultSmall"
+		"wrap"			"1"
 	}
 	
 	"Icon"

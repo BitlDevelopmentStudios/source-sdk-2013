@@ -37,6 +37,8 @@ Early Access Build v2:
 - Customized the Combine HUD.
 - Customized the UI.
 - The secondary ammo HUD is now hidden for classes that can't use the secondary ammo on certain weapons.
+- Renamed the Overwatch Female Assassin to the Overwatch Assassin.
+- Simplified class bios.
 
 Early Access Build v1 Hotfix (attempt 2):
 - Fixed a bug where background maps load when launching through Steam by disabling Episodic content.

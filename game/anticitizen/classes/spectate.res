@@ -23,22 +23,23 @@
 	
 	"classInfo"
 	{
-		"ControlName"		"RichText"
+		"ControlName"		"CLabelTeamColored"
 		"fieldName"		"classInfo"
 		"xpos"			"7"
 		"ypos"			"200"
 		"wide"			"300"
 		"tall"			"90"
-		"autoResize"		"3"
+		"autoResize"		"0"
 		"pinCorner"		"0"
 		"visible"		"1"
 		"enabled"		"1"
 		"tabPosition"		"0"
-		"maxchars"		"-1"
-		"text"			"#Cstrike_Spectate_Info"
-		"wrap"			"1"
+		"labelText"		"#Cstrike_Spectate_Info"
 		"textAlignment"		"north-west"
+		"dulltext"		"0"
+		"brighttext"		"1"
 		"font"			"ClassMenuDefaultSmall"
+		"wrap"			"1"
 	}
 	
 	"Icon"

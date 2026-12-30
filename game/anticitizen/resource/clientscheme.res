@@ -185,7 +185,7 @@ Scheme
 		ScrollBarButton.DepressedFgColor	"Red"
 		ScrollBarButton.DepressedBgColor	"Blank"
 
-		ScrollBarSlider.FgColor				"Blank"		// nob color
+		ScrollBarSlider.FgColor				"White"		// nob color
 		ScrollBarSlider.BgColor				"Blank"		// slider background color
 
 		SectionedListPanel.HeaderTextColor	"Orange"
