@@ -478,9 +478,9 @@ void C_ServerRagdoll::PostDataUpdate( DataUpdateType_t updateType )
 
 	if ( updateType == DATA_UPDATE_CREATED )
 	{
-		// Keep the entity's material variation when it becomes a server ragdoll.
+		// Keep the NPC's material variation when it becomes a server ragdoll.
 		C_BaseEntity *pOwner = GetOwnerEntity();
-		if ( pOwner && (pOwner->IsNPC() || pOwner->IsPlayer()) && pOwner->GetModel() == GetModel() )
+		if ( pOwner && pOwner->IsNPC() && pOwner->GetModel() == GetModel() )
 		{
 			CopyProxyRandomValue( *pOwner );
 		}

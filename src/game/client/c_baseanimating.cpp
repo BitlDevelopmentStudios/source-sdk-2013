@@ -4950,7 +4950,7 @@ C_BaseAnimating *C_BaseAnimating::CreateRagdollCopy()
 
 	pRagdoll->m_nBody = m_nBody;
 	pRagdoll->m_nSkin = GetSkin();
-	if ( IsNPC() || IsPlayer() )
+	if ( IsNPC() )
 	{
 		pRagdoll->CopyProxyRandomValue( *this );
 	}
