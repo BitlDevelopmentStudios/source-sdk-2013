@@ -44,6 +44,7 @@ rmdir /S /Q download\user_custom\
 rmdir /S /Q download\sound\
 rmdir /S /Q download\materials\
 rmdir /S /Q download\models\
+rmdir /S /Q download\
 rmdir /S /Q downloadlists\
 rmdir /S /Q save\
 rmdir /S /Q replay\
