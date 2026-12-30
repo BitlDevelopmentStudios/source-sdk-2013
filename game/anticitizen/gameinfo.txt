@@ -113,8 +113,8 @@
 			// optional assets.
 			game+mod			|gameinfo_path|bds_optional_assets_pak.vpk
 
-			game+mod			|all_source_engine_paths|hl2mp/hl2mp_english.vpk
-			game+mod			|all_source_engine_paths|hl2mp/hl2mp_pak.vpk
+			game				|all_source_engine_paths|hl2mp/hl2mp_english.vpk
+			game				|all_source_engine_paths|hl2mp/hl2mp_pak.vpk
 
 			game				|all_source_engine_paths|hl2_complete/hl2_complete_textures.vpk
 			game				|all_source_engine_paths|hl2_complete/hl2_complete_sound_vo_english.vpk
