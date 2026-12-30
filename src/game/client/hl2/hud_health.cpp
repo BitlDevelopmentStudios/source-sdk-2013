@@ -50,6 +50,7 @@ public:
 	virtual void Init( void );
 	virtual void VidInit( void );
 	virtual void Reset( void );
+	virtual void UpdateLabel(void);
 	virtual void OnThink();
 			void MsgFunc_Damage( bf_read &msg );
 
@@ -80,26 +81,15 @@ void CHudHealth::Init()
 	Reset();
 }
 
-//-----------------------------------------------------------------------------
-// Purpose: 
-//-----------------------------------------------------------------------------
-void CHudHealth::Reset()
+void CHudHealth::UpdateLabel(void)
 {
-	m_iHealth		= INIT_HEALTH;
-	m_bitsDamage	= 0;
-
-	wchar_t *tempString = g_pVGuiLocalize->Find("#Valve_Hud_HEALTH");
+	wchar_t* tempString = g_pVGuiLocalize->Find("#Valve_Hud_HEALTH");
 
 	C_BasePlayer* player = C_BasePlayer::GetLocalPlayer();
 
 	if (player && player->GetTeamNumber() == TEAM_COMBINE)
 	{
 		tempString = g_pVGuiLocalize->Find("#anticitizen_vitals");
-		SetUseCombineFont(true);
-	}
-	else
-	{
-		SetUseCombineFont(false);
 	}
 
 	if (tempString)
@@ -110,6 +100,18 @@ void CHudHealth::Reset()
 	{
 		SetLabelText(L"HEALTH");
 	}
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void CHudHealth::Reset()
+{
+	m_iHealth		= INIT_HEALTH;
+	m_bitsDamage	= 0;
+
+	UpdateLabel();
+
 	SetDisplayValue(m_iHealth);
 }
 
@@ -126,8 +128,21 @@ void CHudHealth::VidInit()
 //-----------------------------------------------------------------------------
 void CHudHealth::OnThink()
 {
+	C_BasePlayer* local = C_BasePlayer::GetLocalPlayer();
+
+	if (local && local->GetTeamNumber() == TEAM_COMBINE)
+	{
+		SetUseCombineFont(true);
+	}
+	else
+	{
+		SetUseCombineFont(false);
+	}
+
+	UpdateLabel();
+
 	int newHealth = 0;
-	C_BasePlayer *local = C_BasePlayer::GetLocalPlayer();
+
 	if ( local )
 	{
 		// Never below zero
