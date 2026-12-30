@@ -1404,6 +1404,8 @@ public:
 
 	bool			IsCombatCharacter() { return MyCombatCharacterPointer() == NULL ? false : true; }
 protected:
+	void CopyProxyRandomValue( const C_BaseEntity &source ) { m_flProxyRandomValue = source.ProxyRandomValue(); }
+
 	int								m_nFXComputeFrame;
 
 	// FIXME: Should I move the functions handling these out of C_ClientEntity
