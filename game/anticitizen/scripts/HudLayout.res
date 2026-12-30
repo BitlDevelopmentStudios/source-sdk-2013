@@ -152,8 +152,8 @@
 		"digit_ypos" "2"
 		"digit2_xpos" "98"
 		"digit2_ypos" "16"
-		"combine_digit_xpos" "48"
-		"combine_long_digit_xoffset" "17"
+		"combine_digit_xpos" "44"
+		"combine_long_digit_xoffset" "21"
 	}
 	HudAmmo	[$DECK]
 	{
@@ -173,8 +173,8 @@
 		"digit_ypos" "0"
 		"digit2_xpos" "100"
 		"digit2_ypos" "12"
-		"combine_digit_xpos" "59"
-		"combine_long_digit_xoffset" "17"
+		"combine_digit_xpos" "55"
+		"combine_long_digit_xoffset" "21"
 	}
 
 	HudAmmoSecondary [!$DECK]
