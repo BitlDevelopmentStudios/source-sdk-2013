@@ -310,19 +310,22 @@ int CalcPlayerAttacks(CBasePlayer *pPlayer, bool bBulletOnly)
 }
 #endif
 
+#ifndef CLIENT_DLL
 int CHL2MPRules::GetFreemanBulletsShot()
 {
-#ifndef CLIENT_DLL
-	if (!pFreeman)
+	return GetPlayerBulletsShot(pFreeman);
+}
+
+int CHL2MPRules::GetPlayerBulletsShot(CHL2MP_Player* pPlayer)
+{
+	if (!pPlayer)
 		return -1;
 
 	// get # of attacks w/bullet weapons
-	int iBulletAttackCount = CalcPlayerAttacks(pFreeman, true);
+	int iBulletAttackCount = CalcPlayerAttacks(pPlayer, true);
 	return iBulletAttackCount;
-#else
-	return 0;
-#endif
 }
+#endif
 
 const CViewVectors* CHL2MPRules::GetViewVectors()const
 {

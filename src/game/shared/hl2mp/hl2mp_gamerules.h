@@ -232,7 +232,10 @@ public:
 
 	void Announce(bool gameend = false);
 	void AwardGameEndAchievements();
+#ifndef CLIENT_DLL
 	int GetFreemanBulletsShot();
+	int GetPlayerBulletsShot(CHL2MP_Player* pPlayer);
+#endif
 	
 private:
 	

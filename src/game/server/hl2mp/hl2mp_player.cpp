@@ -471,6 +471,7 @@ void CHL2MP_Player::Spawn(void)
 
 	if (GetTeamNumber() == TEAM_FREEMAN)
 	{
+		AwardAchievement(ACHIEVEMENT_ANTICITIZEN_SPAWN_AS_FREEMAN);
 		ToggleGlow(true);
 		Color teamColor = COLOR_YELLOW;
 		SetGlowColor(teamColor.r(), teamColor.g(), teamColor.b(), teamColor.a());

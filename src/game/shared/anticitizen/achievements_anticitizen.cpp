@@ -295,4 +295,17 @@ protected:
 	//earned through entity/s itself
 };
 DECLARE_ACHIEVEMENT(CAchievementKillFreemanWithOneBullet, ACHIEVEMENT_ANTICITIZEN_KILL_FREEMAN_ONE_BULLET, "ANTICITIZEN_KILL_FREEMAN_ONE_BULLET", 10);
+
+class CAchievementSpawnAsFreeman : public CBaseAchievement
+{
+protected:
+	virtual void Init()
+	{
+		SetFlags(ACH_SAVE_GLOBAL);
+		SetGoal(1);
+	}
+
+	//earned through entity/s itself
+};
+DECLARE_ACHIEVEMENT(CAchievementSpawnAsFreeman, ACHIEVEMENT_ANTICITIZEN_SPAWN_AS_FREEMAN, "ANTICITIZEN_SPAWN_AS_FREEMAN", 10);
 #endif // GAME_DLL
