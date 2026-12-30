@@ -455,6 +455,14 @@ void CWeaponAR2::SecondaryAttack( void )
 		return;
 	}
 
+	if (IsIronsighted())
+	{
+		SendWeaponAnim(ACT_VM_DRYFIRE);
+		BaseClass::WeaponSound(EMPTY);
+		m_flNextEmptySoundTime = m_flNextSecondaryAttack = gpGlobals->curtime + 0.5f;
+		return;
+	}
+
 	m_bShotDelayed = true;
 	m_flNextEmptySoundTime = m_flNextPrimaryAttack = m_flNextSecondaryAttack = m_flDelayedFire = gpGlobals->curtime + 0.5f;
 

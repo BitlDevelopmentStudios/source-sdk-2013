@@ -40,6 +40,7 @@ Early Access Build v2:
 - Renamed the Overwatch Female Assassin to the Overwatch Assassin.
 - Simplified class bios.
 - Added a new achievement: λ - Become Gordon Freeman.
+- As Elites, you can no longer shoot energy balls when aiming down sights.
 
 Early Access Build v1 Hotfix (attempt 2):
 - Fixed a bug where background maps load when launching through Steam by disabling Episodic content.
