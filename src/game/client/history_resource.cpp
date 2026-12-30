@@ -12,6 +12,7 @@
 #include <vgui/ISurface.h>
 #include "iclientmode.h"
 #include "vgui_controls/AnimationController.h"
+#include "hl2mp_gamerules.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
@@ -440,10 +441,19 @@ void CHudHistoryResource::Paint( void )
 				wchar_t text[16];
 				_snwprintf( text, sizeof( text ) / sizeof(wchar_t), L"%i", m_PickupHistory[i].iCount );
 
-				// offset the number to sit properly next to the icon
-				ypos -= ( surface()->GetFontTall( m_hNumberFont ) - itemIcon->Height() ) / 2;
+				vgui::HFont fontNumbers = m_hNumberFont;
 
-				vgui::surface()->DrawSetTextFont( m_hNumberFont );
+				C_BasePlayer* player = C_BasePlayer::GetLocalPlayer();
+
+				if (player && player->GetTeamNumber() == TEAM_COMBINE)
+				{
+					fontNumbers = m_hNumberFont_Combine;
+				}
+
+				// offset the number to sit properly next to the icon
+				ypos -= ( surface()->GetFontTall(fontNumbers) - itemIcon->Height() ) / 2;
+
+				vgui::surface()->DrawSetTextFont(fontNumbers);
 				vgui::surface()->DrawSetTextColor( clr );
 				vgui::surface()->DrawSetTextPos( wide - m_flTextInset, ypos );
 				vgui::surface()->DrawUnicodeString( text );

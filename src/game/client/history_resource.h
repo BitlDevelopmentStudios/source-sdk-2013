@@ -90,6 +90,7 @@ private:
 	CPanelAnimationVarAliasType( float, m_flIconInset, "icon_inset", "28", "proportional_float" );
 	CPanelAnimationVarAliasType( float, m_flTextInset, "text_inset", "26", "proportional_float" );
 	CPanelAnimationVar( vgui::HFont, m_hNumberFont, "NumberFont", "HudNumbersSmall" );
+	CPanelAnimationVar(vgui::HFont, m_hNumberFont_Combine, "NumberFont_Combine", "HudNumbersSmall_Combine");
 	CPanelAnimationVar( vgui::HFont, m_hTextFont, "TextFont", "Default" );
 };
 
