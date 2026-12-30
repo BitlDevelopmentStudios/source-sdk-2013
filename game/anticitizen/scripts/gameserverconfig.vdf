@@ -1,0 +1,207 @@
+// HL2DM DEDICATED SERVER CONFIGURATION SPECIFICATION FOR GUI
+"GameServerConfig"
+{
+	"sv_pure"
+	{
+		"name" "Pure Server"
+		"type" "enumeration"
+		"list"
+		{
+			"0" "Default"
+			"1" "Minimal"
+			"2" "Full"
+		}
+	}
+
+	"sv_minplayerstostart"
+	{
+		"name"	"Min Players To Start"
+		"type"	"string"
+	}
+	
+	"sv_spectatorlimit"
+	{
+		"name"	"Max Spectators"
+		"type"	"string"
+	}
+	
+	"sv_startwaitime"
+	{
+		"name"	"Inbetween Round Wait Time"
+		"type"	"string"
+	}
+	
+	"sv_startplaywaitime"
+	{
+		"name"	"Start Round Wait Time"
+		"type"	"string"
+	}
+	
+	"sv_roundlimit"
+	{
+		"name"	"Round Limit"
+		"type"	"string"
+	}
+
+	"mp_footsteps"
+	{
+		"name" "Footsteps"
+		"type" "enumeration"
+		"list"
+		{
+			"0" "Disabled"
+			"1" "Enabled"
+		}
+	}
+
+	"mp_flashlight"
+	{
+		"name" "Flashlight"
+		"type" "enumeration"
+		"list"
+		{
+			"0" "Disabled"
+			"1" "Enabled"
+		}
+	}
+
+	"mp_forcerespawn"
+	{
+		"name" "Force Respawn"
+		"type" "enumeration"
+		"list"
+		{
+			"0" "Disabled"
+			"1" "Enabled"
+		}
+	}
+	
+	"mp_disable_respawn_times"
+	{
+		"name" "Disable Respawn Times"
+		"type" "enumeration"
+		"list"
+		{
+			"0" "Disabled"
+			"1" "Enabled"
+		}
+	}
+	
+	"hl2mp_bot_quota"
+	{
+		"name"	"Bots"
+		"type"	"string"
+	}
+	
+	"hl2mp_bot_difficulty"
+	{
+		"name" "Bot Difficulty"
+		"type" "enumeration"
+		"list"
+		{
+			"-1" "Mixed"
+			"0" "Easy"
+			"1" "Normal"
+			"2" "Hard"
+			"3" "Expert"
+		}
+	}
+	
+	"hl2mp_bot_responses"
+	{
+		"name" "Bot Responses"
+		"type" "enumeration"
+		"list"
+		{
+			"0" "Disabled"
+			"1" "Enabled"
+		}
+	}
+	
+	"sv_determine_freeman_mode"
+	{
+		"name" "Determine Freeman By"
+		"type" "enumeration"
+		"list"
+		{
+			"0" "Most Damage"
+			"1" "Who Kills Freeman"
+			"2" "Random"
+		}
+	}
+	
+	"sv_freemanroundlimit"
+	{
+		"name"	"Concecutive Freeman Rounds By Same Player"
+		"type"	"string"
+	}
+	
+	"sv_gordon_movement_system"
+	{
+		"name" "Freeman Movement System"
+		"type" "enumeration"
+		"list"
+		{
+			"0" "2007/Orangebox"
+			"1" "2006/EP1"
+		}
+	}
+	
+	"sv_freeman_usenewsuitlines"
+	{
+		"name" "Use New Suit Lines"
+		"type" "enumeration"
+		"list"
+		{
+			"0" "Disabled"
+			"1" "Enabled"
+		}
+	}
+	
+	"sv_lifecount_metropolice_override"
+	{
+		"name"  "Metropolice Life Count Override"
+		"type"	"string"
+	}
+	
+	"sv_lifecount_combine_soldier_override"
+	{
+		"name"  "Combine Soldier Life Count Override"
+		"type"	"string"
+	}
+	
+	"sv_lifecount_combine_shotgunner_override"
+	{
+		"name"  "Combine Shotgunner Life Count Override"
+		"type"	"string"
+	}
+	
+	"sv_lifecount_combine_elite_override"
+	{
+		"name"  "Combine Elite Life Count Override"
+		"type"	"string"
+	}
+	
+	"sv_lifecount_combine_assassin_override"
+	{
+		"name"  "Combine Assassin Life Count Override"
+		"type"	"string"
+	}
+	
+	"sv_lifecount_freeman_override"
+	{
+		"name"  "Freeman Life Count Override"
+		"type"	"string"
+	}
+	
+	"sv_disablelives"
+	{
+		"name" "Disable Lives"
+		"type" "enumeration"
+		"list"
+		{
+			"0" "Disabled"
+			"1" "Enabled"
+		}
+	}
+}
