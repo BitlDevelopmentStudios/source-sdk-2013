@@ -993,7 +993,6 @@ Scheme
 				"weight"	"200"
 				"antialias" "1"
 				"additive"	"1"
-				"italic"	"1"
 				"custom"	"1"
 			}
 		}
@@ -1010,7 +1009,6 @@ Scheme
 				"scanlines" "2"
 				"antialias" "1"
 				"additive"	"1"
-				"italic"	"1"
 				"custom"	"1"
 			}
 		}
@@ -1025,7 +1023,6 @@ Scheme
 				"weight"	"1000"
 				"additive"	"1"
 				"antialias" "1"
-				"italic"	"1"
 				"custom"	"1"
 			}
 		}
@@ -1038,7 +1035,6 @@ Scheme
 				"tall"		"24"
 				"weight"	"200"
 				"antialias" "1"
-				"italic"	"1"
 				"additive"	"1"
 			}
 		}
@@ -1052,7 +1048,6 @@ Scheme
 				"weight"	"200"
 				"blur"      "4"
 				"antialias" "1"
-				"italic"	"1"
 				"additive"	"1"
 			}
 		}
@@ -1066,7 +1061,6 @@ Scheme
 				"tall"		"11"
 				"weight"	"700"
 				"antialias" "1"
-				"italic"	"1"
 				"additive"	"1"
 			}
 		}

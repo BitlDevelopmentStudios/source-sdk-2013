@@ -2403,44 +2403,50 @@ Action< CHL2MPBot > *CHL2MPBot::OpportunisticallyUseWeaponAbilities( void )
 		return NULL;
 	}
 
-	m_opportunisticTimer.Start( RandomFloat( 0.1f, 0.2f ) );
+	//first off, use a dice roll if we're on Normal-Hard difficulty
+	bool bShouldBeOpportunistic = ((GetDifficulty() < CHL2MPBot::DifficultyType::EXPERT) ? (random->RandomInt(0, 2) == 1) : true);
 
-	//first, can we throw grenades?
-	//we should use the grenade button!
-	if (!IsFreeman())
+	if (bShouldBeOpportunistic)
 	{
-		if ((GetAmmoCount("grenade") > 0) || (GetAmmoCount("Manhacks") > 0))
-		{
-			PressGrenadeButton();
-			return NULL;
-		}
-	}
+		m_opportunisticTimer.Start(RandomFloat(0.1f, 0.2f));
 
-	CBaseHL2MPCombatWeapon* weapon = dynamic_cast<CBaseHL2MPCombatWeapon*>(GetActiveWeapon());
-
-	if (weapon)
-	{
-		if ((GetClassType() >= CLS_TYPE_HIGH_TIER) && FClassnameIs(weapon, "weapon_ar2"))
+		//first, can we throw grenades?
+		//we should use the grenade button!
+		if (!IsFreeman())
 		{
-			if (GetAmmoCount(weapon->GetSecondaryAmmoType()) > 0)
+			if ((GetAmmoCount("grenade") > 0) || (GetAmmoCount("Manhacks") > 0))
 			{
-				PressAltFireButton();
+				PressGrenadeButton();
+				return NULL;
 			}
 		}
-		else if (IsFreeman())
+
+		CBaseHL2MPCombatWeapon* weapon = dynamic_cast<CBaseHL2MPCombatWeapon*>(GetActiveWeapon());
+
+		if (weapon)
 		{
-			if (FClassnameIs(weapon, "weapon_smg1"))
+			if ((GetClassType() >= CLS_TYPE_HIGH_TIER) && FClassnameIs(weapon, "weapon_ar2"))
 			{
 				if (GetAmmoCount(weapon->GetSecondaryAmmoType()) > 0)
 				{
 					PressAltFireButton();
 				}
 			}
-			else if (FClassnameIs(weapon, "weapon_shotgun"))
+			else if (IsFreeman())
 			{
-				if (GetAmmoCount(weapon->GetPrimaryAmmoType()) >= 2)
+				if (FClassnameIs(weapon, "weapon_smg1"))
 				{
-					PressAltFireButton();
+					if (GetAmmoCount(weapon->GetSecondaryAmmoType()) > 0)
+					{
+						PressAltFireButton();
+					}
+				}
+				else if (FClassnameIs(weapon, "weapon_shotgun"))
+				{
+					if (GetAmmoCount(weapon->GetPrimaryAmmoType()) >= 2)
+					{
+						PressAltFireButton();
+					}
 				}
 			}
 		}
