@@ -82,6 +82,17 @@ void CHudLives::Reset()
 {
 	m_iLives = INIT_HEALTH;
 
+	C_BasePlayer* player = C_BasePlayer::GetLocalPlayer();
+
+	if (player && player->GetTeamNumber() == TEAM_COMBINE)
+	{
+		SetUseCombineFont(true);
+	}
+	else
+	{
+		SetUseCombineFont(false);
+	}
+
 	wchar_t *tempString = g_pVGuiLocalize->Find("#Anticitizen_Lives");
 
 	if (tempString)

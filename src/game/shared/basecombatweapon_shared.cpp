@@ -1581,8 +1581,20 @@ bool CBaseCombatWeapon::UsesPrimaryAmmo( void )
 //-----------------------------------------------------------------------------
 bool CBaseCombatWeapon::UsesSecondaryAmmo( void )
 {
+	// !! HACK !!
+	CHL2MP_Player* pPlayer = ToHL2MPPlayer(GetOwner());
+
+	if (pPlayer && (pPlayer->GetPlayerClass() > CLS_INVALID) && (!pPlayer->IsFreeman()))
+	{
+		const CAnticitizen_FilePlayerClassInfo_t& info = pPlayer->GetPlayerClassInfo();
+
+		if (info.iClassType <= CLS_TYPE_MID_TIER) // if we're at or under mid, skip.
+			return false;
+	}
+
 	if ( m_iSecondaryAmmoType < 0 )
 		return false;
+
 	return true;
 }
 

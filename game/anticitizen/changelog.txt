@@ -36,6 +36,7 @@ Early Access Build v2:
 - Added more bot names.
 - Customized the Combine HUD.
 - Customized the UI.
+- The secondary ammo HUD is now hidden for classes that can't use the secondary ammo on certain weapons.
 
 Early Access Build v1 Hotfix (attempt 2):
 - Fixed a bug where background maps load when launching through Steam by disabling Episodic content.

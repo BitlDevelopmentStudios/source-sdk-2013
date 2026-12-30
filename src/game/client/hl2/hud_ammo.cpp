@@ -15,7 +15,7 @@
 #include <vgui/ILocalize.h>
 #include <vgui/ISurface.h>
 #include "ihudlcd.h"
-#include "c_hl2mp_player.h"
+#include "hl2mp_gamerules.h"
 #include "ammodef.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
@@ -90,8 +90,9 @@ void CHudAmmo::UpdateLabel(void)
 {
 	wchar_t* tempString = g_pVGuiLocalize->Find("#Valve_Hud_AMMO");
 
-	C_HL2MP_Player* local = ToHL2MPPlayer(C_BasePlayer::GetLocalPlayer());
-	if (local && !local->IsFreeman())
+	C_BasePlayer* player = C_BasePlayer::GetLocalPlayer();
+
+	if (player && player->GetTeamNumber() == TEAM_COMBINE)
 	{
 		C_BaseCombatWeapon* wpn = GetActiveWeapon();
 		if (wpn)
@@ -125,13 +126,18 @@ void CHudAmmo::UpdateLabel(void)
 			}
 			else
 			{
-				if (local->GetPlayerClass() == CLS_METROPOLICE)
+				C_HL2MP_Player* local = ToHL2MPPlayer(player);
+
+				if (local)
 				{
-					tempString = g_pVGuiLocalize->Find("#anticitizen_verdicts");
-				}
-				else
-				{
-					tempString = g_pVGuiLocalize->Find("#anticitizen_daggers");
+					if (local->GetPlayerClass() == CLS_METROPOLICE)
+					{
+						tempString = g_pVGuiLocalize->Find("#anticitizen_verdicts");
+					}
+					else
+					{
+						tempString = g_pVGuiLocalize->Find("#anticitizen_daggers");
+					}
 				}
 			}
 		}
@@ -313,17 +319,13 @@ void CHudAmmo::OnThink()
 {
 	C_BasePlayer* player = C_BasePlayer::GetLocalPlayer();
 
-	if (player)
+	if (player && player->GetTeamNumber() == TEAM_COMBINE)
 	{
-		C_HL2MP_Player* local = ToHL2MPPlayer(player);
-		if (local && !local->IsFreeman())
-		{
-			SetUseCombineFont(true);
-		}
-		else
-		{
-			SetUseCombineFont(false);
-		}
+		SetUseCombineFont(true);
+	}
+	else
+	{
+		SetUseCombineFont(false);
 	}
 
 	UpdateAmmoDisplays();
@@ -516,17 +518,13 @@ protected:
 		C_BaseCombatWeapon *wpn = GetActiveWeapon();
 		C_BasePlayer *player = C_BasePlayer::GetLocalPlayer();
 
-		if (player)
+		if (player && player->GetTeamNumber() == TEAM_COMBINE)
 		{
-			C_HL2MP_Player* local = ToHL2MPPlayer(player);
-			if (local && !local->IsFreeman())
-			{
-				SetUseCombineFont(true);
-			}
-			else
-			{
-				SetUseCombineFont(false);
-			}
+			SetUseCombineFont(true);
+		}
+		else
+		{
+			SetUseCombineFont(false);
 		}
 
 		IClientVehicle *pVehicle = player ? player->GetVehicle() : NULL;

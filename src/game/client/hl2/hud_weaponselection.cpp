@@ -22,7 +22,7 @@
 #include "vgui/ILocalize.h"
 
 #include "hl2mp_player_shared.h"
-#include "c_hl2mp_player.h"
+#include "hl2mp_gamerules.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
@@ -1023,13 +1023,9 @@ void CHudWeaponSelection::DrawBox(int x, int y, int wide, int tall, Color color,
 
 		C_BasePlayer* player = C_BasePlayer::GetLocalPlayer();
 
-		if (player)
+		if (player && player->GetTeamNumber() == TEAM_COMBINE)
 		{
-			C_HL2MP_Player* local = ToHL2MPPlayer(player);
-			if (local && !local->IsFreeman())
-			{
-				fontNumbers = m_hNumberFont_Combine;
-			}
+			fontNumbers = m_hNumberFont_Combine;
 		}
 
 		Color numberColor = GetFgColor();

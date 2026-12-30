@@ -103,17 +103,13 @@ void CHudTimer::OnThink()
 
 	C_BasePlayer* player = C_BasePlayer::GetLocalPlayer();
 
-	if (player)
+	if (player && player->GetTeamNumber() == TEAM_COMBINE)
 	{
-		C_HL2MP_Player* local = ToHL2MPPlayer(player);
-		if (local && !local->IsFreeman())
-		{
-			SetUseCombineFont(true);
-		}
-		else
-		{
-			SetUseCombineFont(false);
-		}
+		SetUseCombineFont(true);
+	}
+	else
+	{
+		SetUseCombineFont(false);
 	}
 
 	float flCurTime = HL2MPRules()->GetMapRemainingTime();

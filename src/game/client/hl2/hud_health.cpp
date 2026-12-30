@@ -31,7 +31,7 @@ using namespace vgui;
 
 #include "convar.h"
 
-#include "c_hl2mp_player.h"
+#include "hl2mp_gamerules.h"
 
 // memdbgon must be the last include file in a .cpp file!!!
 #include "tier0/memdbgon.h"
@@ -90,8 +90,9 @@ void CHudHealth::Reset()
 
 	wchar_t *tempString = g_pVGuiLocalize->Find("#Valve_Hud_HEALTH");
 
-	C_HL2MP_Player* local = ToHL2MPPlayer(C_BasePlayer::GetLocalPlayer());
-	if (local && !local->IsFreeman())
+	C_BasePlayer* player = C_BasePlayer::GetLocalPlayer();
+
+	if (player && player->GetTeamNumber() == TEAM_COMBINE)
 	{
 		tempString = g_pVGuiLocalize->Find("#anticitizen_vitals");
 		SetUseCombineFont(true);
