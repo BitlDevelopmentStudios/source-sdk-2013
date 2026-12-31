@@ -2406,18 +2406,27 @@ Action< CHL2MPBot > *CHL2MPBot::OpportunisticallyUseWeaponAbilities( void )
 	}
 
 	bool bLongRange = false;
+	bool bAltFireRange = false;
+	bool bManhackRange = false;
 	// Prefer long range weapons more heavily if we don't have an SMG/AR2.
-	const float flLongRangeRange = 576.0f;
-	if (IsRangeGreaterThan(threat->GetLastKnownPosition(), flLongRangeRange))
+	if (IsRangeGreaterThan(threat->GetLastKnownPosition(), 576.0f))
 	{
 		bLongRange = true;
+	}
+	else if (IsRangeGreaterThan(threat->GetLastKnownPosition(), 450.0f))
+	{
+		bAltFireRange = true;
+	}
+	else if (IsRangeGreaterThan(threat->GetLastKnownPosition(), 384.0f))
+	{
+		bManhackRange = true;
 	}
 
 	//first, can we throw grenades?
 	//we should use the grenade button!
-	if (!IsFreeman() && bLongRange)
+	if (!IsFreeman())
 	{
-		if ((GetAmmoCount("grenade") > 0) || (GetAmmoCount("Manhacks") > 0))
+		if (((GetAmmoCount("grenade") > 0) && bLongRange) || ((GetAmmoCount("Manhacks") > 0) && bManhackRange))
 		{
 			PressGrenadeButton();
 			return NULL;
@@ -2428,7 +2437,7 @@ Action< CHL2MPBot > *CHL2MPBot::OpportunisticallyUseWeaponAbilities( void )
 
 	if (weapon)
 	{
-		if ((GetClassType() >= CLS_TYPE_HIGH_TIER) && FClassnameIs(weapon, "weapon_ar2") && bLongRange)
+		if ((GetClassType() >= CLS_TYPE_HIGH_TIER) && FClassnameIs(weapon, "weapon_ar2") && bAltFireRange)
 		{
 			if (GetAmmoCount(weapon->GetSecondaryAmmoType()) > 0)
 			{
@@ -2437,7 +2446,7 @@ Action< CHL2MPBot > *CHL2MPBot::OpportunisticallyUseWeaponAbilities( void )
 		}
 		else if (IsFreeman())
 		{
-			if (FClassnameIs(weapon, "weapon_smg1") && bLongRange)
+			if (FClassnameIs(weapon, "weapon_smg1") && bAltFireRange)
 			{
 				if (GetAmmoCount(weapon->GetSecondaryAmmoType()) > 0)
 				{
