@@ -2426,7 +2426,7 @@ Action< CHL2MPBot > *CHL2MPBot::OpportunisticallyUseWeaponAbilities( void )
 	//we should use the grenade button!
 	if (!IsFreeman())
 	{
-		if (((GetAmmoCount("grenade") > 0) && bLongRange) || ((GetAmmoCount("Manhacks") > 0) && bManhackRange))
+		if (((GetAmmoCount("grenade") > 0) || (GetAmmoCount("Manhacks") > 0)) && bManhackRange)
 		{
 			PressGrenadeButton();
 			return NULL;

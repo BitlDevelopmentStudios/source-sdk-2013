@@ -1119,8 +1119,11 @@ void CHL2MPRules::StopAnnounceEndMusic()
 			continue;
 
 		// really hacky...
+		pPlayer->StopSound("Anticitizen_CombineStingerRoundStart");
 		pPlayer->StopSound("Anticitizen_CombineStingerLoss");
 		pPlayer->StopSound("Anticitizen_CombineStingerWin");
+
+		pPlayer->StopSound("Anticitizen_FreemanStingerRoundStart");
 		pPlayer->StopSound("Anticitizen_FreemanStingerLoss");
 		pPlayer->StopSound("Anticitizen_FreemanStingerWin");
 	}
