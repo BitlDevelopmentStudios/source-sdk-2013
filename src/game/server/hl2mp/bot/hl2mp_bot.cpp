@@ -2387,6 +2387,8 @@ Action< CHL2MPBot > *CHL2MPBot::OpportunisticallyUseWeaponAbilities( void )
 		return NULL;
 	}
 
+	m_opportunisticTimer.Start(RandomFloat(0.1f, 0.2f));
+
 	ReleaseADSButton();
 	ReleaseSprintButton();
 
@@ -2402,8 +2404,6 @@ Action< CHL2MPBot > *CHL2MPBot::OpportunisticallyUseWeaponAbilities( void )
 	{
 		return NULL;
 	}
-
-	m_opportunisticTimer.Start(RandomFloat(0.1f, 0.2f));
 
 	bool bLongRange = false;
 	// Prefer long range weapons more heavily if we don't have an SMG/AR2.
