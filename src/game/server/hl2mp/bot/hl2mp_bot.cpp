@@ -1628,6 +1628,7 @@ void CHL2MPBot::EquipBestWeaponForThreat( const CKnownEntity *threat )
 	if ( !pLongRange ) pLongRange = Weapon_OwnsThisType( "weapon_rpg" );
 	if ( !pLongRange ) pLongRange = Weapon_OwnsThisType( "weapon_crossbow" );
 	if ( !pLongRange ) pLongRange = Weapon_OwnsThisType( "weapon_357" );
+	if ( !pLongRange ) pLongRange = Weapon_OwnsThisType( "weapon_frag" );
 
 	CBaseCombatWeapon* pMachineGun = NULL;
 	if ( !pMachineGun ) pMachineGun = Weapon_OwnsThisType( "weapon_ar2" );
@@ -2379,27 +2380,35 @@ Action< CHL2MPBot > *CHL2MPBot::OpportunisticallyUseWeaponAbilities( void )
 		return NULL;
 	}
 
+	bool bLongRange = false;
+	// Prefer long range weapons more heavily if we don't have an SMG/AR2.
+	const float flLongRangeRange = 576.0f;
+	if (IsRangeGreaterThan(threat->GetLastKnownPosition(), flLongRangeRange))
+	{
+		bLongRange = true;
+	}
+
 	CBaseHL2MPCombatWeapon* weapon = dynamic_cast<CBaseHL2MPCombatWeapon*>(GetActiveWeapon());
 
 	if (weapon)
 	{
 		// TODO(misyl): SMG1, AR2, Grenades here?
 		// you got it!
-		if (FClassnameIs(weapon, "weapon_frag"))
+		if (FClassnameIs(weapon, "weapon_frag") && bLongRange)
 		{
 			if (GetAmmoCount(weapon->GetPrimaryAmmoType()) > 0)
 			{
 				PressFireButton();
 			}
 		}
-		else if (FClassnameIs(weapon, "weapon_ar2") || FClassnameIs(weapon, "weapon_smg1"))
+		else if ((FClassnameIs(weapon, "weapon_ar2") || FClassnameIs(weapon, "weapon_smg1")) && bLongRange)
 		{
 			if (GetAmmoCount(weapon->GetSecondaryAmmoType()) > 0)
 			{
 				PressAltFireButton();
 			}
 		}
-		else if (FClassnameIs(weapon, "weapon_shotgun"))
+		else if (FClassnameIs(weapon, "weapon_shotgun") && (GetDifficulty() > CHL2MPBot::DifficultyType::NORMAL))
 		{
 			if (GetAmmoCount(weapon->GetPrimaryAmmoType()) >= 2)
 			{
