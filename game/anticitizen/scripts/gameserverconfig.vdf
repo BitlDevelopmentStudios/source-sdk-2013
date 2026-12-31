@@ -147,6 +147,17 @@
 		}
 	}
 	
+	"player_old_armor"
+	{
+		"name" "Freeman HL1 Armor"
+		"type" "enumeration"
+		"list"
+		{
+			"0" "Disabled"
+			"1" "Enabled"
+		}
+	}
+	
 	"sv_freeman_usenewsuitlines"
 	{
 		"name" "Use New Suit Lines"

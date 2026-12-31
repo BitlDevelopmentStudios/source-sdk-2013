@@ -194,6 +194,13 @@ DESCRIPTION SERVER_OPTIONS
 		{ "0" }
 	}
 	
+	"player_old_armor"
+	{
+		"#anticitizen_freeman_hl1armor"
+		{ BOOL }
+		{ "0" }
+	}
+	
 	"sv_freeman_usenewsuitlines"
 	{
 		"#anticitizen_freeman_newhevlines"
