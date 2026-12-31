@@ -2024,6 +2024,19 @@ float CHL2MPRules::GetMapRemainingTime()
 	return timeleft;
 }
 
+#ifndef CLIENT_DLL
+float CHL2MPRules::FlPlayerFallDamage(CBasePlayer* pPlayer)
+{
+	CHL2MP_Player* pHL2MPPlayer = ToHL2MPPlayer(pPlayer);
+
+	if (pHL2MPPlayer->GetPlayerClass() == CLS_COMBINE_ASSASSIN)
+	{
+		return 0;
+	}
+
+	return BaseClass::FlPlayerFallDamage(pPlayer);
+}
+#endif
 
 //-----------------------------------------------------------------------------
 // Purpose: 

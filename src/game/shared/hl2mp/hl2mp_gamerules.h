@@ -236,6 +236,7 @@ public:
 #ifndef CLIENT_DLL
 	int GetFreemanBulletsShot();
 	int GetPlayerBulletsShot(CHL2MP_Player* pPlayer);
+	virtual float FlPlayerFallDamage(CBasePlayer* pPlayer);
 #endif
 	
 private:
