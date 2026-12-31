@@ -2408,8 +2408,8 @@ Action< CHL2MPBot > *CHL2MPBot::OpportunisticallyUseWeaponAbilities( void )
 
 	bool bLongRange = false;
 	// Prefer long range weapons more heavily if we don't have an SMG/AR2.
-	const float flLongRangeRange = 450.0f;
-	if (IsRangeGreaterThan(threat->GetLastKnownPosition(), 576.0f))
+	const float flLongRangeRange = 576.0f;
+	if (IsRangeGreaterThan(threat->GetLastKnownPosition(), flLongRangeRange))
 	{
 		bLongRange = true;
 	}
