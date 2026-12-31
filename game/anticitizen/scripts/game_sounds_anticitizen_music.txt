@@ -1,8 +1,8 @@
 // ANTICITIZEN ONE
-"Anticitizen_CombineStinger"			// -2db
+"Anticitizen_CombineStingerRoundStart"			// -2db
 {
 	"channel"		"CHAN_STATIC"
-	"volume"		"0.950000"
+	"volume"		"0.5"
 	"pitch"			"100"
 
 	"soundlevel"	"0"
@@ -10,13 +10,57 @@
 	"wave"			"*#music/anticitizen_CombineStinger.mp3"
 }
 
-"Anticitizen_FreemanStinger"
+"Anticitizen_FreemanStingerRoundStart"
 {
 	"channel"		"CHAN_STATIC"
-	"volume"		"0.7"
+	"volume"		"0.5"
 	"pitch"			"100"
 
 	"soundlevel"	"0"
 
 	"wave"			"*#music/Anticitizen_FreemanStinger.mp3"	
+}
+
+"Anticitizen_CombineStingerWin"			// -2db
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"0.5"
+	"pitch"			"100"
+
+	"soundlevel"	"0"
+
+	"wave"			"*#music/HL2_song22_CombineTheme3.mp3"
+}
+
+"Anticitizen_FreemanStingerWin"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"0.5"
+	"pitch"			"100"
+
+	"soundlevel"	"0"
+
+	"wave"			"*#music/hl1_song11.mp3"	
+}
+
+"Anticitizen_CombineStingerLoss"			// 0db
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"0.5"
+	"pitch"			"100"
+
+	"soundlevel"	"0"
+
+	"wave"			"*#music/HL2_song28.mp3"
+}
+
+"Anticitizen_FreemanStingerLoss"			// 1db
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"0.5"
+	"pitch"			"100"
+
+	"soundlevel"	"0"
+
+	"wave"			"*#music/HL2_song23_SuitSong3.mp3"
 }

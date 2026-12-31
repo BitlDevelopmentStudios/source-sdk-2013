@@ -1023,12 +1023,12 @@ void CHL2MPRules::Announce(bool gameend)
 				if (pPlayer->GetTeamNumber() == TEAM_COMBINE)
 				{
 					announcerParams.m_pSoundName = "Announcer.RoundStart.Combine";
-					musicParams.m_pSoundName = "Anticitizen_CombineStinger";
+					musicParams.m_pSoundName = "Anticitizen_CombineStingerRoundStart";
 				}
 				else if (pPlayer->GetTeamNumber() == TEAM_FREEMAN)
 				{
 					announcerParams.m_pSoundName = "Announcer.RoundStart.Freeman";
-					musicParams.m_pSoundName = "Anticitizen_FreemanStinger";
+					musicParams.m_pSoundName = "Anticitizen_FreemanStingerRoundStart";
 				}
 
 				pPlayer->EmitSound(user, pPlayer->entindex(), announcerParams);
@@ -1076,11 +1076,12 @@ void CHL2MPRules::Announce(bool gameend)
 					if (bCombineLost)
 					{
 						announcerParams.m_pSoundName = "Announcer.RoundEnd.Lose.Combine";
+						musicParams.m_pSoundName = "Anticitizen_CombineStingerLoss";
 					}
 					else
 					{
 						announcerParams.m_pSoundName = "Announcer.RoundEnd.Win.Combine";
-						musicParams.m_pSoundName = "Anticitizen_CombineStinger";
+						musicParams.m_pSoundName = "Anticitizen_CombineStingerWin";
 					}
 				}
 				else if (pPlayer->GetTeamNumber() == TEAM_FREEMAN)
@@ -1088,20 +1089,17 @@ void CHL2MPRules::Announce(bool gameend)
 					if (bFreemanLost)
 					{
 						announcerParams.m_pSoundName = "Announcer.RoundEnd.Lose.Freeman";
+						musicParams.m_pSoundName = "Anticitizen_FreemanStingerLoss";
 					}
 					else
 					{
 						announcerParams.m_pSoundName = "Announcer.RoundEnd.Win.Freeman";
-						musicParams.m_pSoundName = "Anticitizen_FreemanStinger";
+						musicParams.m_pSoundName = "Anticitizen_FreemanStingerWin";
 					}
 				}
 
 				pPlayer->EmitSound(user, pPlayer->entindex(), announcerParams);
-
-				if (musicParams.m_pSoundName && musicParams.m_pSoundName[0])
-				{
-					pPlayer->EmitSound(user, pPlayer->entindex(), musicParams.m_pSoundName);
-				}
+				pPlayer->EmitSound(user, pPlayer->entindex(), musicParams.m_pSoundName);
 			}
 		
 			m_bAnnouncedGameEnd = true;
@@ -2010,8 +2008,14 @@ void CHL2MPRules::Precache( void )
 	CBaseEntity::PrecacheScriptSound("Announcer.RoundEnd.Lose.Combine");
 	CBaseEntity::PrecacheScriptSound("Announcer.RoundEnd.Win.Combine");
 
-	CBaseEntity::PrecacheScriptSound("Anticitizen_CombineStinger");
-	CBaseEntity::PrecacheScriptSound("Anticitizen_FreemanStinger");
+	CBaseEntity::PrecacheScriptSound("Anticitizen_CombineStingerRoundStart");
+	CBaseEntity::PrecacheScriptSound("Anticitizen_FreemanStingerRoundStart");
+
+	CBaseEntity::PrecacheScriptSound("Anticitizen_CombineStingerWin");
+	CBaseEntity::PrecacheScriptSound("Anticitizen_FreemanStingerWin");
+
+	CBaseEntity::PrecacheScriptSound("Anticitizen_CombineStingerLoss");
+	CBaseEntity::PrecacheScriptSound("Anticitizen_FreemanStingerLoss");
 }
 
 #ifdef GAME_DLL
