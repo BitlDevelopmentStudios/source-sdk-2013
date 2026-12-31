@@ -2403,7 +2403,6 @@ Action< CHL2MPBot > *CHL2MPBot::OpportunisticallyUseWeaponAbilities( void )
 		return NULL;
 	}
 
-	//first off, use a dice roll if we're on Normal-Hard difficulty
 	m_opportunisticTimer.Start(RandomFloat(0.1f, 0.2f));
 
 	bool bLongRange = false;
