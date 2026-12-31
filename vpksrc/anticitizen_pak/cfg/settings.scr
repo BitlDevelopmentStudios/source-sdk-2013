@@ -183,6 +183,13 @@ DESCRIPTION SERVER_OPTIONS
 		{ "0" }
 	}
 	
+	"sv_determine_freeman_mode_mostdmg_ignorespectators"
+	{
+		"#anticitizen_determine_freeman_mode_ignorespectators"
+		{ BOOL }
+		{ "1" }
+	}
+	
 	"sv_freemanroundlimit"
 	{
 		"#anticitizen_max_rounds_freeman"

@@ -78,6 +78,8 @@ ConVar sv_lowpriority_considermajority("sv_lowpriority_considermajority", "1", F
 
 ConVar sv_determine_freeman_mode("sv_determine_freeman_mode", "0", FCVAR_GAMEDLL | FCVAR_NOTIFY, "0 - The player with the most damage becomes Freeman. 1 - The player who kills Freeman becomes Freeman.  2 - The next Freeman player is randomized every time the round ends.");
 
+ConVar sv_determine_freeman_mode_mostdmg_ignorespectators("sv_determine_freeman_mode_mostdmg_ignorespectators", "1", FCVAR_GAMEDLL | FCVAR_NOTIFY);
+
 extern ConVar mp_chattime;
 
 extern CBaseEntity	 *g_pLastCombineSpawn;
@@ -642,6 +644,12 @@ void CHL2MPRules::DetermineFreemanByDamageCount()
 
 		if (!pPlayer)
 			continue;
+
+		if (sv_determine_freeman_mode_mostdmg_ignorespectators.GetBool() && pPlayer->GetTeamNumber() == TEAM_SPECTATOR)
+		{
+			DevMsg("Ignoring %i at %i DMG...\n", vecPlayerScores[i].m_idPlayerID.GetAccountID(), vecPlayerScores[i].m_iScore);
+			continue;
+		}
 
 		if (highestScore.m_iScore > 0)
 		{

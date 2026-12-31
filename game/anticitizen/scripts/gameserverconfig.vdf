@@ -136,6 +136,17 @@
 		}
 	}
 	
+	"sv_determine_freeman_mode_mostdmg_ignorespectators"
+	{
+		"name" "Most Damage: Ignore Spectators"
+		"type" "enumeration"
+		"list"
+		{
+			"0" "Disabled"
+			"1" "Enabled"
+		}
+	}
+	
 	"sv_freemanroundlimit"
 	{
 		"name"	"Concecutive Freeman Rounds By Same Player"

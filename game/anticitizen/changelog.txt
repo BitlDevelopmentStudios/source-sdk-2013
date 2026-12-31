@@ -1,6 +1,6 @@
 Early Access Build v2:
 - Rewrote the gameinfo.txt to not have any appid mounting, enabling ANTICITIZEN ONE to be more stable when launching via Steam and for greater compatibility with Source SDK tools.
-- Gordon now only uses normal HEV chargers by default.
+- Gordon now only uses normal HEV chargers by default and has the default 100 armor.
 - Restored Sniper Rifle textures and particle effects.
 - Turret placement holograms are now only visible to Combine teammates.
 - Improved the look of the Multiplayer Options menu.
@@ -10,6 +10,7 @@ Early Access Build v2:
 - Fixed a bug where if a player joins if the last Combine player has 1 life, the game still thinks there is 1 player life left even though another player has joined.
 - Added a missing setting for Combine overlays.
 - The next player who becomes Freeman is now determined by having the most damage at the end of the round, instead of just killing Freeman.
+	- By default, this ignores spectators/players who lost all lives. To disable this, disable sv_determine_freeman_mode_mostdmg_ignorespectators.
 - Added a new ConVar for determining how the game selects Freeman: sv_determine_freeman_mode
 	- 0: The player with the most damage becomes Freeman (default). 
 	- 1: The player who kills Freeman becomes Freeman. 
