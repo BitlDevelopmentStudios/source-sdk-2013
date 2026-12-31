@@ -9,23 +9,37 @@
 
 CAnticitizen_FilePlayerClassInfo_t::CAnticitizen_FilePlayerClassInfo_t()
 {
+	iClassType = CLS_TYPE_NONE;
+	iSentenceVoice = VOICE_TYPE_NONE;
+	iHealth = 100;
+	iLives = -1;
 	bAllWeapons = false;
 	bSuit = false;
+	iSuitArmor = 0;
 	bADSWeapons = false;
 	bCanThrowGrenade = false;
+	bTwoHandedWeaponAnims = false;
 	// all classes can sprint for the moment.
 	bCanSprint = true;
 	bSilentFootsteps = false;
 	bOverlay = false;
+	bHasEyeEffect = false;
+	bNoFallDamage = false;
 	m_szCArmModel[0] = 0;
 	iCArmSkin = 0;
 	iMovementType = 0;
 	iClassType = CLS_TYPE_NONE;
 	flNormSpeed = DEFAULT_NORM_SPEED;
 	flSprintSpeed = DEFAULT_SPRINT_SPEED;
+	flADSSpeed = DEFAULT_ADS_SPEED;
 	szPrimaryWeapon[0] = 0;
 	szSecondaryWeapon[0] = 0;
 	szTertiaryWeapon[0] = 0;
+	iGrenades = 0;
+	iCombineBalls = 0;
+	iManhacks = 0;
+	iCrates = 0;
+	iTurret = 0;
 }
 
 void CAnticitizen_FilePlayerClassInfo_t::Parse(KeyValues* pKeyValuesData, const char* szClassName)
