@@ -44,7 +44,7 @@ Early Access Build v2:
 - Added player_old_armor as a server option.
 - Added mp_chattime as a server option.
 - Extended the wait time at the end of a round from 10 to 15.
-- Added music when the round starts.
+- Added music stingers.
 
 Early Access Build v1 Hotfix (attempt 2):
 - Fixed a bug where background maps load when launching through Steam by disabling Episodic content.
