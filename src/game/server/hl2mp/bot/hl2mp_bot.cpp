@@ -2381,11 +2381,15 @@ Action< CHL2MPBot > *CHL2MPBot::OpportunisticallyUseWeaponAbilities( void )
 	}
 
 	bool bLongRange = false;
+	bool bAltFireRange = false;
 	// Prefer long range weapons more heavily if we don't have an SMG/AR2.
-	const float flLongRangeRange = 576.0f;
-	if (IsRangeGreaterThan(threat->GetLastKnownPosition(), flLongRangeRange))
+	if (IsRangeGreaterThan(threat->GetLastKnownPosition(), 576.0f))
 	{
 		bLongRange = true;
+	}
+	else if (IsRangeGreaterThan(threat->GetLastKnownPosition(), 450.0f))
+	{
+		bAltFireRange = true;
 	}
 
 	CBaseHL2MPCombatWeapon* weapon = dynamic_cast<CBaseHL2MPCombatWeapon*>(GetActiveWeapon());
@@ -2401,7 +2405,7 @@ Action< CHL2MPBot > *CHL2MPBot::OpportunisticallyUseWeaponAbilities( void )
 				PressFireButton();
 			}
 		}
-		else if ((FClassnameIs(weapon, "weapon_ar2") || FClassnameIs(weapon, "weapon_smg1")) && bLongRange)
+		else if ((FClassnameIs(weapon, "weapon_ar2") || FClassnameIs(weapon, "weapon_smg1")) && bAltFireRange)
 		{
 			if (GetAmmoCount(weapon->GetSecondaryAmmoType()) > 0)
 			{
