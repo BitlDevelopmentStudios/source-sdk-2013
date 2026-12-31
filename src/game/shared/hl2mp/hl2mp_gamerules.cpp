@@ -1099,11 +1099,30 @@ void CHL2MPRules::Announce(bool gameend)
 				}
 
 				pPlayer->EmitSound(user, pPlayer->entindex(), announcerParams);
-				pPlayer->EmitSound(user, pPlayer->entindex(), musicParams.m_pSoundName);
+				pPlayer->EmitSound(user, pPlayer->entindex(), musicParams);
 			}
 		
 			m_bAnnouncedGameEnd = true;
 		}
+	}
+#endif
+}
+
+void CHL2MPRules::StopAnnounceEndMusic()
+{
+#ifndef CLIENT_DLL
+	for (int i = 0; i < MAX_PLAYERS; i++)
+	{
+		CHL2MP_Player* pPlayer = ToHL2MPPlayer(UTIL_PlayerByIndex(i));
+
+		if (!pPlayer)
+			continue;
+
+		// really hacky...
+		pPlayer->StopSound("Anticitizen_CombineStingerLoss");
+		pPlayer->StopSound("Anticitizen_CombineStingerWin");
+		pPlayer->StopSound("Anticitizen_FreemanStingerLoss");
+		pPlayer->StopSound("Anticitizen_FreemanStingerWin");
 	}
 #endif
 }
@@ -1209,6 +1228,7 @@ void CHL2MPRules::Think( void )
 				m_bJustEnded = false;
 			}
 
+			StopAnnounceEndMusic();
 			LeaveIntermission();
 
 			if (m_bHasMinPlayersToStart)

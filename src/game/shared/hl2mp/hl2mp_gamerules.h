@@ -231,6 +231,7 @@ public:
 	int GetTimerState() { return m_iTimerType; }
 
 	void Announce(bool gameend = false);
+	void StopAnnounceEndMusic();
 	void AwardGameEndAchievements();
 #ifndef CLIENT_DLL
 	int GetFreemanBulletsShot();
