@@ -21,6 +21,7 @@ PlayerClassDatafile
 	"SilentFootsteps"	"1"
 	"CombineOverlay"	"1"
 	"HasEyeEffect"		"1"
+	"NoFallDamage"		"1"
 
 	"MovementType"		"2"
 	

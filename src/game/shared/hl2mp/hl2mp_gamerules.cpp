@@ -2029,9 +2029,14 @@ float CHL2MPRules::FlPlayerFallDamage(CBasePlayer* pPlayer)
 {
 	CHL2MP_Player* pHL2MPPlayer = ToHL2MPPlayer(pPlayer);
 
-	if (pHL2MPPlayer->GetPlayerClass() == CLS_COMBINE_ASSASSIN)
+	if (pHL2MPPlayer->GetPlayerClass() > CLS_INVALID)
 	{
-		return 0;
+		const CAnticitizen_FilePlayerClassInfo_t& pPlayerClassInfo = pHL2MPPlayer->GetPlayerClassInfo();
+
+		if (pPlayerClassInfo.bNoFallDamage)
+		{
+			return 0;
+		}
 	}
 
 	return BaseClass::FlPlayerFallDamage(pPlayer);

@@ -105,6 +105,7 @@ public:
 	bool					bTwoHandedWeaponAnims;
 	bool					bOverlay;
 	bool					bHasEyeEffect;
+	bool					bNoFallDamage;
 
 	float					flNormSpeed;
 	float					flSprintSpeed;

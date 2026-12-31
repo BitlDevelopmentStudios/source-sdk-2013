@@ -62,6 +62,7 @@ void CAnticitizen_FilePlayerClassInfo_t::Parse(KeyValues* pKeyValuesData, const 
 	bSilentFootsteps = pKeyValuesData->GetBool("SilentFootsteps");
 	bOverlay = pKeyValuesData->GetBool("CombineOverlay");
 	bHasEyeEffect = pKeyValuesData->GetBool("HasEyeEffect");
+	bNoFallDamage = pKeyValuesData->GetBool("NoFallDamage");
 	flNormSpeed = pKeyValuesData->GetFloat("Speed", DEFAULT_NORM_SPEED);
 	flSprintSpeed = pKeyValuesData->GetFloat("SprintSpeed", DEFAULT_SPRINT_SPEED);
 	flADSSpeed = pKeyValuesData->GetFloat("ADSSpeed", DEFAULT_ADS_SPEED);
