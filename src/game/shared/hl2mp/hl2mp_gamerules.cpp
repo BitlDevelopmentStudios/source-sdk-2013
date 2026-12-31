@@ -52,8 +52,19 @@ ConVar sv_report_client_settings("sv_report_client_settings", "0", FCVAR_GAMEDLL
 
 ConVar sv_minplayerstostart("sv_minplayerstostart", "2", FCVAR_GAMEDLL | FCVAR_NOTIFY);
 
-ConVar sv_startwaitime("sv_startwaitime", "30", FCVAR_GAMEDLL | FCVAR_NOTIFY);
-ConVar sv_startplaywaitime("sv_startplaywaitime", "5", FCVAR_GAMEDLL | FCVAR_NOTIFY);
+ConVar sv_startwaitime("sv_startwaitime", 
+	"30", 
+	FCVAR_GAMEDLL | FCVAR_NOTIFY, 
+	"", 
+	true, 1,
+	true, 120);
+
+ConVar sv_startplaywaitime("sv_startplaywaitime", 
+	"5", 
+	FCVAR_GAMEDLL | FCVAR_NOTIFY, 
+	"",
+	true, 1,
+	true, 120);
 
 ConVar sv_freemanroundlimit("sv_freemanroundlimit", "2", FCVAR_GAMEDLL | FCVAR_NOTIFY);
 
@@ -1005,18 +1016,23 @@ void CHL2MPRules::Announce(bool gameend)
 
 				CSingleUserRecipientFilter user(pPlayer);
 				user.UsePredictionRules();
-				EmitSound_t params;
+
+				EmitSound_t announcerParams;
+				EmitSound_t musicParams;
 
 				if (pPlayer->GetTeamNumber() == TEAM_COMBINE)
 				{
-					params.m_pSoundName = "Announcer.RoundStart.Combine";
+					announcerParams.m_pSoundName = "Announcer.RoundStart.Combine";
+					musicParams.m_pSoundName = "Anticitizen_CombineStinger";
 				}
 				else if (pPlayer->GetTeamNumber() == TEAM_FREEMAN)
 				{
-					params.m_pSoundName = "Announcer.RoundStart.Freeman";
+					announcerParams.m_pSoundName = "Announcer.RoundStart.Freeman";
+					musicParams.m_pSoundName = "Anticitizen_FreemanStinger";
 				}
 
-				pPlayer->EmitSound(user, pPlayer->entindex(), params);
+				pPlayer->EmitSound(user, pPlayer->entindex(), announcerParams);
+				pPlayer->EmitSound(user, pPlayer->entindex(), musicParams);
 			}
 
 			m_bAnnouncedGameStart = true;
@@ -1052,32 +1068,40 @@ void CHL2MPRules::Announce(bool gameend)
 
 				CSingleUserRecipientFilter user(pPlayer);
 				user.UsePredictionRules();
-				EmitSound_t params;
+				EmitSound_t announcerParams;
+				EmitSound_t musicParams;
 
 				if (pPlayer->GetTeamNumber() == TEAM_COMBINE)
 				{
 					if (bCombineLost)
 					{
-						params.m_pSoundName = "Announcer.RoundEnd.Lose.Combine";
+						announcerParams.m_pSoundName = "Announcer.RoundEnd.Lose.Combine";
 					}
 					else
 					{
-						params.m_pSoundName = "Announcer.RoundEnd.Win.Combine";
+						announcerParams.m_pSoundName = "Announcer.RoundEnd.Win.Combine";
+						musicParams.m_pSoundName = "Anticitizen_CombineStinger";
 					}
 				}
 				else if (pPlayer->GetTeamNumber() == TEAM_FREEMAN)
 				{
 					if (bFreemanLost)
 					{
-						params.m_pSoundName = "Announcer.RoundEnd.Lose.Freeman";
+						announcerParams.m_pSoundName = "Announcer.RoundEnd.Lose.Freeman";
 					}
 					else
 					{
-						params.m_pSoundName = "Announcer.RoundEnd.Win.Freeman";
+						announcerParams.m_pSoundName = "Announcer.RoundEnd.Win.Freeman";
+						musicParams.m_pSoundName = "Anticitizen_FreemanStinger";
 					}
 				}
 
-				pPlayer->EmitSound(user, pPlayer->entindex(), params);
+				pPlayer->EmitSound(user, pPlayer->entindex(), announcerParams);
+
+				if (musicParams.m_pSoundName && musicParams.m_pSoundName[0])
+				{
+					pPlayer->EmitSound(user, pPlayer->entindex(), musicParams.m_pSoundName);
+				}
 			}
 		
 			m_bAnnouncedGameEnd = true;
@@ -1985,6 +2009,9 @@ void CHL2MPRules::Precache( void )
 	CBaseEntity::PrecacheScriptSound("Announcer.RoundEnd.Win.Freeman");
 	CBaseEntity::PrecacheScriptSound("Announcer.RoundEnd.Lose.Combine");
 	CBaseEntity::PrecacheScriptSound("Announcer.RoundEnd.Win.Combine");
+
+	CBaseEntity::PrecacheScriptSound("Anticitizen_CombineStinger");
+	CBaseEntity::PrecacheScriptSound("Anticitizen_FreemanStinger");
 }
 
 #ifdef GAME_DLL

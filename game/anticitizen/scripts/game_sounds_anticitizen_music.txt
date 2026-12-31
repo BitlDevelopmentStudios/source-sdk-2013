@@ -1,0 +1,22 @@
+// ANTICITIZEN ONE
+"Anticitizen_CombineStinger"			// -2db
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"0.950000"
+	"pitch"			"100"
+
+	"soundlevel"	"0"
+
+	"wave"			"*#music/anticitizen_CombineStinger.mp3"
+}
+
+"Anticitizen_FreemanStinger"
+{
+	"channel"		"CHAN_STATIC"
+	"volume"		"0.7"
+	"pitch"			"100"
+
+	"soundlevel"	"0"
+
+	"wave"			"*#music/Anticitizen_FreemanStinger.mp3"	
+}

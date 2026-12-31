@@ -91,15 +91,22 @@ DESCRIPTION SERVER_OPTIONS
 	"sv_startwaitime"
 	{
 		"#anticitizen_waitime_round"
-		{ NUMBER 0 9999 }
+		{ NUMBER 1 120 }
 		{ "30" }
 	}
 	
 	"sv_startplaywaitime"
 	{
 		"#anticitizen_waitime_start"
-		{ NUMBER 0 9999 }
+		{ NUMBER 1 120 }
 		{ "5" }
+	}
+	
+	"mp_chattime"
+	{
+		"#anticitizen_waitime_end"
+		{ NUMBER 1 120 }
+		{ "15" }
 	}
 	
 	"sv_roundlimit"

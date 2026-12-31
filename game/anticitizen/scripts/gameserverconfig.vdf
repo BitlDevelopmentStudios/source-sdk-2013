@@ -37,6 +37,12 @@
 		"type"	"string"
 	}
 	
+	"mp_chattime"
+	{
+		"name"	"End Round Wait Time"
+		"type"	"string"
+	}
+	
 	"sv_roundlimit"
 	{
 		"name"	"Round Limit"
