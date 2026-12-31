@@ -46,15 +46,6 @@ ActionResult< CHL2MPBot >	CHL2MPBotSniperPistolAttack::Update( CHL2MPBot *me, fl
 		iMinChargeLevel = SNIPER_CHARGE_LEVEL_TO_WAIT_FOR_HARD;
 	}
 
-	// toss a nade if we have one as a distraction!
-	if (me->GetDifficulty() >= CHL2MPBot::DifficultyType::NORMAL)
-	{
-		if ((me->GetAmmoCount("grenade") > 0) || (me->GetAmmoCount("Manhacks") > 0))
-		{
-			me->PressGrenadeButton();
-		}
-	}
-
 	if (me->GetAmmoCount(pSniperWeapon->GetPrimaryAmmoType()) >= iMinChargeLevel)
 	{
 		me->PopRequiredWeapon();
@@ -71,6 +62,21 @@ ActionResult< CHL2MPBot >	CHL2MPBotSniperPistolAttack::Update( CHL2MPBot *me, fl
 	}
 
 	me->PushRequiredWeapon(pPistolWeapon);
+
+	// even though the pistol is the required weapon, if we have any grenades we should use them if we're at a far distance.
+	if (me->GetDifficulty() >= CHL2MPBot::DifficultyType::NORMAL)
+	{
+		bool bGrenadeRange = false;
+		if (me->IsRangeGreaterThan(threat->GetLastKnownPosition(), 384.0f))
+		{
+			bGrenadeRange = true;
+		}
+
+		if (((me->GetAmmoCount("grenade") > 0) || (me->GetAmmoCount("Manhacks") > 0)) && bGrenadeRange)
+		{
+			me->PressGrenadeButton();
+		}
+	}
 
 	// actual head aiming is handled elsewhere
 
