@@ -2404,49 +2404,52 @@ Action< CHL2MPBot > *CHL2MPBot::OpportunisticallyUseWeaponAbilities( void )
 	}
 
 	//first off, use a dice roll if we're on Normal-Hard difficulty
-	bool bShouldBeOpportunistic = ((GetDifficulty() < CHL2MPBot::DifficultyType::EXPERT) ? (random->RandomInt(0, 2) == 1) : true);
+	m_opportunisticTimer.Start(RandomFloat(0.1f, 0.2f));
 
-	if (bShouldBeOpportunistic)
+	bool bLongRange = false;
+	// Prefer long range weapons more heavily if we don't have an SMG/AR2.
+	const float flLongRangeRange = 450.0f;
+	if (IsRangeGreaterThan(threat->GetLastKnownPosition(), 576.0f))
 	{
-		m_opportunisticTimer.Start(RandomFloat(0.1f, 0.2f));
+		bLongRange = true;
+	}
 
-		//first, can we throw grenades?
-		//we should use the grenade button!
-		if (!IsFreeman())
+	//first, can we throw grenades?
+	//we should use the grenade button!
+	if (!IsFreeman() && bLongRange)
+	{
+		if ((GetAmmoCount("grenade") > 0) || (GetAmmoCount("Manhacks") > 0))
 		{
-			if ((GetAmmoCount("grenade") > 0) || (GetAmmoCount("Manhacks") > 0))
+			PressGrenadeButton();
+			return NULL;
+		}
+	}
+
+	CBaseHL2MPCombatWeapon* weapon = dynamic_cast<CBaseHL2MPCombatWeapon*>(GetActiveWeapon());
+
+	if (weapon)
+	{
+		if ((GetClassType() >= CLS_TYPE_HIGH_TIER) && FClassnameIs(weapon, "weapon_ar2") && bLongRange)
+		{
+			if (GetAmmoCount(weapon->GetSecondaryAmmoType()) > 0)
 			{
-				PressGrenadeButton();
-				return NULL;
+				PressAltFireButton();
 			}
 		}
-
-		CBaseHL2MPCombatWeapon* weapon = dynamic_cast<CBaseHL2MPCombatWeapon*>(GetActiveWeapon());
-
-		if (weapon)
+		else if (IsFreeman())
 		{
-			if ((GetClassType() >= CLS_TYPE_HIGH_TIER) && FClassnameIs(weapon, "weapon_ar2"))
+			if (FClassnameIs(weapon, "weapon_smg1") && bLongRange)
 			{
 				if (GetAmmoCount(weapon->GetSecondaryAmmoType()) > 0)
 				{
 					PressAltFireButton();
 				}
 			}
-			else if (IsFreeman())
+			else if (FClassnameIs(weapon, "weapon_shotgun") && (GetDifficulty() > CHL2MPBot::DifficultyType::NORMAL))
 			{
-				if (FClassnameIs(weapon, "weapon_smg1"))
+				if (GetAmmoCount(weapon->GetPrimaryAmmoType()) >= 2)
 				{
-					if (GetAmmoCount(weapon->GetSecondaryAmmoType()) > 0)
-					{
-						PressAltFireButton();
-					}
-				}
-				else if (FClassnameIs(weapon, "weapon_shotgun"))
-				{
-					if (GetAmmoCount(weapon->GetPrimaryAmmoType()) >= 2)
-					{
-						PressAltFireButton();
-					}
+					PressAltFireButton();
 				}
 			}
 		}
