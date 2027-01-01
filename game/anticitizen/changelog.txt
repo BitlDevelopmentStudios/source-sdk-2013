@@ -66,6 +66,7 @@ Map Changes:
 - hunt_lighthouse:
 	- Added an additional fense.
 	- Added more Freeman spawns.
+	- Added additional health and suit charger locations.
 
 Early Access Build v1 Hotfix (attempt 2):
 - Fixed a bug where background maps load when launching through Steam by disabling Episodic content.
