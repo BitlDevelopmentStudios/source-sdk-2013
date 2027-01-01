@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "8873"
-	"mapversion" "46"
+	"mapversion" "47"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -149,7 +149,7 @@ bgimages_plus
 world
 {
 	"id" "1"
-	"mapversion" "46"
+	"mapversion" "47"
 	"classname" "worldspawn"
 	"comment" "Decompiled by BSPSource v1.4.6.1 from d2_coast_10"
 	"detailmaterial" "detail/detailsprites"
@@ -81266,7 +81266,7 @@ entity
 	"id" "245522"
 	"classname" "env_fog_controller"
 	"angles" "0 45 0"
-	"farz" "9216"
+	"farz" "-1"
 	"fogblend" "1"
 	"fogcolor" "150 163 167"
 	"fogcolor2" "180 197 191"
@@ -81274,7 +81274,7 @@ entity
 	"fogcolor_hdr" "145 156 161"
 	"fogdir" "1 0 0"
 	"fogenable" "1"
-	"fogend" "8192"
+	"fogend" "10000"
 	"fogmaxdensity" "1"
 	"fogradial" "1"
 	"fogstart" "500"
