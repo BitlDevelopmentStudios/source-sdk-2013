@@ -40,7 +40,6 @@ Early Access Build v2:
 - The secondary ammo HUD is now hidden for classes that can't use the secondary ammo on certain weapons.
 - Renamed the Overwatch Female Assassin to the Overwatch Assassin.
 - Simplified class bios.
-- Added a new achievement: λ - Become Gordon Freeman.
 - As Elites, you can no longer shoot energy balls when aiming down sights.
 - Added player_old_armor as a server option.
 - Added mp_chattime as a server option.
@@ -49,6 +48,10 @@ Early Access Build v2:
 - The Combine Assassin no longer takes fall damage.
 - Combine soldiers can now pick up ammo from dropped weapons.
 - You can now sprint when throwing grenades or Manhacks.
+New Achievements: 
+- λ - Become Gordon Freeman.
+- PROTECTION TEAM - Win a complete round with 3 other people from your Steam Friends list.
+- STABILIZATION TEAM - Win a complete round with 5 other people from your Steam Friends list.
 Map Changes:
 - hunt_prison:
 	- Added additional Combine spawns near Freeman's location.

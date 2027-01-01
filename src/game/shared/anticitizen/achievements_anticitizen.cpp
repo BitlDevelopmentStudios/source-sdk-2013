@@ -308,4 +308,59 @@ protected:
 	//earned through entity/s itself
 };
 DECLARE_ACHIEVEMENT(CAchievementSpawnAsFreeman, ACHIEVEMENT_ANTICITIZEN_SPAWN_AS_FREEMAN, "ANTICITIZEN_SPAWN_AS_FREEMAN", 10);
+
+class CAchievementFriend_Base : public CBaseAchievement
+{
+public:
+	virtual void Setup(int goal)
+	{
+		SetFlags(ACH_SAVE_GLOBAL);
+		SetGoal(1);
+		m_iFriendCount = goal;
+	}
+
+	virtual void ListenForEvents()
+	{
+		ListenForGameEvent("anticitizen_round_end");
+	}
+
+	void FireGameEvent_Internal(IGameEvent* event)
+	{
+		if (FStrEq(event->GetName(), "anticitizen_round_end"))
+		{
+			// Were we on the winning team?
+			int iTeam = event->GetInt("team");
+			if ((iTeam >= FIRST_GAME_TEAM) && (iTeam == GetLocalPlayerTeam()))
+			{
+				if (CalcPlayersOnFriendsList(m_iFriendCount, true))
+				{
+					AwardAchievement();
+				}
+			}
+		}
+	}
+
+private:
+	int m_iFriendCount;
+};
+
+class CAchievementCombinePlayGameFriendsLess : public CAchievementFriend_Base
+{
+public:
+	void Init()
+	{
+		Setup(3);
+	}
+};
+DECLARE_ACHIEVEMENT(CAchievementCombinePlayGameFriendsLess, ACHIEVEMENT_ANTICITIZEN_FRIENDS_LESS, "ANTICITIZEN_FRIENDS_LESS", 5);
+
+class CAchievementCombinePlayGameFriendsMore : public CAchievementFriend_Base
+{
+public:
+	void Init()
+	{
+		Setup(5);
+	}
+};
+DECLARE_ACHIEVEMENT(CAchievementCombinePlayGameFriendsMore, ACHIEVEMENT_ANTICITIZEN_FRIENDS_MORE, "ANTICITIZEN_FRIENDS_MORE", 5);
 #endif // GAME_DLL
