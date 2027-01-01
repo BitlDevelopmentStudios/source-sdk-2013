@@ -2430,9 +2430,10 @@ Action< CHL2MPBot > *CHL2MPBot::OpportunisticallyUseWeaponAbilities( void )
 			PressGrenadeButton();
 			return NULL;
 		}
-	}
 
-	ReleaseSprintButton();
+		// freeman can sprint while doing alt fires
+		ReleaseSprintButton();
+	}
 
 	CBaseHL2MPCombatWeapon* weapon = dynamic_cast<CBaseHL2MPCombatWeapon*>(GetActiveWeapon());
 
