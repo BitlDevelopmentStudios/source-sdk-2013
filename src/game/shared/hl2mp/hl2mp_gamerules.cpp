@@ -1356,6 +1356,8 @@ void CHL2MPRules::Think( void )
 					pPlayer->AddFlag(FL_NOTARGET);
 					//SHUT.
 					pPlayer->SentenceStop();
+					//pPlayer->SetSuitUpdate clearing should go here but freeman has a suit sound effect on spawn.
+					//pPlayer->SetSuitUpdate(NULL, false, 0);
 				}
 
 				m_bStrippedFlags = false;
@@ -1512,6 +1514,7 @@ void CHL2MPRules::GoToIntermission(void)
 		pPlayer->ToggleGlow(false);
 		//SHUT.
 		pPlayer->SentenceStop();
+		pPlayer->SetSuitUpdate(NULL, false, 0);
 	}
 
 	m_bStrippedFlags = false;
@@ -1541,6 +1544,7 @@ void CHL2MPRules::LeaveIntermission(void)
 		pPlayer->ToggleGlow(false);
 		//SHUT.
 		pPlayer->SentenceStop();
+		pPlayer->SetSuitUpdate(NULL, false, 0);
 	}
 #endif
 
