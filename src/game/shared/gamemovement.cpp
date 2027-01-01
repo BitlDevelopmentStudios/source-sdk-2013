@@ -2739,7 +2739,7 @@ int CGameMovement::TryPlayerMove( Vector *pFirstDest, trace_t *pFirstTrace, floa
 	allFraction = 0;
 	time_left = gpGlobals->frametime;   // Total time for this movement operation.
 
-	const bool bAllowWallbugs = (!VPhysicsUseRubikon() || sv_wallbug.GetBool());
+	const bool bAllowWallbugs = ( !VPhysicsUseRubikon() && sv_wallbug.GetBool() );
 	const bool bIsInAir = player->GetGroundEntity() == NULL;
 	const float flLen = Max( 1.0f, primal_velocity.Length() );
 
@@ -3356,7 +3356,7 @@ int CGameMovement::ClipVelocity( Vector& in, Vector& normal, Vector& out, float 
 	if (!angle)				// If the plane has no Z, it is vertical (wall/step)
 		blocked |= 0x02;	// 
 	
-	if ( !VPhysicsUseRubikon() || sv_wallbug.GetBool())
+	if ( !VPhysicsUseRubikon() && sv_wallbug.GetBool() )
 	{
 		// Determine how far along plane to slide based on incoming direction.
 		float flBlocked = DotProduct (in, normal);
