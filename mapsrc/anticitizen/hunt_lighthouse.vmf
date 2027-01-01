@@ -1,8 +1,8 @@
 versioninfo
 {
 	"editorversion" "400"
-	"editorbuild" "8871"
-	"mapversion" "44"
+	"editorbuild" "8873"
+	"mapversion" "46"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -74,7 +74,7 @@ viewsettings
 	"bSnapToGrid" "1"
 	"bShowGrid" "1"
 	"bShowLogicalGrid" "0"
-	"nGridSpacing" "64"
+	"nGridSpacing" "8"
 }
 palette_plus
 {
@@ -149,7 +149,7 @@ bgimages_plus
 world
 {
 	"id" "1"
-	"mapversion" "44"
+	"mapversion" "46"
 	"classname" "worldspawn"
 	"comment" "Decompiled by BSPSource v1.4.6.1 from d2_coast_10"
 	"detailmaterial" "detail/detailsprites"
@@ -81266,7 +81266,7 @@ entity
 	"id" "245522"
 	"classname" "env_fog_controller"
 	"angles" "0 45 0"
-	"farz" "-1"
+	"farz" "9216"
 	"fogblend" "1"
 	"fogcolor" "150 163 167"
 	"fogcolor2" "180 197 191"
@@ -81274,7 +81274,7 @@ entity
 	"fogcolor_hdr" "145 156 161"
 	"fogdir" "1 0 0"
 	"fogenable" "1"
-	"fogend" "10000"
+	"fogend" "8192"
 	"fogmaxdensity" "1"
 	"fogradial" "1"
 	"fogstart" "500"
@@ -193724,13 +193724,171 @@ entity
 		"logicalpos" "[6000 -5768]"
 	}
 }
+entity
+{
+	"id" "843606"
+	"classname" "func_detail"
+	solid
+	{
+		"id" "843607"
+		side
+		{
+			"id" "12480"
+			"plane" "(5059.79 -2241.12 958.882) (5055.21 -2241.24 958.882) (5055.21 -2241.24 990.882)"
+			vertices_plus
+			{
+				"v" "5059.79 -2241.12 958.882"
+				"v" "5055.21 -2241.24 958.882"
+				"v" "5055.21 -2241.24 990.882"
+				"v" "5059.78 -2241.12 990.882"
+			}
+			"material" "TOOLS/TOOLSNODRAW"
+			"uaxis" "[1 0.026177 0 36.7627] 0.25"
+			"vaxis" "[0 0 -1 -4.47046] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		side
+		{
+			"id" "12479"
+			"plane" "(5116.75 -1535.13 894.882) (5120.75 -1535.02 894.882) (5120.75 -1535.02 926.882)"
+			vertices_plus
+			{
+				"v" "5116.75 -1535.13 894.882"
+				"v" "5120.75 -1535.02 894.882"
+				"v" "5120.75 -1535.02 926.882"
+				"v" "5116.75 -1535.13 926.882"
+			}
+			"material" "TOOLS/TOOLSNODRAW"
+			"uaxis" "[-1 -0.026177 0 -36.7627] 0.25"
+			"vaxis" "[0 0 -1 -4.47046] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		side
+		{
+			"id" "12478"
+			"plane" "(5120.75 -1535.02 894.882) (5116.75 -1535.13 894.882) (5055.21 -2241.24 958.882)"
+			vertices_plus
+			{
+				"v" "5120.75 -1535.02 894.882"
+				"v" "5116.75 -1535.13 894.882"
+				"v" "5055.21 -2241.24 958.882"
+				"v" "5059.78 -2241.12 958.882"
+			}
+			"material" "TOOLS/TOOLSNODRAW"
+			"uaxis" "[-1 -0.026177 0 -36.7627] 0.25"
+			"vaxis" "[0.0260692 -0.995541 0.0904515 -17.8859] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		side
+		{
+			"id" "12477"
+			"plane" "(5059.79 -2241.12 990.882) (5055.21 -2241.24 990.882) (5116.75 -1535.13 926.882)"
+			vertices_plus
+			{
+				"v" "5059.79 -2241.12 990.882"
+				"v" "5055.21 -2241.24 990.882"
+				"v" "5116.75 -1535.13 926.882"
+				"v" "5120.75 -1535.02 926.882"
+			}
+			"material" "TOOLS/TOOLSNODRAW"
+			"uaxis" "[1 0.026177 0 36.7627] 0.25"
+			"vaxis" "[0.0260692 -0.995541 0.0904515 -17.8859] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		side
+		{
+			"id" "12476"
+			"plane" "(5120.75 -1535.02 926.882) (5120.75 -1535.02 894.882) (5059.78 -2241.12 958.882)"
+			vertices_plus
+			{
+				"v" "5120.75 -1535.02 926.882"
+				"v" "5120.75 -1535.02 894.882"
+				"v" "5059.78 -2241.12 958.882"
+				"v" "5059.78 -2241.12 990.882"
+			}
+			"material" "METAL/METALRAIL006A"
+			"uaxis" "[0.454326 0.887397 -0.0785 59.8448] 0.25"
+			"vaxis" "[-0.0357835 -0.0698606 -0.9969 -46.798] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		side
+		{
+			"id" "12475"
+			"plane" "(5055.21 -2241.24 990.882) (5055.21 -2241.24 958.882) (5116.75 -1535.13 894.882)"
+			vertices_plus
+			{
+				"v" "5055.21 -2241.24 990.882"
+				"v" "5055.21 -2241.24 958.882"
+				"v" "5116.75 -1535.13 894.882"
+				"v" "5116.75 -1535.13 926.882"
+			}
+			"material" "METAL/METALRAIL006A"
+			"uaxis" "[0.0260958 -0.996558 0.0785 -79.3928] 0.25"
+			"vaxis" "[0.00205489 -0.0784731 -0.9969 -121.012] 0.25"
+			"rotation" "0"
+			"lightmapscale" "16"
+			"smoothing_groups" "0"
+		}
+		editor
+		{
+			"color" "0 180 0"
+			"visgroupshown" "1"
+			"visgroupautoshown" "1"
+		}
+	}
+	editor
+	{
+		"color" "0 180 0"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[11000 1500]"
+	}
+}
+entity
+{
+	"id" "843695"
+	"classname" "info_player_freeman"
+	"angles" "0 -165 0"
+	"origin" "6252 -548 898.516"
+	editor
+	{
+		"color" "0 255 0"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 0]"
+	}
+}
+entity
+{
+	"id" "843701"
+	"classname" "info_player_freeman"
+	"angles" "0 105 0"
+	"origin" "4660 -964 899.867"
+	editor
+	{
+		"color" "0 255 0"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[0 500]"
+	}
+}
 cameras
 {
 	"activecamera" "0"
 	camera
 	{
-		"position" "[8302.6 1522.07 1047.6]"
-		"look" "[8085.44 1373.36 1006.86]"
+		"position" "[4652.26 -1037.78 1106.13]"
+		"look" "[4650.58 -917.706 868.405]"
 	}
 }
 cordons

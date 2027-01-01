@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "8873"
-	"mapversion" "60"
+	"mapversion" "66"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -107,7 +107,7 @@ bgimages_plus
 world
 {
 	"id" "1"
-	"mapversion" "60"
+	"mapversion" "66"
 	"classname" "worldspawn"
 	"comment" "Decompiled by BSPSource v1.4.6.1 from d2_prison_01"
 	"detailmaterial" "detail/detailsprites"
@@ -63658,16 +63658,16 @@ world
 		side
 		{
 			"id" "8617"
-			"plane" "(4558.42 -3714.93 1408) (4558.42 -3704.93 1408) (4582.42 -3704.93 1408)"
+			"plane" "(4622.42 -3714.93 1408) (4622.42 -3704.93 1408) (4646.42 -3704.93 1408)"
 			vertices_plus
 			{
-				"v" "4558.42 -3714.93 1408"
-				"v" "4558.42 -3704.93 1408"
-				"v" "4582.42 -3704.93 1408"
-				"v" "4582.42 -3714.93 1408"
+				"v" "4622.42 -3714.93 1408"
+				"v" "4622.42 -3704.93 1408"
+				"v" "4646.42 -3704.93 1408"
+				"v" "4646.42 -3714.93 1408"
 			}
 			"material" "TOOLS/TOOLSCLIP"
-			"uaxis" "[1 0 0 22.3262] 0.25"
+			"uaxis" "[1 0 0 -41.6738] 0.25"
 			"vaxis" "[0 -1 0 60.2861] 0.25"
 			"rotation" "0"
 			"lightmapscale" "16"
@@ -63676,16 +63676,16 @@ world
 		side
 		{
 			"id" "8616"
-			"plane" "(4558.42 -3704.93 1280) (4558.42 -3714.93 1280) (4582.42 -3714.93 1280)"
+			"plane" "(4622.42 -3704.93 1280) (4622.42 -3714.93 1280) (4646.42 -3714.93 1280)"
 			vertices_plus
 			{
-				"v" "4558.42 -3704.93 1280"
-				"v" "4558.42 -3714.93 1280"
-				"v" "4582.42 -3714.93 1280"
-				"v" "4582.42 -3704.93 1280"
+				"v" "4622.42 -3704.93 1280"
+				"v" "4622.42 -3714.93 1280"
+				"v" "4646.42 -3714.93 1280"
+				"v" "4646.42 -3704.93 1280"
 			}
 			"material" "TOOLS/TOOLSCLIP"
-			"uaxis" "[-1 0 0 -22.3262] 0.25"
+			"uaxis" "[-1 0 0 41.6738] 0.25"
 			"vaxis" "[0 -1 0 60.2861] 0.25"
 			"rotation" "0"
 			"lightmapscale" "16"
@@ -63694,13 +63694,13 @@ world
 		side
 		{
 			"id" "8615"
-			"plane" "(4558.42 -3714.93 1280) (4558.42 -3704.93 1280) (4558.42 -3704.93 1408)"
+			"plane" "(4622.42 -3714.93 1280) (4622.42 -3704.93 1280) (4622.42 -3704.93 1408)"
 			vertices_plus
 			{
-				"v" "4558.42 -3714.93 1280"
-				"v" "4558.42 -3704.93 1280"
-				"v" "4558.42 -3704.93 1408"
-				"v" "4558.42 -3714.93 1408"
+				"v" "4622.42 -3714.93 1280"
+				"v" "4622.42 -3704.93 1280"
+				"v" "4622.42 -3704.93 1408"
+				"v" "4622.42 -3714.93 1408"
 			}
 			"material" "TOOLS/TOOLSCLIP"
 			"uaxis" "[0 -1 0 60.2861] 0.25"
@@ -63712,13 +63712,13 @@ world
 		side
 		{
 			"id" "8614"
-			"plane" "(4582.42 -3704.93 1280) (4582.42 -3714.93 1280) (4582.42 -3714.93 1408)"
+			"plane" "(4646.42 -3704.93 1280) (4646.42 -3714.93 1280) (4646.42 -3714.93 1408)"
 			vertices_plus
 			{
-				"v" "4582.42 -3704.93 1280"
-				"v" "4582.42 -3714.93 1280"
-				"v" "4582.42 -3714.93 1408"
-				"v" "4582.42 -3704.93 1408"
+				"v" "4646.42 -3704.93 1280"
+				"v" "4646.42 -3714.93 1280"
+				"v" "4646.42 -3714.93 1408"
+				"v" "4646.42 -3704.93 1408"
 			}
 			"material" "TOOLS/TOOLSCLIP"
 			"uaxis" "[0 1 0 -60.2861] 0.25"
@@ -63730,16 +63730,16 @@ world
 		side
 		{
 			"id" "8613"
-			"plane" "(4558.42 -3704.93 1280) (4582.42 -3704.93 1280) (4582.42 -3704.93 1408)"
+			"plane" "(4622.42 -3704.93 1280) (4646.42 -3704.93 1280) (4646.42 -3704.93 1408)"
 			vertices_plus
 			{
-				"v" "4558.42 -3704.93 1280"
-				"v" "4582.42 -3704.93 1280"
-				"v" "4582.42 -3704.93 1408"
-				"v" "4558.42 -3704.93 1408"
+				"v" "4622.42 -3704.93 1280"
+				"v" "4646.42 -3704.93 1280"
+				"v" "4646.42 -3704.93 1408"
+				"v" "4622.42 -3704.93 1408"
 			}
 			"material" "TOOLS/TOOLSCLIP"
-			"uaxis" "[-1 0 0 -22.3262] 0.25"
+			"uaxis" "[-1 0 0 41.6738] 0.25"
 			"vaxis" "[0 0 -1 0] 0.25"
 			"rotation" "0"
 			"lightmapscale" "16"
@@ -63748,16 +63748,16 @@ world
 		side
 		{
 			"id" "8612"
-			"plane" "(4582.42 -3714.93 1280) (4558.42 -3714.93 1280) (4558.42 -3714.93 1408)"
+			"plane" "(4646.42 -3714.93 1280) (4622.42 -3714.93 1280) (4622.42 -3714.93 1408)"
 			vertices_plus
 			{
-				"v" "4582.42 -3714.93 1280"
-				"v" "4558.42 -3714.93 1280"
-				"v" "4558.42 -3714.93 1408"
-				"v" "4582.42 -3714.93 1408"
+				"v" "4646.42 -3714.93 1280"
+				"v" "4622.42 -3714.93 1280"
+				"v" "4622.42 -3714.93 1408"
+				"v" "4646.42 -3714.93 1408"
 			}
 			"material" "TOOLS/TOOLSCLIP"
-			"uaxis" "[1 0 0 22.3262] 0.25"
+			"uaxis" "[1 0 0 -41.6738] 0.25"
 			"vaxis" "[0 0 -1 0] 0.25"
 			"rotation" "0"
 			"lightmapscale" "16"
@@ -63786,7 +63786,7 @@ entity
 {
 	"id" "536927"
 	"classname" "info_ladder_dismount"
-	"origin" "4570.42 -3692.93 1408"
+	"origin" "4634.42 -3692.93 1408"
 	editor
 	{
 		"color" "136 109 0"
@@ -63800,10 +63800,10 @@ entity
 {
 	"id" "536917"
 	"classname" "func_useableladder"
-	"origin" "4570.42 -3734.93 1344"
-	"point0" "4570.42 -3734.93 1408"
-	"point1" "4570.42 -3734.93 1280"
-	"origin" "4570.42 -3734.93 1344"
+	"origin" "4634.42 -3734.93 1344"
+	"point0" "4634.42 -3734.93 1408"
+	"point1" "4634.42 -3734.93 1280"
+	"origin" "4634.42 -3734.93 1344"
 	editor
 	{
 		"color" "136 109 0"
@@ -63817,7 +63817,7 @@ entity
 {
 	"id" "536925"
 	"classname" "info_ladder_dismount"
-	"origin" "4532.42 -3734.93 1280"
+	"origin" "4596.42 -3734.93 1280"
 	editor
 	{
 		"color" "136 109 0"
@@ -63831,7 +63831,7 @@ entity
 {
 	"id" "536921"
 	"classname" "info_ladder_dismount"
-	"origin" "4570.42 -3772.93 1280"
+	"origin" "4634.42 -3772.93 1280"
 	editor
 	{
 		"color" "136 109 0"
@@ -63845,7 +63845,7 @@ entity
 {
 	"id" "536923"
 	"classname" "info_ladder_dismount"
-	"origin" "4608.42 -3734.93 1280"
+	"origin" "4672.42 -3734.93 1280"
 	editor
 	{
 		"color" "136 109 0"
@@ -63859,7 +63859,7 @@ entity
 {
 	"id" "536929"
 	"classname" "prop_static"
-	"angles" "0 270 0"
+	"angles" "0 -90 0"
 	"disableselfshadowing" "0"
 	"disableshadows" "0"
 	"disablevertexlighting" "0"
@@ -63875,7 +63875,7 @@ entity
 	"screenspacefade" "0"
 	"skin" "0"
 	"solid" "6"
-	"origin" "4570.42 -3704.93 1280"
+	"origin" "4634.42 -3704.93 1280"
 	editor
 	{
 		"color" "136 109 0"
@@ -68963,7 +68963,7 @@ entity
 entity
 {
 	"id" "335367"
-	"classname" "prop_physics"
+	"classname" "prop_physics_respawnable"
 	"angles" "0 352 0"
 	"damagetoenablemotion" "0"
 	"Damagetype" "0"
@@ -68981,6 +68981,7 @@ entity
 	"pressuredelay" "0"
 	"renderamt" "255"
 	"rendercolor" "255 255 255"
+	"RespawnTime" "60"
 	"skin" "2"
 	"spawnflags" "0"
 	"origin" "3264 -3008 1416"
@@ -68995,7 +68996,7 @@ entity
 entity
 {
 	"id" "335376"
-	"classname" "prop_physics"
+	"classname" "prop_physics_respawnable"
 	"angles" "0 67 0"
 	"damagetoenablemotion" "0"
 	"Damagetype" "0"
@@ -69013,6 +69014,7 @@ entity
 	"pressuredelay" "0"
 	"renderamt" "255"
 	"rendercolor" "255 255 255"
+	"RespawnTime" "60"
 	"skin" "2"
 	"spawnflags" "0"
 	"origin" "2576 -2152 1408"
@@ -69027,7 +69029,7 @@ entity
 entity
 {
 	"id" "335386"
-	"classname" "prop_physics"
+	"classname" "prop_physics_respawnable"
 	"angles" "0 97 0"
 	"damagetoenablemotion" "0"
 	"Damagetype" "0"
@@ -69045,6 +69047,7 @@ entity
 	"pressuredelay" "0"
 	"renderamt" "255"
 	"rendercolor" "255 255 255"
+	"RespawnTime" "60"
 	"skin" "2"
 	"spawnflags" "0"
 	"targetname" "barrel_6"
@@ -69060,7 +69063,7 @@ entity
 entity
 {
 	"id" "335394"
-	"classname" "prop_physics"
+	"classname" "prop_physics_respawnable"
 	"angles" "0 97 0"
 	"damagetoenablemotion" "0"
 	"Damagetype" "0"
@@ -69078,6 +69081,7 @@ entity
 	"pressuredelay" "0"
 	"renderamt" "255"
 	"rendercolor" "255 255 255"
+	"RespawnTime" "60"
 	"skin" "2"
 	"spawnflags" "0"
 	"targetname" "barrel_1"
@@ -69093,7 +69097,7 @@ entity
 entity
 {
 	"id" "335404"
-	"classname" "prop_physics"
+	"classname" "prop_physics_respawnable"
 	"angles" "0 142 0"
 	"damagetoenablemotion" "0"
 	"Damagetype" "0"
@@ -69111,6 +69115,7 @@ entity
 	"pressuredelay" "0"
 	"renderamt" "255"
 	"rendercolor" "255 255 255"
+	"RespawnTime" "60"
 	"skin" "2"
 	"spawnflags" "0"
 	"targetname" "barrel_2"
@@ -70656,7 +70661,7 @@ entity
 entity
 {
 	"id" "419830"
-	"classname" "prop_physics"
+	"classname" "prop_physics_respawnable"
 	"angles" "0 142 0"
 	"damagetoenablemotion" "0"
 	"Damagetype" "0"
@@ -70674,6 +70679,7 @@ entity
 	"pressuredelay" "0"
 	"renderamt" "255"
 	"rendercolor" "255 255 255"
+	"RespawnTime" "60"
 	"skin" "2"
 	"spawnflags" "0"
 	"targetname" "barrel_3"
@@ -70689,7 +70695,7 @@ entity
 entity
 {
 	"id" "419846"
-	"classname" "prop_physics"
+	"classname" "prop_physics_respawnable"
 	"angles" "0 97 0"
 	"damagetoenablemotion" "0"
 	"Damagetype" "0"
@@ -70707,6 +70713,7 @@ entity
 	"pressuredelay" "0"
 	"renderamt" "255"
 	"rendercolor" "255 255 255"
+	"RespawnTime" "60"
 	"skin" "2"
 	"spawnflags" "0"
 	"targetname" "barrel_4"
@@ -70722,7 +70729,7 @@ entity
 entity
 {
 	"id" "419862"
-	"classname" "prop_physics"
+	"classname" "prop_physics_respawnable"
 	"angles" "0 97 0"
 	"damagetoenablemotion" "0"
 	"Damagetype" "0"
@@ -70740,6 +70747,7 @@ entity
 	"pressuredelay" "0"
 	"renderamt" "255"
 	"rendercolor" "255 255 255"
+	"RespawnTime" "60"
 	"skin" "2"
 	"spawnflags" "0"
 	"targetname" "barrel_5"
@@ -131599,132 +131607,6 @@ entity
 }
 entity
 {
-	"id" "528143"
-	"classname" "info_player_combine"
-	"angles" "0 180 0"
-	"origin" "4157.87 -3200 1407.99"
-	editor
-	{
-		"color" "0 255 0"
-		"visgroupshown" "1"
-		"visgroupautoshown" "1"
-		"logicalpos" "[0 -9268]"
-	}
-}
-entity
-{
-	"id" "528153"
-	"classname" "info_player_combine"
-	"angles" "0 180 0"
-	"origin" "4095.41 -2944 1408.51"
-	editor
-	{
-		"color" "0 255 0"
-		"visgroupshown" "1"
-		"visgroupautoshown" "1"
-		"logicalpos" "[0 -9268]"
-	}
-}
-entity
-{
-	"id" "528155"
-	"classname" "info_player_combine"
-	"angles" "0 180 0"
-	"origin" "4089.53 -3072 1408.51"
-	editor
-	{
-		"color" "0 255 0"
-		"visgroupshown" "1"
-		"visgroupautoshown" "1"
-		"logicalpos" "[0 -9268]"
-	}
-}
-entity
-{
-	"id" "528157"
-	"classname" "info_player_combine"
-	"angles" "0 180 0"
-	"origin" "4091.07 -2816 1408.51"
-	editor
-	{
-		"color" "0 255 0"
-		"visgroupshown" "1"
-		"visgroupautoshown" "1"
-		"logicalpos" "[0 -9268]"
-	}
-}
-entity
-{
-	"id" "528159"
-	"classname" "info_player_combine"
-	"angles" "0 180 0"
-	"origin" "4093.87 -3264 1408.51"
-	editor
-	{
-		"color" "0 255 0"
-		"visgroupshown" "1"
-		"visgroupautoshown" "1"
-		"logicalpos" "[0 -9268]"
-	}
-}
-entity
-{
-	"id" "528169"
-	"classname" "info_player_combine"
-	"angles" "0 0 0"
-	"origin" "3227.36 -3232 1411.95"
-	editor
-	{
-		"color" "0 255 0"
-		"visgroupshown" "1"
-		"visgroupautoshown" "1"
-		"logicalpos" "[0 -9268]"
-	}
-}
-entity
-{
-	"id" "528171"
-	"classname" "info_player_combine"
-	"angles" "0 0 0"
-	"origin" "3233.24 -3104 1411.95"
-	editor
-	{
-		"color" "0 255 0"
-		"visgroupshown" "1"
-		"visgroupautoshown" "1"
-		"logicalpos" "[0 -9268]"
-	}
-}
-entity
-{
-	"id" "528173"
-	"classname" "info_player_combine"
-	"angles" "0 0 0"
-	"origin" "3231.7 -3360 1411.95"
-	editor
-	{
-		"color" "0 255 0"
-		"visgroupshown" "1"
-		"visgroupautoshown" "1"
-		"logicalpos" "[0 -9268]"
-	}
-}
-entity
-{
-	"id" "528175"
-	"classname" "info_player_combine"
-	"angles" "0 0 0"
-	"origin" "3228.9 -2912 1411.95"
-	editor
-	{
-		"color" "0 255 0"
-		"visgroupshown" "1"
-		"visgroupautoshown" "1"
-		"logicalpos" "[0 -9268]"
-	}
-}
-entity
-{
 	"id" "528029"
 	"classname" "info_player_combine"
 	"angles" "0 0 0"
@@ -131783,10 +131665,10 @@ entity
 {
 	"id" "528210"
 	"classname" "item_healthcharger"
-	"angles" "0 270 0"
+	"angles" "0 -90 0"
 	"fademindist" "-1"
 	"fadescale" "1"
-	"origin" "4800 -3439.96 1472"
+	"origin" "4687.86 -3439.92 1472"
 	editor
 	{
 		"color" "220 30 220"
@@ -131799,10 +131681,10 @@ entity
 {
 	"id" "528212"
 	"classname" "item_suitcharger"
-	"angles" "0 270 0"
+	"angles" "0 -90 0"
 	"fademindist" "-1"
 	"fadescale" "1"
-	"origin" "4720.44 -3439.95 1472"
+	"origin" "4608.3 -3439.91 1472"
 	editor
 	{
 		"color" "220 30 220"
@@ -132365,7 +132247,7 @@ entity
 entity
 {
 	"id" "531212"
-	"classname" "prop_physics"
+	"classname" "prop_physics_respawnable"
 	"angles" "-25.777 352.308 33.6046"
 	"damagetoenablemotion" "0"
 	"Damagetype" "0"
@@ -132383,6 +132265,7 @@ entity
 	"pressuredelay" "0"
 	"renderamt" "255"
 	"rendercolor" "255 255 255"
+	"RespawnTime" "60"
 	"skin" "2"
 	"spawnflags" "0"
 	"origin" "2970.07 -1310.8 1453.59"
@@ -132982,8 +132865,8 @@ entity
 {
 	"id" "538390"
 	"classname" "info_player_freeman"
-	"angles" "0 0 0"
-	"origin" "2912 -3520 1409"
+	"angles" "0 30 0"
+	"origin" "3136 -3584 1409"
 	editor
 	{
 		"color" "0 255 0"
@@ -133096,13 +132979,137 @@ entity
 		"logicalpos" "[0 500]"
 	}
 }
+entity
+{
+	"id" "540932"
+	"classname" "prop_physics"
+	"angles" "0 -80 0"
+	"damagetoenablemotion" "0"
+	"Damagetype" "0"
+	"ExplodeDamage" "0"
+	"ExplodeRadius" "0"
+	"fademaxdist" "1800"
+	"fademindist" "1400"
+	"fadescale" "1"
+	"inertiaScale" "1.0"
+	"massScale" "0"
+	"minhealthdmg" "0"
+	"model" "models/props_junk/wood_crate001a.mdl"
+	"modelscale" "1.0"
+	"physdamagescale" "1"
+	"pressuredelay" "0"
+	"renderamt" "255"
+	"rendercolor" "255 255 255"
+	"spawnflags" "0"
+	"origin" "4213.77 -3617.62 1472"
+	editor
+	{
+		"color" "220 30 220"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[3000 13000]"
+	}
+}
+entity
+{
+	"id" "540936"
+	"classname" "prop_physics"
+	"angles" "0 -150 0"
+	"damagetoenablemotion" "0"
+	"Damagetype" "0"
+	"ExplodeDamage" "0"
+	"ExplodeRadius" "0"
+	"fademaxdist" "1800"
+	"fademindist" "1400"
+	"fadescale" "1"
+	"inertiaScale" "1.0"
+	"massScale" "0"
+	"minhealthdmg" "0"
+	"model" "models/props_junk/wood_crate002a.mdl"
+	"modelscale" "1.0"
+	"physdamagescale" "1"
+	"pressuredelay" "0"
+	"renderamt" "255"
+	"rendercolor" "255 255 255"
+	"spawnflags" "0"
+	"origin" "4217.79 -3618.61 1432"
+	editor
+	{
+		"color" "220 30 220"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[3000 12500]"
+	}
+}
+entity
+{
+	"id" "541029"
+	"classname" "prop_physics"
+	"angles" "0 -165 0"
+	"damagetoenablemotion" "0"
+	"Damagetype" "0"
+	"ExplodeDamage" "0"
+	"ExplodeRadius" "0"
+	"fademaxdist" "1800"
+	"fademindist" "1400"
+	"fadescale" "1"
+	"inertiaScale" "1.0"
+	"massScale" "0"
+	"minhealthdmg" "0"
+	"model" "models/props_junk/wood_crate002a.mdl"
+	"modelscale" "1.0"
+	"physdamagescale" "1"
+	"pressuredelay" "0"
+	"renderamt" "255"
+	"rendercolor" "255 255 255"
+	"spawnflags" "0"
+	"origin" "4384.23 -3500.45 1432.05"
+	editor
+	{
+		"color" "220 30 220"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[3000 12500]"
+	}
+}
+entity
+{
+	"id" "541049"
+	"classname" "prop_physics"
+	"angles" "0 180 0"
+	"damagetoenablemotion" "0"
+	"Damagetype" "0"
+	"ExplodeDamage" "0"
+	"ExplodeRadius" "0"
+	"fademaxdist" "1800"
+	"fademindist" "1400"
+	"fadescale" "1"
+	"inertiaScale" "1.0"
+	"massScale" "0"
+	"minhealthdmg" "0"
+	"model" "models/props_junk/wood_crate002a.mdl"
+	"modelscale" "1.0"
+	"physdamagescale" "1"
+	"pressuredelay" "0"
+	"renderamt" "255"
+	"rendercolor" "255 255 255"
+	"spawnflags" "0"
+	"origin" "4383.16 -3499.57 1473.06"
+	editor
+	{
+		"color" "220 30 220"
+		"visgroupshown" "1"
+		"visgroupautoshown" "1"
+		"logicalpos" "[3000 12500]"
+	}
+}
 cameras
 {
 	"activecamera" "0"
 	camera
 	{
-		"position" "[3062.72 -1463.5 1595.75]"
-		"look" "[3073.06 -1216.83 1496.01]"
+		"position" "[4471.98 -3560.11 1508.62]"
+		"look" "[4259.6 -3423.24 1424.58]"
 	}
 	camera
 	{

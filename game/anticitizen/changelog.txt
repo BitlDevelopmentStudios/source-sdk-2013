@@ -53,13 +53,20 @@ Map Changes:
 - hunt_prison:
 	- Added additional Combine spawns near Freeman's location.
 	- Removed a cover spot where Freeman can hide near the chargers.
-	- Added an additional Freeman spawn.
+	- Added more Freeman spawns.
 	- Added an additional health and suit charger location.
 	- Moved some props.
-	- Added an additional path using a ladder.
+	- Added an additional path using a ladder near the chargers.
 	- Improved fog and z-clip plane.
+	- Added breakable cover near the ladder/chargers.
+	- Made explosive barrels respawnable.
+	- Removed some Combine spawns.
 - hunt_lockdown:
 	- The megacharger was nerfed from 200 armor to 150.
+- hunt_lighthouse:
+	- Added a z-clip plane for optimization.
+	- Added an additional fense.
+	- Added more Freeman spawns.
 
 Early Access Build v1 Hotfix (attempt 2):
 - Fixed a bug where background maps load when launching through Steam by disabling Episodic content.
