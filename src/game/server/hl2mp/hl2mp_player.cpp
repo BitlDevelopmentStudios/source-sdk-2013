@@ -939,13 +939,13 @@ bool CHL2MP_Player::BumpWeapon( CBaseCombatWeapon *pWeapon )
 	// Can I have this weapon type?
 	if (!IsAllowedToPickupWeapons())
 	{
-		if (bOwnsWeaponAlready != true)
+		if (!bOwnsWeaponAlready)
 		{
 			return false;
 		}
 	}
 
-	if ( bOwnsWeaponAlready == true ) 
+	if ( bOwnsWeaponAlready ) 
 	{
 		 //If we have room for the ammo, then "take" the weapon too.
 		 
