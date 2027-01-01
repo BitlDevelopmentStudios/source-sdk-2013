@@ -64,7 +64,6 @@ Map Changes:
 - hunt_lockdown:
 	- The megacharger was nerfed from 200 armor to 150.
 - hunt_lighthouse:
-	- Added a z-clip plane for optimization.
 	- Added an additional fense.
 	- Added more Freeman spawns.
 
