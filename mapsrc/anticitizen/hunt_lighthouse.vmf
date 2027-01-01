@@ -2,7 +2,7 @@ versioninfo
 {
 	"editorversion" "400"
 	"editorbuild" "8873"
-	"mapversion" "51"
+	"mapversion" "52"
 	"formatversion" "100"
 	"prefab" "0"
 }
@@ -149,7 +149,7 @@ bgimages_plus
 world
 {
 	"id" "1"
-	"mapversion" "51"
+	"mapversion" "52"
 	"classname" "worldspawn"
 	"comment" "Decompiled by BSPSource v1.4.6.1 from d2_coast_10"
 	"detailmaterial" "detail/detailsprites"
@@ -193960,7 +193960,7 @@ entity
 	"fademaxdist" "0"
 	"fademindist" "-1"
 	"fadescale" "1"
-	"origin" "8296 1768 1288"
+	"origin" "8296 1769.13 1280.13"
 	editor
 	{
 		"color" "220 30 220"
@@ -193992,8 +193992,8 @@ cameras
 	"activecamera" "0"
 	camera
 	{
-		"position" "[5683.69 -204.268 1071.4]"
-		"look" "[5897.92 -150.841 922.48]"
+		"position" "[8437.7 2187.47 1473.1]"
+		"look" "[8378.39 1956.42 1354.69]"
 	}
 }
 cordons
