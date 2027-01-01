@@ -2180,6 +2180,42 @@ void CBaseCombatCharacter::Weapon_Equip( CBaseCombatWeapon *pWeapon )
 	}
 }
 
+bool CBaseCombatCharacter::Weapon_EquipAmmoOnly_Single(CBaseCombatWeapon* pWeapon)
+{ 
+	if (!pWeapon)
+		return false;
+
+	// Just give the ammo from the clip
+	int	primaryGiven = (pWeapon->UsesClipsForAmmo1()) ? pWeapon->m_iClip1 : pWeapon->GetPrimaryAmmoCount();
+	int secondaryGiven = (pWeapon->UsesClipsForAmmo2()) ? pWeapon->m_iClip2 : pWeapon->GetSecondaryAmmoCount();
+
+	int takenPrimary = GiveAmmo(primaryGiven, pWeapon->m_iPrimaryAmmoType);
+	int takenSecondary = GiveAmmo(secondaryGiven, pWeapon->m_iSecondaryAmmoType);
+
+	if (pWeapon->UsesClipsForAmmo1())
+	{
+		pWeapon->m_iClip1 -= takenPrimary;
+	}
+	else
+	{
+		pWeapon->SetPrimaryAmmoCount(pWeapon->GetPrimaryAmmoCount() - takenPrimary);
+	}
+
+	if (pWeapon->UsesClipsForAmmo2())
+	{
+		pWeapon->m_iClip2 -= takenSecondary;
+	}
+	else
+	{
+		pWeapon->SetSecondaryAmmoCount(pWeapon->GetSecondaryAmmoCount() - takenSecondary);
+	}
+
+	//Only succeed if we've taken ammo from the weapon
+	if (takenPrimary > 0 || takenSecondary > 0)
+		return true;
+
+	return false;
+}
 
 //-----------------------------------------------------------------------------
 // Purpose:	Leaves weapon, giving only ammo to the character
@@ -2192,36 +2228,7 @@ bool CBaseCombatCharacter::Weapon_EquipAmmoOnly( CBaseCombatWeapon *pWeapon )
 	{
 		if ( m_hMyWeapons[i].Get() && FClassnameIs(m_hMyWeapons[i], pWeapon->GetClassname()) )
 		{
-			// Just give the ammo from the clip
-			int	primaryGiven	= (pWeapon->UsesClipsForAmmo1()) ? pWeapon->m_iClip1 : pWeapon->GetPrimaryAmmoCount();
-			int secondaryGiven	= (pWeapon->UsesClipsForAmmo2()) ? pWeapon->m_iClip2 : pWeapon->GetSecondaryAmmoCount();
-
-			int takenPrimary   = GiveAmmo( primaryGiven, pWeapon->m_iPrimaryAmmoType); 
-			int takenSecondary = GiveAmmo( secondaryGiven, pWeapon->m_iSecondaryAmmoType); 
-			
-			if( pWeapon->UsesClipsForAmmo1() )
-			{
-				pWeapon->m_iClip1 -= takenPrimary;
-			}
-			else
-			{
-				pWeapon->SetPrimaryAmmoCount( pWeapon->GetPrimaryAmmoCount() - takenPrimary );
-			}
-
-			if( pWeapon->UsesClipsForAmmo2() )
-			{
-				pWeapon->m_iClip2 -= takenSecondary;
-			}
-			else
-			{
-				pWeapon->SetSecondaryAmmoCount( pWeapon->GetSecondaryAmmoCount() - takenSecondary );
-			}
-			
-			//Only succeed if we've taken ammo from the weapon
-			if ( takenPrimary > 0 || takenSecondary > 0 )
-				return true;
-			
-			return false;
+			return Weapon_EquipAmmoOnly_Single(pWeapon);
 		}
 	}
 
