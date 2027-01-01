@@ -167,7 +167,7 @@ private:
 const char *GetModelName( CBaseEntity *pBaseEntity );
 
 #ifdef CLIENT_DLL
-bool CalcPlayersOnFriendsList( int iMinPlayers );
+bool CalcPlayersOnFriendsList(int iMinPlayers, bool bCheckSameTeam = false );
 bool CalcHasNumClanPlayers( int iClanTeammates );
 int	CalcPlayerCount();
 int	CalcTeammateCount();
