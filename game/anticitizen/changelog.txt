@@ -48,6 +48,7 @@ Early Access Build v2:
 - Added music stingers.
 - The Combine Assassin no longer takes fall damage.
 - Combine soldiers can now pick up ammo from dropped weapons.
+- You can now sprint when throwing grenades or Manhacks.
 Map Changes:
 - hunt_prison:
 	- Added additional Combine spawns near Freeman's location.

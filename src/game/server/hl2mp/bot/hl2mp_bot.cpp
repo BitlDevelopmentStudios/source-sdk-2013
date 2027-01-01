@@ -2390,7 +2390,6 @@ Action< CHL2MPBot > *CHL2MPBot::OpportunisticallyUseWeaponAbilities( void )
 	m_opportunisticTimer.Start(RandomFloat(0.1f, 0.2f));
 
 	ReleaseADSButton();
-	ReleaseSprintButton();
 
 	bool bIsEnemyInSight = false;
 
@@ -2432,6 +2431,8 @@ Action< CHL2MPBot > *CHL2MPBot::OpportunisticallyUseWeaponAbilities( void )
 			return NULL;
 		}
 	}
+
+	ReleaseSprintButton();
 
 	CBaseHL2MPCombatWeapon* weapon = dynamic_cast<CBaseHL2MPCombatWeapon*>(GetActiveWeapon());
 

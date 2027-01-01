@@ -690,7 +690,7 @@ void CHL2MP_Player::PostThink( void )
 
 		if (info.bCanThrowGrenade)
 		{
-			if ((m_nButtons & IN_GRENADE1) && !(m_nButtons & IN_SPEED))
+			if ((m_nButtons & IN_GRENADE1))
 			{
 				CBaseCombatWeapon* pFrag = Weapon_OwnsThisType("weapon_frag");
 
