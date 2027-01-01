@@ -910,10 +910,6 @@ bool CHL2MP_Player::BumpWeapon( CBaseCombatWeapon *pWeapon )
 {
 	CBaseCombatCharacter *pOwner = pWeapon->GetOwner();
 
-	// Can I have this weapon type?
-	if ( !IsAllowedToPickupWeapons() )
-		return false;
-
 	if ( pOwner || !Weapon_CanUse( pWeapon ) || !g_pGameRules->CanHavePlayerItem( this, pWeapon ) )
 	{
 		if ( gEvilImpulse101 )
@@ -929,15 +925,35 @@ bool CHL2MP_Player::BumpWeapon( CBaseCombatWeapon *pWeapon )
 		return false;
 	}
 
-	bool bOwnsWeaponAlready = !!Weapon_OwnsThisType( pWeapon->GetClassname(), pWeapon->GetSubType());
+	bool wepCheckOverride = false;
+	CBaseCombatWeapon* pDualPistols = Weapon_OwnsThisType("weapon_dualpistols", pWeapon->GetSubType());
+
+	if (pDualPistols)
+	{
+		if (pWeapon->GetPrimaryAmmoType() == pDualPistols->GetPrimaryAmmoType())
+			wepCheckOverride = true;
+	}
+
+	bool bOwnsWeaponAlready = (wepCheckOverride ? true : !!Weapon_OwnsThisType(pWeapon->GetClassname(), pWeapon->GetSubType()));
+
+	// Can I have this weapon type?
+	if (!IsAllowedToPickupWeapons())
+	{
+		if (bOwnsWeaponAlready != true)
+		{
+			return false;
+		}
+	}
 
 	if ( bOwnsWeaponAlready == true ) 
 	{
-		//If we have room for the ammo, then "take" the weapon too.
-		 if ( Weapon_EquipAmmoOnly( pWeapon ) )
+		 //If we have room for the ammo, then "take" the weapon too.
+		 
+		 bool bEquipAmmo = (wepCheckOverride ? Weapon_EquipAmmoOnly_Single(pWeapon) : Weapon_EquipAmmoOnly(pWeapon));
+
+		 if (bEquipAmmo)
 		 {
 			 pWeapon->CheckRespawn();
-
 			 UTIL_Remove( pWeapon );
 			 return true;
 		 }

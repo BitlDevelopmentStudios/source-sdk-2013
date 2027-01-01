@@ -46,8 +46,18 @@ Early Access Build v2:
 - Added mp_chattime as a server option.
 - Extended the wait time at the end of a round from 10 to 15.
 - Added music stingers.
-- The megacharger on hunt_lockdown was nerfed from 200 armor to 150.
 - The Combine Assassin no longer takes fall damage.
+- Combine soldiers can now pick up ammo from dropped weapons.
+Map Changes:
+- hunt_prison:
+	- Added additional Combine spawns near Freeman's location.
+	- Removed a cover spot where Freeman can hide near the chargers.
+	- Added an additional Freeman spawn.
+	- Added an additional health and suit charger location.
+	- Moved some props.
+	- Added an additional path using a ladder.
+- hunt_lockdown:
+	- The megacharger was nerfed from 200 armor to 150.
 
 Early Access Build v1 Hotfix (attempt 2):
 - Fixed a bug where background maps load when launching through Steam by disabling Episodic content.
