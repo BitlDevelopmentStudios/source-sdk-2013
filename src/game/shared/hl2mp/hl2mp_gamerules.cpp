@@ -2684,7 +2684,7 @@ void CHL2MPRules::RegisterScriptFunctions()
 	HL2MP_GAMERULES_SCRIPT_FUNC(RemoveLevelDesignerPlacedObject, "Removes an entity from the respawn list.");
 	HL2MP_GAMERULES_SCRIPT_FUNC(HasRoundStarted, "Has the round started?");
 	HL2MP_GAMERULES_SCRIPT_FUNC(InActiveRound, "Are we in an active round?");
-	HL2MP_GAMERULES_SCRIPT_FUNC(WhichTeamWon, "If the round ended, which team number won? Returns -1 if the round has not ended yet.");
+	HL2MP_GAMERULES_SCRIPT_FUNC(WhichTeamWon, "Which team number won? Returns -1 if the round has not ended yet.");
 	HL2MP_GAMERULES_SCRIPT_FUNC(EndRound, "End the round and specify a team number as the victor.");
 	HL2MP_GAMERULES_SCRIPT_FUNC(SetCombineWinReason, "Set the Combine win reason.");
 	HL2MP_GAMERULES_SCRIPT_FUNC(SetFreemanWinReason, "Set Freeman's win reason");
