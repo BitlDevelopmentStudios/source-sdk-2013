@@ -4,7 +4,9 @@ Source Engine Co-Operative Base Modification (SecobMod) with Winston's multiplay
 c_arms support for https://developer.valvesoftware.com/wiki/Hand_Viewmodels
 This mod uses LUX Shaders. https://github.com/LUX-Shaders-Team/LUX-Shaders
 
-The Mapbase team for MP fixes as well as their implementation of Tony Sergi's, Saul's, and SecobMod's code as well as fixes for aformentioned code.
+The Mapbase team for:
+- MP fixes as well as their implementation of Tony Sergi's, Saul's, and SecobMod's code as well as fixes for aformentioned code.
+- RTT shadow angle fixes
 The SecobMod implementation uses code from dutchmega's Collaborate mod (https://developer.valvesoftware.com/wiki/Collaborate)
 Iván Bravo Bravo for the NPC AI node generation code.
 Sirmasters from BSNOOCH, for making the Mapadd code. (Part of SMMOD)
