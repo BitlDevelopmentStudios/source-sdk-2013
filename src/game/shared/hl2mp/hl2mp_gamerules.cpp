@@ -104,6 +104,9 @@ RecvPropInt(RECVINFO(m_iRoundState)),
 RecvPropInt(RECVINFO(m_iCurrentRound)),
 RecvPropInt(RECVINFO(m_iGameEndReason)),
 RecvPropFloat(RECVINFO(m_flTimeSinceGameStart)),
+RecvPropString(RECVINFO(m_pszCombineWinString)),
+RecvPropString(RECVINFO(m_pszFreemanWinString)),
+RecvPropString(RECVINFO(m_pszNeutralWinString)),
 #else
 SendPropBool(SENDINFO(m_bFinalRound)),
 SendPropBool(SENDINFO(m_bIsInIntermission)),
@@ -115,6 +118,9 @@ SendPropInt(SENDINFO(m_iRoundState)),
 SendPropInt(SENDINFO(m_iCurrentRound)),
 SendPropInt(SENDINFO(m_iGameEndReason)),
 SendPropFloat(SENDINFO(m_flTimeSinceGameStart)),
+SendPropString(SENDINFO(m_pszCombineWinString)),
+SendPropString(SENDINFO(m_pszFreemanWinString)),
+SendPropString(SENDINFO(m_pszNeutralWinString)),
 #endif
 END_NETWORK_TABLE()
 
@@ -213,8 +219,17 @@ static const char *s_PreserveEnts[] =
 #endif
 
 #ifdef GAME_DLL
+BEGIN_SIMPLE_DATADESC(CHL2MPRules)
+	DEFINE_AUTO_ARRAY(m_pszCombineWinString, FIELD_CHARACTER),
+	DEFINE_AUTO_ARRAY(m_pszFreemanWinString, FIELD_CHARACTER),
+	DEFINE_AUTO_ARRAY(m_pszNeutralWinString, FIELD_CHARACTER),
+END_DATADESC()
+
 BEGIN_DATADESC(CHL2MPGameRulesProxy)
 	DEFINE_INPUTFUNC(FIELD_INTEGER, "EndRound", InputEndRound),
+	DEFINE_INPUTFUNC(FIELD_STRING, "SetCombineWinReason", InputSetCombineWinReason),
+	DEFINE_INPUTFUNC(FIELD_STRING, "SetFreemanWinReason", InputSetFreemanWinReason),
+	DEFINE_INPUTFUNC(FIELD_STRING, "SetNeutralWinReason", InputSetNeutralWinReason),
 
 	DEFINE_OUTPUT(m_OnWonByCombine, "OnWonByCombine"),
 	DEFINE_OUTPUT(m_OnWonByFreeman, "OnWonByFreeman"),
@@ -228,6 +243,39 @@ void CHL2MPGameRulesProxy::InputEndRound(inputdata_t& inputdata)
 	if (HL2MPRules())
 	{
 		HL2MPRules()->EndRound(inputdata.value.Int());
+	}
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void CHL2MPGameRulesProxy::InputSetCombineWinReason(inputdata_t& inputdata)
+{
+	if (HL2MPRules())
+	{
+		HL2MPRules()->SetCustomWinReasonString(TEAM_COMBINE, inputdata.value.String());
+	}
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void CHL2MPGameRulesProxy::InputSetFreemanWinReason(inputdata_t& inputdata)
+{
+	if (HL2MPRules())
+	{
+		HL2MPRules()->SetCustomWinReasonString(TEAM_FREEMAN, inputdata.value.String());
+	}
+}
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void CHL2MPGameRulesProxy::InputSetNeutralWinReason(inputdata_t& inputdata)
+{
+	if (HL2MPRules())
+	{
+		HL2MPRules()->SetCustomWinReasonString(TEAM_INVALID, inputdata.value.String());
 	}
 }
 #endif
@@ -400,7 +448,7 @@ void CHL2MPRules::LevelInitPostEntity(void)
 {
 	BaseClass::LevelInitPostEntity();
 
-#ifdef GAME_DLL
+#ifndef CLIENT_DLL
 	// Refind our proxy, because we might have had it deleted due to a mapmaker placed one
 	m_hGamerulesProxy = dynamic_cast<CHL2MPGameRulesProxy*>(gEntList.FindEntityByClassname(NULL, "hl2mp_gamerules"));
 #endif // GAME_DLL
@@ -1010,8 +1058,93 @@ float CHL2MPRules::GetFreemanHealthFraction(void)
 	return healthPerc;
 }
 
+#ifndef CLIENT_DLL
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void CHL2MPRules::SetCustomWinReasonString(int iTeam, const char* pszGoal)
+{
+	if (iTeam == TEAM_FREEMAN)
+	{
+		if (!pszGoal || !pszGoal[0])
+		{
+			m_pszFreemanWinString.GetForModify()[0] = '\0';
+		}
+		else
+		{
+			if (Q_stricmp(m_pszFreemanWinString.Get(), pszGoal))
+			{
+				Q_strncpy(m_pszFreemanWinString.GetForModify(), pszGoal, MAX_TEAMGOAL_STRING);
+			}
+		}
+	}
+	else if (iTeam == TEAM_COMBINE)
+	{
+		if (!pszGoal || !pszGoal[0])
+		{
+			m_pszCombineWinString.GetForModify()[0] = '\0';
+		}
+		else
+		{
+			if (Q_stricmp(m_pszCombineWinString.Get(), pszGoal))
+			{
+				Q_strncpy(m_pszCombineWinString.GetForModify(), pszGoal, MAX_TEAMGOAL_STRING);
+			}
+		}
+	}
+	else
+	{
+		if (!pszGoal || !pszGoal[0])
+		{
+			m_pszNeutralWinString.GetForModify()[0] = '\0';
+		}
+		else
+		{
+			if (Q_stricmp(m_pszNeutralWinString.Get(), pszGoal))
+			{
+				Q_strncpy(m_pszNeutralWinString.GetForModify(), pszGoal, MAX_TEAMGOAL_STRING);
+			}
+		}
+	}
+}
+#endif
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+const char* CHL2MPRules::GetCustomWinReasonString(int iTeam)
+{
+	if (iTeam == TEAM_FREEMAN)
+	{
+		return m_pszFreemanWinString.Get();
+	}
+	else if (iTeam == TEAM_COMBINE)
+	{
+		return m_pszCombineWinString.Get();
+	}
+
+	return m_pszNeutralWinString.Get();
+}
+
+bool CHL2MPRules::IsCustomWinReasonStringValid(int iTeam)
+{
+	const char* pszWin = GetCustomWinReasonString(iTeam);
+
+	if (pszWin && pszWin[0])
+	{
+		return true;
+	}
+
+	return false;
+}
+
 int CHL2MPRules::CheckCanEndGame(void)
 {
+	if (m_iGameEndReason > GAME_NOT_ENDED)
+	{
+		return m_iGameEndReason;
+	}
+
 	// no longer at the player minimum.
 	if (!m_bHasMinPlayersToStart)
 	{
@@ -1095,7 +1228,7 @@ void CHL2MPRules::Announce(bool gameend)
 
 				if (pPlayer->GetTeamNumber() == TEAM_COMBINE)
 				{
-					if (iWinningTeam == TEAM_FREEMAN)
+					if (iWinningTeam != TEAM_COMBINE)
 					{
 						announcerParams.m_pSoundName = "Announcer.RoundEnd.Lose.Combine";
 						musicParams.m_pSoundName = "Anticitizen_CombineStingerLoss";
@@ -1108,7 +1241,7 @@ void CHL2MPRules::Announce(bool gameend)
 				}
 				else if (pPlayer->GetTeamNumber() == TEAM_FREEMAN)
 				{
-					if (iWinningTeam == TEAM_COMBINE)
+					if (iWinningTeam != TEAM_FREEMAN)
 					{
 						announcerParams.m_pSoundName = "Announcer.RoundEnd.Lose.Freeman";
 						musicParams.m_pSoundName = "Anticitizen_FreemanStingerLoss";
@@ -1385,13 +1518,15 @@ void CHL2MPRules::Think( void )
 				{
 					const char* szPhrase = GetEndGamePhrase();
 
+					int iWinningTeam = WhichTeamWon();
+
 					if (pFreeman && !pFreeman->IsDisconnecting())
 					{
 						m_uiLastFreemanID = pFreeman->GetSteamIDAsUInt64();
 
 						// the freeman is wise enough that we may choose him again.
 						// hopefully he will not abuse this power.
-						if (m_iGameEndReason == GAME_END_NOMORESOLDIERS)
+						if (iWinningTeam == TEAM_FREEMAN)
 						{
 							CSteamID id;
 							pFreeman->GetSteamID(&id);
@@ -1407,15 +1542,33 @@ void CHL2MPRules::Think( void )
 						}
 					}
 
-					int iWinningTeam = WhichTeamWon();
-
 					if (!m_bSentGameEndEvent)
 					{
-						CTeam* pWinningTeam = GetGlobalTeam(iWinningTeam);
-
-						if (pWinningTeam)
+						if (iWinningTeam > TEAM_INVALID)
 						{
-							pWinningTeam->SetRoundsWon(pWinningTeam->GetRoundsWon() + 1);
+							CTeam* pWinningTeam = GetGlobalTeam(iWinningTeam);
+
+							if (pWinningTeam)
+							{
+								pWinningTeam->SetRoundsWon(pWinningTeam->GetRoundsWon() + 1);
+							}
+
+							if (m_hGamerulesProxy)
+							{
+								switch (iWinningTeam)
+								{
+									case TEAM_COMBINE:
+									{
+										m_hGamerulesProxy->m_OnWonByCombine.FireOutput(m_hGamerulesProxy, m_hGamerulesProxy);
+										break;
+									}
+									case TEAM_FREEMAN:
+									{
+										m_hGamerulesProxy->m_OnWonByFreeman.FireOutput(m_hGamerulesProxy, m_hGamerulesProxy);
+										break;
+									}
+								}
+							}
 						}
 
 						IGameEvent* event = gameeventmanager->CreateEvent("anticitizen_round_end");
@@ -1424,23 +1577,6 @@ void CHL2MPRules::Think( void )
 							event->SetInt("team", iWinningTeam);
 							event->SetInt("winreason", m_iGameEndReason);
 							gameeventmanager->FireEvent(event);
-						}
-
-						if (m_hGamerulesProxy)
-						{
-							switch (iWinningTeam)
-							{
-								case TEAM_COMBINE:
-								{
-									m_hGamerulesProxy->m_OnWonByCombine.FireOutput(m_hGamerulesProxy, m_hGamerulesProxy);
-									break;
-								}
-								case TEAM_FREEMAN:
-								{
-									m_hGamerulesProxy->m_OnWonByFreeman.FireOutput(m_hGamerulesProxy, m_hGamerulesProxy);
-									break;
-								}
-							}
 						}
 
 						m_bSentGameEndEvent = true;
@@ -2517,6 +2653,21 @@ void ScriptRemoveLevelDesignerPlacedObject(HSCRIPT pEntity)
 	return HL2MPRules()->RemoveLevelDesignerPlacedObject(pEnt);
 }
 
+void ScriptSetCombineWinReason(const char* szString)
+{
+	HL2MPRules()->SetCustomWinReasonString(TEAM_COMBINE, szString);
+}
+
+void ScriptSetFreemanWinReason(const char* szString)
+{
+	HL2MPRules()->SetCustomWinReasonString(TEAM_FREEMAN, szString);
+}
+
+void ScriptSetNeutralWinReason(const char* szString)
+{
+	HL2MPRules()->SetCustomWinReasonString(TEAM_INVALID, szString);
+}
+
 void CHL2MPRules::RegisterScriptFunctions()
 {
 	HL2MP_GAMERULES_SCRIPT_FUNC(GetRoundState, "Get current round state. See Constants.EAC1RoundState");
@@ -2535,6 +2686,9 @@ void CHL2MPRules::RegisterScriptFunctions()
 	HL2MP_GAMERULES_SCRIPT_FUNC(InActiveRound, "Are we in an active round?");
 	HL2MP_GAMERULES_SCRIPT_FUNC(WhichTeamWon, "If the round ended, which team number won? Returns -1 if the round has not ended yet.");
 	HL2MP_GAMERULES_SCRIPT_FUNC(EndRound, "End the round and specify a team number as the victor.");
+	HL2MP_GAMERULES_SCRIPT_FUNC(SetCombineWinReason, "Set the Combine win reason.");
+	HL2MP_GAMERULES_SCRIPT_FUNC(SetFreemanWinReason, "Set Freeman's win reason");
+	HL2MP_GAMERULES_SCRIPT_FUNC(SetNeutralWinReason, "Set the Neutral win reason");
 }
 
 #endif

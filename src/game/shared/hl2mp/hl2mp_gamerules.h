@@ -28,6 +28,8 @@
 #define VEC_CROUCH_TRACE_MIN	HL2MPRules()->GetHL2MPViewVectors()->m_vCrouchTraceMin
 #define VEC_CROUCH_TRACE_MAX	HL2MPRules()->GetHL2MPViewVectors()->m_vCrouchTraceMax
 
+#define MAX_TEAMGOAL_STRING		256
+
 enum
 {
 	TEAM_COMBINE = 2,
@@ -48,7 +50,8 @@ enum
 	GAME_END_FREEMANDEAD,
 	GAME_END_NOMORESOLDIERS,
 	GAME_END_FORCED_COMBINE_WIN,
-	GAME_END_FORCED_FREEMAN_WIN
+	GAME_END_FORCED_FREEMAN_WIN,
+	GAME_END_GENERIC
 };
 
 enum
@@ -82,6 +85,9 @@ public:
 	DECLARE_DATADESC();
 
 	void	InputEndRound(inputdata_t& inputdata);
+	void	InputSetCombineWinReason(inputdata_t& inputdata);
+	void	InputSetFreemanWinReason(inputdata_t& inputdata);
+	void	InputSetNeutralWinReason(inputdata_t& inputdata);
 
 	COutputEvent m_OnWonByCombine;
 	COutputEvent m_OnWonByFreeman;
@@ -132,7 +138,7 @@ public:
 	DECLARE_CLIENTCLASS_NOBASE(); // This makes datatables able to access our private vars.
 
 #else
-
+	DECLARE_SIMPLE_DATADESC();
 	DECLARE_SERVERCLASS_NOBASE(); // This makes datatables able to access our private vars.
 #endif
 	
@@ -217,7 +223,12 @@ public:
 	void RegisterScriptFunctions() override;
 
 	virtual void ClientDisconnected(edict_t* pClient);
+
+	void SetCustomWinReasonString(int iTeam, const char* pszGoal);
 #endif
+
+	const char* GetCustomWinReasonString(int iTeam);
+	bool IsCustomWinReasonStringValid(int iTeam);
 
 	bool IsOfficialMap( void );
 
@@ -265,6 +276,7 @@ public:
 				m_iGameEndReason = GAME_END_FORCED_FREEMAN_WIN;
 				break;
 			default:
+				m_iGameEndReason = GAME_END_GENERIC;
 				break;
 		}
 	};
@@ -272,9 +284,6 @@ public:
 	int WhichTeamWon()
 	{
 		int win = TEAM_INVALID;
-
-		if (!HasEnded())
-			return win;
 
 		switch (m_iGameEndReason)
 		{
@@ -311,14 +320,42 @@ public:
 				szPhrase = "#Anticitizen_SoldiersDead";
 				break;
 			case GAME_END_FORCED_COMBINE_WIN:
-				szPhrase = "#Anticitizen_GenericCombineWin";
+			{
+				if (IsCustomWinReasonStringValid(TEAM_COMBINE))
+				{
+					szPhrase = GetCustomWinReasonString(TEAM_COMBINE);
+				}
+				else
+				{
+					szPhrase = "#Anticitizen_GenericCombineWin";
+				}
 				break;
+			}
 			case GAME_END_FORCED_FREEMAN_WIN:
-				szPhrase = "#Anticitizen_GenericFreemanWin";
+			{
+				if (IsCustomWinReasonStringValid(TEAM_FREEMAN))
+				{
+					szPhrase = GetCustomWinReasonString(TEAM_FREEMAN);
+				}
+				else
+				{
+					szPhrase = "#Anticitizen_GenericFreemanWin";
+				}
 				break;
+			}
+			case GAME_END_GENERIC:
 			default:
-				szPhrase = "#Anticitizen_GenericEnd";
+			{
+				if (IsCustomWinReasonStringValid(TEAM_INVALID))
+				{
+					szPhrase = GetCustomWinReasonString(TEAM_INVALID);
+				}
+				else
+				{
+					szPhrase = "#Anticitizen_GenericEnd";
+				}
 				break;
+			}
 		}
 
 		return szPhrase;
@@ -348,6 +385,10 @@ private:
 	bool m_bGaveGameEndAchievements;
 	bool m_bSentGameEndEvent;
 	bool m_bStrippedFlags;
+
+	CNetworkString(m_pszCombineWinString, MAX_TEAMGOAL_STRING);
+	CNetworkString(m_pszFreemanWinString, MAX_TEAMGOAL_STRING);
+	CNetworkString(m_pszNeutralWinString, MAX_TEAMGOAL_STRING);
 
 #ifndef CLIENT_DLL
 	CHandle<CHL2MPGameRulesProxy> m_hGamerulesProxy;
