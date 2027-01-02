@@ -88,6 +88,7 @@ public:
 	void	InputSetCombineWinReason(inputdata_t& inputdata);
 	void	InputSetFreemanWinReason(inputdata_t& inputdata);
 	void	InputSetNeutralWinReason(inputdata_t& inputdata);
+	void	InputClearCustomWinReasons(inputdata_t& inputdata);
 
 	COutputEvent m_OnWonByCombine;
 	COutputEvent m_OnWonByFreeman;
@@ -225,6 +226,7 @@ public:
 	virtual void ClientDisconnected(edict_t* pClient);
 
 	void SetCustomWinReasonString(int iTeam, const char* pszGoal);
+	void ClearCustomWinReasonStrings();
 #endif
 
 	const char* GetCustomWinReasonString(int iTeam);
