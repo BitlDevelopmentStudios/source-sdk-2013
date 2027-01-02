@@ -38,6 +38,14 @@
 	]
 ]
 
+@PointClass base(Targetname) = hl2mp_gamerules : "Proxy entity for HL2MP Gamerules"
+[
+	input EndRound(integer) : "End the round based on a team number. TEAM_COMBINE = 2, TEAM_FREEMAN = 3."
+	
+	output OnWonByFreeman(void) : "Sent when Combine wins the round."
+	output OnWonByCombine(void) : "Sent when Freeman wins the round."
+]
+
 // should these be in here?
 // no.
 //@PointClass base(Weapon) studio("models/weapons/w_crate.mdl") = weapon_crate : "Supply Crate" []

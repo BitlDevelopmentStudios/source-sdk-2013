@@ -212,6 +212,26 @@ static const char *s_PreserveEnts[] =
 	END_SEND_TABLE()
 #endif
 
+#ifdef GAME_DLL
+BEGIN_DATADESC(CHL2MPGameRulesProxy)
+	DEFINE_INPUTFUNC(FIELD_INTEGER, "EndRound", InputEndRound),
+
+	DEFINE_OUTPUT(m_OnWonByCombine, "OnWonByCombine"),
+	DEFINE_OUTPUT(m_OnWonByFreeman, "OnWonByFreeman"),
+END_DATADESC()
+
+//-----------------------------------------------------------------------------
+// Purpose: 
+//-----------------------------------------------------------------------------
+void CHL2MPGameRulesProxy::InputEndRound(inputdata_t& inputdata)
+{
+	if (HL2MPRules())
+	{
+		HL2MPRules()->EndRound(inputdata.value.Int());
+	}
+}
+#endif
+
 #ifndef CLIENT_DLL
 
 	class CVoiceGameMgrHelper : public IVoiceGameMgrHelper
@@ -369,12 +389,21 @@ void CHL2MPRules::CreateStandardEntities( void )
 	g_pLastCombineSpawn = NULL;
 	g_pLastRebelSpawn = NULL;
 
-#ifdef DBGFLAG_ASSERT
-	CBaseEntity *pEnt = 
+	// Create the entity that will send our data to the client.
+	m_hGamerulesProxy = assert_cast<CHL2MPGameRulesProxy*>(CBaseEntity::Create("hl2mp_gamerules", vec3_origin, vec3_angle));
+	Assert(m_hGamerulesProxy.Get());
+	m_hGamerulesProxy->SetName(AllocPooledString("hl2mp_gamerules"));
 #endif
-	CBaseEntity::Create( "hl2mp_gamerules", vec3_origin, vec3_angle );
-	Assert( pEnt );
-#endif
+}
+
+void CHL2MPRules::LevelInitPostEntity(void)
+{
+	BaseClass::LevelInitPostEntity();
+
+#ifdef GAME_DLL
+	// Refind our proxy, because we might have had it deleted due to a mapmaker placed one
+	m_hGamerulesProxy = dynamic_cast<CHL2MPGameRulesProxy*>(gEntList.FindEntityByClassname(NULL, "hl2mp_gamerules"));
+#endif // GAME_DLL
 }
 
 //=========================================================
@@ -1050,8 +1079,7 @@ void CHL2MPRules::Announce(bool gameend)
 	{
 		if (!m_bAnnouncedGameEnd)
 		{
-			bool bFreemanLost = !DidFreemanWin();
-			bool bCombineLost = !DidCombineWin();
+			int iWinningTeam = WhichTeamWon();
 
 			for (int i = 0; i < MAX_PLAYERS; i++)
 			{
@@ -1067,7 +1095,7 @@ void CHL2MPRules::Announce(bool gameend)
 
 				if (pPlayer->GetTeamNumber() == TEAM_COMBINE)
 				{
-					if (bCombineLost)
+					if (iWinningTeam == TEAM_FREEMAN)
 					{
 						announcerParams.m_pSoundName = "Announcer.RoundEnd.Lose.Combine";
 						musicParams.m_pSoundName = "Anticitizen_CombineStingerLoss";
@@ -1080,7 +1108,7 @@ void CHL2MPRules::Announce(bool gameend)
 				}
 				else if (pPlayer->GetTeamNumber() == TEAM_FREEMAN)
 				{
-					if (bFreemanLost)
+					if (iWinningTeam == TEAM_COMBINE)
 					{
 						announcerParams.m_pSoundName = "Announcer.RoundEnd.Lose.Freeman";
 						musicParams.m_pSoundName = "Anticitizen_FreemanStingerLoss";
@@ -1139,8 +1167,7 @@ void CHL2MPRules::AwardGameEndAchievements()
 #ifndef CLIENT_DLL
 	if (!m_bGaveGameEndAchievements)
 	{
-		bool bFreemanLost = !DidFreemanWin();
-		bool bCombineLost = !DidCombineWin();
+		int iWinningTeam = WhichTeamWon();
 
 		for (int i = 0; i < MAX_PLAYERS; i++)
 		{
@@ -1151,7 +1178,7 @@ void CHL2MPRules::AwardGameEndAchievements()
 
 			if (pPlayer->GetTeamNumber() == TEAM_COMBINE)
 			{
-				if (!bCombineLost)
+				if (iWinningTeam == TEAM_COMBINE)
 				{
 					pPlayer->AwardAchievement(ACHIEVEMENT_ANTICITIZEN_KILL_FREEMAN);
 
@@ -1167,7 +1194,7 @@ void CHL2MPRules::AwardGameEndAchievements()
 			}
 			else if (pPlayer->GetTeamNumber() == TEAM_FREEMAN)
 			{
-				if (!bFreemanLost)
+				if (iWinningTeam == TEAM_FREEMAN)
 				{
 					pPlayer->AwardAchievement(ACHIEVEMENT_ANTICITIZEN_KILL_COMBINE);
 
@@ -1397,6 +1424,23 @@ void CHL2MPRules::Think( void )
 							event->SetInt("team", iWinningTeam);
 							event->SetInt("winreason", m_iGameEndReason);
 							gameeventmanager->FireEvent(event);
+						}
+
+						if (m_hGamerulesProxy)
+						{
+							switch (iWinningTeam)
+							{
+								case TEAM_COMBINE:
+								{
+									m_hGamerulesProxy->m_OnWonByCombine.FireOutput(m_hGamerulesProxy, m_hGamerulesProxy);
+									break;
+								}
+								case TEAM_FREEMAN:
+								{
+									m_hGamerulesProxy->m_OnWonByFreeman.FireOutput(m_hGamerulesProxy, m_hGamerulesProxy);
+									break;
+								}
+							}
 						}
 
 						m_bSentGameEndEvent = true;
@@ -2490,6 +2534,7 @@ void CHL2MPRules::RegisterScriptFunctions()
 	HL2MP_GAMERULES_SCRIPT_FUNC(HasRoundStarted, "Has the round started?");
 	HL2MP_GAMERULES_SCRIPT_FUNC(InActiveRound, "Are we in an active round?");
 	HL2MP_GAMERULES_SCRIPT_FUNC(WhichTeamWon, "If the round ended, which team number won? Returns -1 if the round has not ended yet.");
+	HL2MP_GAMERULES_SCRIPT_FUNC(EndRound, "End the round and specify a team number as the victor.");
 }
 
 #endif

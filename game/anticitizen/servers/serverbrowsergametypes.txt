@@ -2,12 +2,12 @@
 {
 	"gametype_1"
 	{
-		"prefix"	"dm_"
-		"name"		"ANTICITIZEN ONE"
+		"prefix"	"hunt_"
+		"name"	"HUNT"
 	}
 	"gametype_2"
 	{
-		"prefix"	"hunt_"
-		"name"		"ANTICITIZEN ONE"
+		"prefix"	"escort_"
+		"name"	"ESCORT"
 	}
 }

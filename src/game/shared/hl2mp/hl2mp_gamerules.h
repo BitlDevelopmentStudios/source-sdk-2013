@@ -77,6 +77,15 @@ class CHL2MPGameRulesProxy : public CHalfLife2Proxy
 public:
 	DECLARE_CLASS( CHL2MPGameRulesProxy, CHalfLife2Proxy );
 	DECLARE_NETWORKCLASS();
+
+#ifdef GAME_DLL
+	DECLARE_DATADESC();
+
+	void	InputEndRound(inputdata_t& inputdata);
+
+	COutputEvent m_OnWonByCombine;
+	COutputEvent m_OnWonByFreeman;
+#endif
 };
 
 class HL2MPViewVectors : public CViewVectors
@@ -133,6 +142,7 @@ public:
 	virtual void Precache( void );
 	virtual bool ShouldCollide( int collisionGroup0, int collisionGroup1 );
 	virtual bool ClientCommand( CBaseEntity *pEdict, const CCommand &args );
+	virtual void LevelInitPostEntity(void);
 
 	virtual float FlWeaponRespawnTime( CBaseCombatWeapon *pWeapon );
 	virtual float FlWeaponTryRespawn( CBaseCombatWeapon *pWeapon );
@@ -243,13 +253,16 @@ public:
 
 	void EndRound(int iTeamNumber) 
 	{ 
+		if (!InActiveRound())
+			return;
+
 		switch (iTeamNumber)
 		{
-			case TEAM_FREEMAN:
-				m_iGameEndReason = GAME_END_FORCED_FREEMAN_WIN;
-				break;
 			case TEAM_COMBINE:
 				m_iGameEndReason = GAME_END_FORCED_COMBINE_WIN;
+				break;
+			case TEAM_FREEMAN:
+				m_iGameEndReason = GAME_END_FORCED_FREEMAN_WIN;
 				break;
 			default:
 				break;
@@ -280,18 +293,6 @@ public:
 		}
 
 		return win;
-	}
-
-	bool DidFreemanWin() 
-	{ 
-		return ((WhichTeamWon() != TEAM_INVALID) && 
-				(WhichTeamWon() == TEAM_FREEMAN)); 
-	}
-
-	bool DidCombineWin() 
-	{ 
-		return ((WhichTeamWon() != TEAM_INVALID) && 
-				(WhichTeamWon() == TEAM_COMBINE)); 
 	}
 
 	const char* GetEndGamePhrase()
@@ -349,6 +350,7 @@ private:
 	bool m_bStrippedFlags;
 
 #ifndef CLIENT_DLL
+	CHandle<CHL2MPGameRulesProxy> m_hGamerulesProxy;
 	//may be disasterous
 	CHL2MP_Player* pFreeman;
 	CHL2MP_Player* pNextPlayerToBecomeFreeman;
