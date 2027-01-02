@@ -51,7 +51,7 @@ ConVar	cc_achievement_debug( "achievement_debug", "0", FCVAR_CHEAT | FCVAR_REPLI
 
 ConVar	cc_achievement_bots_are_friends("achievement_bots_are_friends", "0", FCVAR_CHEAT | FCVAR_REPLICATED, "Counts bots as friends. Used for achievements that require access to online services to load a friends list.");
 
-ConVar	cc_achievement_enablecheats("cc_achievement_enablecheats", "0", FCVAR_CHEAT | FCVAR_REPLICATED, "Enables the achievement manager to function if cheats are enabled.");
+ConVar	cc_achievement_enablecheats("achievement_enablecheats", "0", FCVAR_CHEAT | FCVAR_REPLICATED, "Enables the achievement manager to function if cheats are enabled.");
 
 #ifdef CSTRIKE_DLL
 //=============================================================================
