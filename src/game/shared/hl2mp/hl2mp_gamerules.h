@@ -271,6 +271,7 @@ private:
 	bool m_bChangelevelDone;
 	uint64 m_uiFreemanID;
 	uint64 m_uiLastFreemanID;
+	// make sure to scrub the name of this variable out from dll builds because ronald mcdonald is gonna turn this into something it's not
 	int m_iNumTimesFreemanIDShowedUpIFuckingHateThis;
 	bool m_bFreemanChosenFromHighestDMG;
 #endif
