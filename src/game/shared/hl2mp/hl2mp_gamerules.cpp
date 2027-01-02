@@ -1050,22 +1050,8 @@ void CHL2MPRules::Announce(bool gameend)
 	{
 		if (!m_bAnnouncedGameEnd)
 		{
-			bool bFreemanLost = false;
-			bool bCombineLost = false;
-
-			switch (m_iGameEndReason)
-			{
-				case GAME_END_FREEMANDEAD:
-				{
-					bFreemanLost = true;
-					break;
-				}
-				case GAME_END_NOMORESOLDIERS:
-				{
-					bCombineLost = true;
-					break;
-				}
-			}
+			bool bFreemanLost = !DidFreemanWin();
+			bool bCombineLost = !DidCombineWin();
 
 			for (int i = 0; i < MAX_PLAYERS; i++)
 			{
@@ -1153,22 +1139,8 @@ void CHL2MPRules::AwardGameEndAchievements()
 #ifndef CLIENT_DLL
 	if (!m_bGaveGameEndAchievements)
 	{
-		bool bFreemanLost = false;
-		bool bCombineLost = false;
-
-		switch (m_iGameEndReason)
-		{
-			case GAME_END_FREEMANDEAD:
-			{
-				bFreemanLost = true;
-				break;
-			}
-			case GAME_END_NOMORESOLDIERS:
-			{
-				bCombineLost = true;
-				break;
-			}
-		}
+		bool bFreemanLost = !DidFreemanWin();
+		bool bCombineLost = !DidCombineWin();
 
 		for (int i = 0; i < MAX_PLAYERS; i++)
 		{
@@ -1384,20 +1356,7 @@ void CHL2MPRules::Think( void )
 				}
 				else
 				{
-					const char* szPhrase = "";
-
-					switch (m_iGameEndReason)
-					{
-						case GAME_END_NOTENOUGHPLAYERS:
-							szPhrase = "#Anticitizen_NotEnoughPlayers";
-							break;
-						case GAME_END_FREEMANDEAD:
-							szPhrase = "#Anticitizen_FreemanDead";
-							break;
-						case GAME_END_NOMORESOLDIERS:
-							szPhrase = "#Anticitizen_SoldiersDead";
-							break;
-					}
+					const char* szPhrase = GetEndGamePhrase();
 
 					if (pFreeman && !pFreeman->IsDisconnecting())
 					{
@@ -1421,16 +1380,7 @@ void CHL2MPRules::Think( void )
 						}
 					}
 
-					int iWinningTeam = -1;
-
-					if (m_iGameEndReason == GAME_END_NOMORESOLDIERS)
-					{
-						iWinningTeam = TEAM_FREEMAN;
-					}
-					else if (m_iGameEndReason == GAME_END_FREEMANDEAD)
-					{
-						iWinningTeam = TEAM_COMBINE;
-					}
+					int iWinningTeam = WhichTeamWon();
 
 					if (!m_bSentGameEndEvent)
 					{
@@ -2489,6 +2439,9 @@ float	ScriptGetWaitTime() { return HL2MPRules()->GetMapRemainingTime(); }
 HSCRIPT ScriptGetFreeman() { return ToHScript(HL2MPRules()->GetFreeman()); }
 bool	ScriptHasRoundStarted() { return HL2MPRules()->HasRoundStarted(); }
 bool	ScriptInActiveRound() { return HL2MPRules()->InActiveRound(); }
+int		ScriptWhichTeamWon() { return HL2MPRules()->WhichTeamWon(); }
+int		ScriptGetRoundCount() { return HL2MPRules()->GetRoundCount(); }
+void	ScriptEndRound(int iTeamNumber) { HL2MPRules()->EndRound(iTeamNumber); }
 
 void ScriptSetNextPlayerToBecomeFreeman(HSCRIPT pPlayer) 
 { 
@@ -2499,7 +2452,7 @@ void ScriptSetNextPlayerToBecomeFreeman(HSCRIPT pPlayer)
 
 	return HL2MPRules()->SetNextPlayerToBecomeFreeman(pHL2MPPlayer);
 }
-int		ScriptGetRoundCount() { return HL2MPRules()->GetRoundCount(); }
+
 void ScriptAddLevelDesignerPlacedObject(HSCRIPT pEntity)
 {
 	CBaseEntity* pEnt = ScriptToEntClass< CBaseEntity >(pEntity);
@@ -2509,6 +2462,7 @@ void ScriptAddLevelDesignerPlacedObject(HSCRIPT pEntity)
 
 	return HL2MPRules()->AddLevelDesignerPlacedObject(pEnt);
 }
+
 void ScriptRemoveLevelDesignerPlacedObject(HSCRIPT pEntity)
 {
 	CBaseEntity* pEnt = ScriptToEntClass< CBaseEntity >(pEntity);
@@ -2535,6 +2489,7 @@ void CHL2MPRules::RegisterScriptFunctions()
 	HL2MP_GAMERULES_SCRIPT_FUNC(RemoveLevelDesignerPlacedObject, "Removes an entity from the respawn list.");
 	HL2MP_GAMERULES_SCRIPT_FUNC(HasRoundStarted, "Has the round started?");
 	HL2MP_GAMERULES_SCRIPT_FUNC(InActiveRound, "Are we in an active round?");
+	HL2MP_GAMERULES_SCRIPT_FUNC(WhichTeamWon, "If the round ended, which team number won? Returns -1 if the round has not ended yet.");
 }
 
 #endif

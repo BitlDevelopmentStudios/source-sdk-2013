@@ -31,7 +31,7 @@
 enum
 {
 	TEAM_COMBINE = 2,
-	TEAM_FREEMAN,
+	TEAM_FREEMAN
 };
 
 enum
@@ -46,7 +46,9 @@ enum
 	GAME_NOT_ENDED,
 	GAME_END_NOTENOUGHPLAYERS,
 	GAME_END_FREEMANDEAD,
-	GAME_END_NOMORESOLDIERS
+	GAME_END_NOMORESOLDIERS,
+	GAME_END_FORCED_COMBINE_WIN,
+	GAME_END_FORCED_FREEMAN_WIN
 };
 
 enum
@@ -55,7 +57,7 @@ enum
 	TIMERSTATE_ROUNDSTART,
 	TIMERSTATE_GAMESTART,
 	TIMERSTATE_RESTART,
-	TIMERSTATE_CHANGELEVEL,
+	TIMERSTATE_CHANGELEVEL
 };
 
 enum
@@ -238,6 +240,88 @@ public:
 	int GetPlayerBulletsShot(CHL2MP_Player* pPlayer);
 	virtual float FlPlayerFallDamage(CBasePlayer* pPlayer);
 #endif
+
+	void EndRound(int iTeamNumber) 
+	{ 
+		switch (iTeamNumber)
+		{
+			case TEAM_FREEMAN:
+				m_iGameEndReason = GAME_END_FORCED_FREEMAN_WIN;
+				break;
+			case TEAM_COMBINE:
+				m_iGameEndReason = GAME_END_FORCED_COMBINE_WIN;
+				break;
+			default:
+				break;
+		}
+	};
+
+	int WhichTeamWon()
+	{
+		int win = TEAM_INVALID;
+
+		if (!HasEnded())
+			return win;
+
+		switch (m_iGameEndReason)
+		{
+			case GAME_END_FREEMANDEAD:
+			case GAME_END_FORCED_COMBINE_WIN:
+			{
+				win = TEAM_COMBINE;
+				break;
+			}
+			case GAME_END_NOMORESOLDIERS:
+			case GAME_END_FORCED_FREEMAN_WIN:
+			{
+				win = TEAM_FREEMAN;
+				break;
+			}
+		}
+
+		return win;
+	}
+
+	bool DidFreemanWin() 
+	{ 
+		return ((WhichTeamWon() != TEAM_INVALID) && 
+				(WhichTeamWon() == TEAM_FREEMAN)); 
+	}
+
+	bool DidCombineWin() 
+	{ 
+		return ((WhichTeamWon() != TEAM_INVALID) && 
+				(WhichTeamWon() == TEAM_COMBINE)); 
+	}
+
+	const char* GetEndGamePhrase()
+	{
+		const char* szPhrase = "";
+
+		switch (m_iGameEndReason)
+		{
+			case GAME_END_NOTENOUGHPLAYERS:
+				szPhrase = "#Anticitizen_NotEnoughPlayers";
+				break;
+			case GAME_END_FREEMANDEAD:
+				szPhrase = "#Anticitizen_FreemanDead";
+				break;
+			case GAME_END_NOMORESOLDIERS:
+				szPhrase = "#Anticitizen_SoldiersDead";
+				break;
+			case GAME_END_FORCED_COMBINE_WIN:
+				szPhrase = "#Anticitizen_GenericCombineWin";
+				break;
+			case GAME_END_FORCED_FREEMAN_WIN:
+				szPhrase = "#Anticitizen_GenericFreemanWin";
+				break;
+			default:
+				szPhrase = "#Anticitizen_GenericEnd";
+				break;
+		}
+
+		return szPhrase;
+	}
 	
 private:
 	
