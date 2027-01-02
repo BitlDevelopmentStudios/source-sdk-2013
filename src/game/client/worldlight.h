@@ -1,17 +1,13 @@
-//========= Copyright (C) 2021, CSProMod Team, All rights reserved. =========//
+//========= Copyright (C) 2018, CSProMod Team, All rights reserved. =========//
 //
-// Purpose: Provide world light-related functions to the client
-//
+// Purpose: provide world light related functions to the client
+// 
 // Written: November 2011
 // Author: Saul Rennison
 //
 //===========================================================================//
 
-#ifndef WORLDLIGHT_H
-#define WORLDLIGHT_H
-#ifdef _WIN32
 #pragma once
-#endif
 
 #include "igamesystem.h" // CAutoGameSystem
 
@@ -27,22 +23,39 @@ public:
 	CWorldLights();
 	~CWorldLights() { Clear(); }
 
-	bool GetBrightestLightSource( const Vector &vecPosition, Vector &vecLightPos, Vector &vecLightBrightness );
+	//-------------------------------------------------------------------------
+	// Find the brightest light source at a point
+	//-------------------------------------------------------------------------
+	bool GetBrightestLightSource(const Vector &vecPosition, Vector &vecLightPos, Vector &vecLightBrightness);
+	void FindBrightestLightSourceOld( const Vector &vecPosition, Vector &vecLightPos, Vector &vecLightBrightness, int nCluster );
+	void FindBrightestLightSourceNew(const Vector &vecPosition, Vector &vecLightPos, Vector &vecLightBrightness, int nCluster);
+	bool GetCumulativeLightSource(const Vector &vecPosition, Vector &vecLightPos, float flMinBrightnessSqr);
 
 	// CAutoGameSystem overrides
-	bool Init() OVERRIDE;
-	void LevelInitPreEntity() OVERRIDE;
-	void LevelShutdownPostEntity() OVERRIDE { Clear(); }
+public:
+	virtual bool Init();
+	virtual void LevelInitPreEntity();
+	virtual void LevelShutdownPostEntity() { Clear(); }
 
 private:
 	void Clear();
 
-private:
 	int m_nWorldLights;
 	dworldlight_t *m_pWorldLights;
+
+	int m_iSunIndex = -1; // The sun's personal index
+
+	struct clusterLightList_t
+	{
+		unsigned short	lightCount;
+		unsigned short	firstLight;
+	};
+
+	CUtlVector<clusterLightList_t>		m_WorldLightsInCluster;
+	CUtlVector<unsigned short>			m_WorldLightsIndexList;
 };
 
-// Singleton accessor
-extern CWorldLights *g_pWorldLights;
-
-#endif // WORLDLIGHT_H
+//-----------------------------------------------------------------------------
+// Singleton exposure
+//-----------------------------------------------------------------------------
+extern CWorldLights *g_pWorldLights; 
