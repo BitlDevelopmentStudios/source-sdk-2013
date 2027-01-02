@@ -230,7 +230,6 @@ BEGIN_DATADESC(CHL2MPGameRulesProxy)
 	DEFINE_INPUTFUNC(FIELD_STRING, "SetCombineWinReason", InputSetCombineWinReason),
 	DEFINE_INPUTFUNC(FIELD_STRING, "SetFreemanWinReason", InputSetFreemanWinReason),
 	DEFINE_INPUTFUNC(FIELD_STRING, "SetNeutralWinReason", InputSetNeutralWinReason),
-	DEFINE_INPUTFUNC(FIELD_VOID, "ClearCustomWinReasons", InputClearCustomWinReasons),
 
 	DEFINE_OUTPUT(m_OnWonByCombine, "OnWonByCombine"),
 	DEFINE_OUTPUT(m_OnWonByFreeman, "OnWonByFreeman"),
@@ -277,14 +276,6 @@ void CHL2MPGameRulesProxy::InputSetNeutralWinReason(inputdata_t& inputdata)
 	if (HL2MPRules())
 	{
 		HL2MPRules()->SetCustomWinReasonString(TEAM_INVALID, inputdata.value.String());
-	}
-}
-
-void CHL2MPGameRulesProxy::InputClearCustomWinReasons(inputdata_t& inputdata)
-{
-	if (HL2MPRules())
-	{
-		HL2MPRules()->ClearCustomWinReasonStrings();
 	}
 }
 #endif
@@ -1115,13 +1106,6 @@ void CHL2MPRules::SetCustomWinReasonString(int iTeam, const char* pszGoal)
 			}
 		}
 	}
-}
-
-void CHL2MPRules::ClearCustomWinReasonStrings()
-{
-	m_pszFreemanWinString.GetForModify()[0] = '\0';
-	m_pszCombineWinString.GetForModify()[0] = '\0';
-	m_pszNeutralWinString.GetForModify()[0] = '\0';
 }
 #endif
 
@@ -2638,7 +2622,6 @@ bool	ScriptInActiveRound() { return HL2MPRules()->InActiveRound(); }
 int		ScriptWhichTeamWon() { return HL2MPRules()->WhichTeamWon(); }
 int		ScriptGetRoundCount() { return HL2MPRules()->GetRoundCount(); }
 void	ScriptEndRound(int iTeamNumber) { HL2MPRules()->EndRound(iTeamNumber); }
-void	ScriptClearCustomWinReasons(int iTeamNumber) { HL2MPRules()->ClearCustomWinReasonStrings(); }
 
 void ScriptSetNextPlayerToBecomeFreeman(HSCRIPT pPlayer) 
 { 
@@ -2704,9 +2687,8 @@ void CHL2MPRules::RegisterScriptFunctions()
 	HL2MP_GAMERULES_SCRIPT_FUNC(WhichTeamWon, "Which team number won? Returns -1 if the round has not ended yet.");
 	HL2MP_GAMERULES_SCRIPT_FUNC(EndRound, "End the round and specify a team number as the victor.");
 	HL2MP_GAMERULES_SCRIPT_FUNC(SetCombineWinReason, "Set the Combine win reason.");
-	HL2MP_GAMERULES_SCRIPT_FUNC(SetFreemanWinReason, "Set Freeman's win reason.");
-	HL2MP_GAMERULES_SCRIPT_FUNC(SetNeutralWinReason, "Set the Neutral win reason.");
-	HL2MP_GAMERULES_SCRIPT_FUNC(ClearCustomWinReasons, "Clear all custom win reasons.");
+	HL2MP_GAMERULES_SCRIPT_FUNC(SetFreemanWinReason, "Set Freeman's win reason");
+	HL2MP_GAMERULES_SCRIPT_FUNC(SetNeutralWinReason, "Set the Neutral win reason");
 }
 
 #endif
