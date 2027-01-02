@@ -111,7 +111,7 @@ void CHudFreemanHealth::Paint()
 		int enabledChunks = (chunkCount * HL2MPRules()->GetFreemanHealthFraction()); //+ 0.5f);
 		bool bFreemanDead = ((HL2MPRules()->GetFreemanHealth() <= 0) || 
 							(!HL2MPRules()->IsFreemanAlive()) || 
-							((HL2MPRules()->WhichTeamWon() != TEAM_INVALID) && (HL2MPRules()->WhichTeamWon() != TEAM_FREEMAN)));
+							(HL2MPRules()->GetEndGameReason() == GAME_END_FREEMANDEAD));
 
 		if (bFreemanDead)
 		{
