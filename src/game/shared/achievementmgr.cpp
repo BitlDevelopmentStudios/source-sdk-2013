@@ -49,6 +49,10 @@
 
 ConVar	cc_achievement_debug( "achievement_debug", "0", FCVAR_CHEAT | FCVAR_REPLICATED, "Turn on achievement debug msgs." );
 
+ConVar	cc_achievement_bots_are_friends("achievement_bots_are_friends", "0", FCVAR_CHEAT | FCVAR_REPLICATED, "Counts bots as friends. Used for achievements that require access to online services to load a friends list.");
+
+ConVar	cc_achievement_enablecheats("achievement_enablecheats", "0", FCVAR_CHEAT | FCVAR_REPLICATED, "Enables the achievement manager to function if cheats are enabled.");
+
 #ifdef CSTRIKE_DLL
 //=============================================================================
 // HPE_BEGIN:
@@ -446,7 +450,7 @@ void CAchievementMgr::Update( float frametime )
 	// keep track if cheats have ever been turned on during this level
 	if ( !WereCheatsEverOn() )
 	{
-		if ( sv_cheats && sv_cheats->GetBool() )
+		if ( sv_cheats && sv_cheats->GetBool() && !cc_achievement_enablecheats.GetBool())
 		{
 			m_bCheatsEverOn = true;
 		}
@@ -1120,7 +1124,7 @@ bool CAchievementMgr::CheckAchievementsEnabled()
 //			teammates.  Involves cross-process calls to Steam so this is mildly
 //			expensive, don't call this every frame.
 //-----------------------------------------------------------------------------
-bool CalcPlayersOnFriendsList( int iMinFriends )
+bool CalcPlayersOnFriendsList( int iMinFriends, bool bCheckSameTeam )
 {
 	// Got message during connection
 	if ( !g_PR )
@@ -1157,37 +1161,45 @@ bool CalcPlayersOnFriendsList( int iMinFriends )
 		// other platforms...?
 		return false;
 	}
+
 	// Loop through the players
 	int iTotalFriends = 0;
 	for( int iPlayerIndex = 1 ; iPlayerIndex <= MAX_PLAYERS; iPlayerIndex++ )
 	{
+		bool bSameTeam = (bCheckSameTeam ? (g_PR->GetTeam(iPlayerIndex) == g_PR->GetTeam(iLocalPlayerIndex)) : true);
+
 		// find all players who are on the local player's team
-		if( ( iPlayerIndex != iLocalPlayerIndex ) && ( g_PR->IsConnected( iPlayerIndex ) ) )
+		if ( ( iPlayerIndex != iLocalPlayerIndex ) && ( g_PR->IsConnected( iPlayerIndex ) ) && bSameTeam )
 		{
-			if ( IsPC() )
+			bool bBotFriends = (cc_achievement_bots_are_friends.GetBool() ? !g_PR->IsFakePlayer(iPlayerIndex) : true);
+
+			if (bBotFriends)
 			{
-				player_info_t pi;
-				if ( !engine->GetPlayerInfo( iPlayerIndex, &pi ) )
-					continue;
-				if ( !pi.friendsID )
-					continue;
+				if (IsPC())
+				{
+					player_info_t pi;
+					if (!engine->GetPlayerInfo(iPlayerIndex, &pi))
+						continue;
+					if (!pi.friendsID)
+						continue;
 #ifndef NO_STEAM
-				// check and see if they're on the local player's friends list
-				CSteamID steamID( pi.friendsID, 1, GetUniverse(), k_EAccountTypeIndividual );
-				if ( !steamapicontext->SteamFriends()->HasFriend( steamID, /*k_EFriendFlagImmediate*/ 0x04 ) )
-					continue;
+					// check and see if they're on the local player's friends list
+					CSteamID steamID(pi.friendsID, 1, GetUniverse(), k_EAccountTypeIndividual);
+					if (!steamapicontext->SteamFriends()->HasFriend(steamID, /*k_EFriendFlagImmediate*/ 0x04))
+						continue;
 #endif
-			}
-			else if ( IsX360() )
-			{
-				uint64 XUid[1];
-				XUid[0] = matchmaking->PlayerIdToXuid( iPlayerIndex );
-				BOOL bFriend;
+				}
+				else if (IsX360())
+				{
+					uint64 XUid[1];
+					XUid[0] = matchmaking->PlayerIdToXuid(iPlayerIndex);
+					BOOL bFriend;
 #ifdef _X360
-				XUserAreUsersFriends( XPlayerUid, XUid, 1, &bFriend, NULL );
+					XUserAreUsersFriends(XPlayerUid, XUid, 1, &bFriend, NULL);
 #endif // _X360
-				if ( !bFriend )
-					continue;
+					if (!bFriend)
+						continue;
+				}
 			}
 
 			iTotalFriends++;
